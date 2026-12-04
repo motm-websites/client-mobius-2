@@ -24,7 +24,7 @@
       --text: #0B1B33;
       --muted: #44546C;
       --bg: #FFFFFF;
-      --surface: #F7FAFC;
+      --surface: #F3F7FB;
       --line: rgba(11, 27, 51, 0.10);
       --line-strong: rgba(11, 27, 51, 0.18);
       --blue: #0083D7;
@@ -78,20 +78,26 @@
     /* ============ Layout ============ */
     .container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
     .narrow { max-width: 820px; }
-    .section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; position: relative; }
-    .section.alt { background: var(--surface); }
-    .section + .section:not(.alt):not(.dark) { border-top: 1px solid var(--line); }
+    /* Section rhythm: white → grey-blue → white → brand tint; one navy section (05) */
+    .section { padding: 120px 0; position: relative; }
+    @media (max-width: 1024px) { .section { padding: 96px 0; } }
+    @media (max-width: 760px) { .section { padding: 64px 0; } }
+    .bg-white { background: #FFFFFF; }
+    .bg-grey { background: #F3F7FB; }
+    .bg-tint { background: #EEF7FD; }
+    .bg-navy { background: #0B1B33; }
+    .bg-white + .bg-white { border-top: 1px solid var(--line); }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      font-family: var(--font-display); font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-ink);
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-family: var(--font-display); font-size: 0.8125rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #0083D7;
       margin: 0 0 1.25rem;
     }
-    .eyebrow::before { content: ''; width: 28px; height: 3px; border-radius: 3px; background: var(--grad); }
+    .eyebrow::before { content: ''; flex-shrink: 0; width: 36px; height: 4px; border-radius: 4px; background: var(--grad); }
     .lead { font-size: clamp(1.1rem, 1.5vw, 1.25rem); color: var(--muted); line-height: 1.65; }
     .muted { color: var(--muted); }
-    .section-head { max-width: 860px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-    .section-head h2 + p, .section-head h2 + .lead { margin-top: 1.25rem; }
+    .section-head { max-width: 900px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .section-head h2 + p, .section-head h2 + .lead { margin-top: 1.25rem; max-width: 720px; }
     .sub { margin-top: clamp(3rem, 6vw, 4.5rem); }
     .sub > h3 { margin-bottom: 1rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
@@ -135,17 +141,13 @@
     .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: clamp(2rem, 4vw, 3rem); }
 
-    /* ============ References ============ */
-    sup.ref { font-size: 0.68em; line-height: 0; vertical-align: super; white-space: nowrap; }
-    sup.ref a { text-decoration: none; font-weight: 600; color: var(--blue-ink); padding: 0 1px; border-radius: 3px; }
-    sup.ref a:hover { text-decoration: underline; }
 
     /* ============ Reveal motion (JS only) ============ */
     .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
     .js .reveal.in { opacity: 1; transform: none; }
 
     /* ============ 01 Hero ============ */
-    #discover { padding-top: clamp(3.5rem, 7vw, 6rem); overflow: hidden; background:
+    #discover { padding-top: 96px; overflow: hidden; background:
       radial-gradient(900px 500px at 85% 10%, rgba(0, 131, 215, 0.10), transparent 60%),
       radial-gradient(700px 420px at 70% 70%, rgba(155, 209, 23, 0.10), transparent 60%), #fff; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
@@ -166,6 +168,7 @@
     .stat-band p strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: var(--blue-ink); font-weight: 800; }
     @supports (-webkit-background-clip: text) { .stat-band p strong { color: transparent; } }
     .stat-note { font-size: 0.875rem; color: var(--muted); margin-top: 1rem; padding-left: 0.85rem; border-left: 3px solid var(--green); }
+    @media (max-width: 760px) { #discover { padding-top: 48px; } }
     @media (max-width: 900px) {
       .hero-grid, .intro-grid, .stat-band { grid-template-columns: 1fr; }
       .hero-visual { max-width: 360px; margin: 0 auto; order: -1; }
@@ -256,26 +259,62 @@
     .layer-list li strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.3rem; }
     @media (max-width: 900px) { .layers-wrap { grid-template-columns: 1fr; } .stack { position: static; max-width: 420px; } }
 
+    /* Section 05 is the single dark navy section: all text white or near-white */
+    .bg-navy { color: rgba(255, 255, 255, 0.88); }
+    .bg-navy h2, .bg-navy h3, .bg-navy strong { color: #FFFFFF; }
+    .bg-navy .eyebrow { color: #5CC0FF; }
+    .bg-navy .lead, .bg-navy .meaning p { color: rgba(255, 255, 255, 0.88); }
+    .bg-navy .meaning { padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .bg-navy :focus-visible { outline-color: #9BD117; }
+    .bg-navy .layer-list li { background: #132A4D; border-color: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.86); }
+    .bg-navy .layer-list li::before { background: var(--grad); color: #0B1B33; }
+    .bg-navy .layer-list li.on, .bg-navy .layer-list li:hover { border-color: #5CC0FF; box-shadow: 0 0 0 1px rgba(92, 192, 255, 0.35), 0 16px 40px rgba(0, 0, 0, 0.25); }
+    .bg-navy .stack .slab path.top { fill: #1A355E; stroke: rgba(255, 255, 255, 0.22); }
+    .bg-navy .stack .slab path.side { fill: #0F2442; stroke: rgba(255, 255, 255, 0.12); }
+    .bg-navy .stack .slab text { fill: #FFFFFF; }
+    .bg-navy .stack .slab text.n { fill: #9BD117; }
+    .bg-navy .stack .slab.on text { fill: #0B1B33; }
+    .bg-navy .stack .slab.on text.n { fill: #006BB0; }
+
     /* ============ 06 Business value ============ */
-    #business-value { padding-top: 0; background: var(--surface); }
+    #business-value { padding: 0; }
     .jump {
-      position: sticky; top: var(--nav-h); z-index: 50; background: rgba(247, 250, 252, 0.92);
+      position: sticky; top: var(--nav-h); z-index: 50; background: rgba(255, 255, 255, 0.95); box-shadow: 0 6px 18px rgba(11, 27, 51, 0.05);
       -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line);
     }
     .jump .container { display: flex; align-items: center; gap: 1rem; min-height: 60px; overflow-x: auto; scrollbar-width: none; }
     .jump .container::-webkit-scrollbar { display: none; }
     .jump-label { font: 700 0.72rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
     .jump ul { list-style: none; display: flex; gap: 0.4rem; }
-    .jump a { display: block; white-space: nowrap; padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; color: var(--navy); text-decoration: none; border: 1px solid transparent; }
-    .jump a:hover { border-color: var(--line-strong); background: #fff; }
-    .jump a.active { background: var(--navy); color: #fff; }
-    .icp { padding: clamp(4rem, 8vw, 6.5rem) 0; }
-    .icp + .icp { border-top: 1px solid var(--line); }
-    .icp-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-bottom: clamp(2rem, 4vw, 3rem); }
+    .jump a { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; color: var(--navy); text-decoration: none; border: 1px solid var(--line); transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+    .jump a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--aud); }
+    .jump a:hover { border-color: var(--line-strong); background: var(--surface); }
+    .jump a.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--aud); }
+
+    /* Audience identity: accent colour, badge ink and block background */
+    .aud-insurance, .jl-insurance { --aud: #0083D7; --aud-ink: #FFFFFF; --aud-bg: #EEF7FD; }
+    .aud-oems, .jl-oems { --aud: #9BD117; --aud-ink: #0B1B33; --aud-bg: #F4F9E9; }
+    .aud-financiers, .jl-financiers { --aud: #0B1B33; --aud-ink: #FFFFFF; --aud-bg: #F3F7FB; }
+    .aud-asset-value, .jl-asset-value { --aud: #3FAE80; --aud-ink: #0B1B33; --aud-bg: #F5FAF6; }
+    .icp { padding: 112px 0; background: var(--aud-bg); border-top: 1px solid var(--line-strong); position: relative; }
+    .icp::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--aud); }
+    .aud-asset-value::before, .aud-asset-value .aud-badge { background: var(--grad); }
+    @media (max-width: 1024px) { .icp { padding: 96px 0; } }
+    @media (max-width: 760px) { .icp { padding: 64px 0; } }
+    .icp-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    .icp-title { border-left: 5px solid var(--aud); padding-left: clamp(1.1rem, 2.5vw, 1.75rem); }
+    .aud-asset-value .icp-title { border-image: linear-gradient(180deg, #9BD117, #0083D7) 1; }
+    .aud-badge { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--aud); margin-bottom: 1.25rem; box-shadow: 0 10px 24px rgba(11, 27, 51, 0.12); }
+    .aud-badge svg { width: 28px; height: 28px; fill: none; stroke: var(--aud-ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .icp-head h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
-    .icp-head .problem h3 { margin-bottom: 0.75rem; }
+    .icp-head .problem {
+      border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(155, 209, 23, 0.10), rgba(0, 131, 215, 0.10)), #FFFFFF;
+    }
+    .icp-head .problem h3 { margin-bottom: 0.75rem; font-size: 1.15rem; }
     .icp-head .problem p { color: var(--muted); }
     .help-list > h3 { margin-bottom: 1.25rem; }
+    .help-list .card { border-top: 3px solid var(--aud); }
     .value-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
     .value-row .panel h3 { margin-bottom: 0.75rem; font-size: 1.15rem; }
     .value-row .panel p { color: var(--muted); font-size: 1rem; }
@@ -283,18 +322,22 @@
     .value-row .panel.drivers h3 { color: #fff; }
     .value-row .panel.drivers p { color: rgba(255, 255, 255, 0.82); }
     @media (max-width: 860px) { .icp-head, .value-row { grid-template-columns: 1fr; } }
-    .impact { margin-top: 1.5rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden; }
-    .impact > .eyebrow { margin: 1.5rem 1.75rem 0; }
-    .impact h3 { font-size: 1.2rem; }
+    /* Commercial impact: a separate, bordered, expandable area */
+    .impact { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-radius: var(--radius); background: #fff; border: 2px solid var(--line-strong); border-left: 6px solid var(--aud); box-shadow: var(--shadow-md); overflow: hidden; }
+    .aud-asset-value .impact { border-left-color: #0083D7; }
+    .impact-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem); background: var(--surface); }
+    .impact-head .eyebrow { margin-bottom: 0.75rem; }
+    .impact-head h3 { font-size: 1.25rem; max-width: 640px; }
     .disc-btn {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left;
-      background: none; border: 0; padding: 0.75rem 1.75rem 1.5rem; cursor: pointer; font: inherit; color: inherit;
+      display: inline-flex; align-items: center; gap: 0.75rem; flex-shrink: 0;
+      background: #fff; border: 2px solid var(--navy); border-radius: 999px; padding: 0.55rem 0.6rem 0.55rem 1.25rem;
+      cursor: pointer; font: 700 0.95rem/1.2 var(--font-display); color: var(--navy); transition: background 0.2s ease, color 0.2s ease;
     }
-    .disc-btn .chev { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--grad-soft); transition: transform 0.35s var(--ease); }
-    .disc-btn .chev svg { width: 18px; height: 18px; fill: none; stroke: var(--navy); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .disc-btn .chev { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); transition: transform 0.35s var(--ease); }
+    .disc-btn .chev svg { width: 16px; height: 16px; fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     .disc-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
-    .disc-btn:hover .chev { background: var(--grad); }
-    .impact-body { padding: 0 1.75rem 1.75rem; border-top: 1px solid var(--line); }
+    .disc-btn:hover { background: var(--navy); color: #fff; }
+    .impact-body { padding: 0.25rem clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--line-strong); }
     .impact-body h4 { margin: 1.75rem 0 0.65rem; }
     .impact-body p { color: var(--muted); font-size: 1rem; }
     .impact-body .kpi { background: var(--surface); border-radius: var(--radius-sm); padding: 1rem 1.25rem; border-left: 3px solid var(--blue); }
@@ -360,14 +403,10 @@
     .faq-shell { max-width: 960px; }
 
     /* ============ 09 Contact ============ */
-    #contact { background: var(--navy); color: rgba(255, 255, 255, 0.86); overflow: hidden; }
-    #contact::before { content: ''; position: absolute; inset: 0; background: radial-gradient(700px 400px at 10% 0%, rgba(155, 209, 23, 0.16), transparent 60%), radial-gradient(700px 500px at 100% 100%, rgba(0, 131, 215, 0.22), transparent 60%); pointer-events: none; }
-    #contact .container { position: relative; }
-    #contact h2 { color: #fff; }
-    #contact .eyebrow { color: var(--green); }
     .contact-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-    .contact-copy p { color: rgba(255, 255, 255, 0.8); margin-top: 1.25rem; font-size: 1.125rem; }
-    .form-box { background: #fff; color: var(--text); border-radius: 22px; padding: clamp(1.5rem, 3.5vw, 2.5rem); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3); }
+    .contact-copy p { color: var(--muted); margin-top: 1.25rem; font-size: 1.125rem; max-width: 720px; }
+    .form-box { background: #fff; color: var(--text); border-radius: 22px; padding: clamp(1.5rem, 3.5vw, 2.5rem); border: 1px solid var(--line); box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+    .form-box::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--grad); }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .fg { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
     .fg label { font-size: 0.875rem; font-weight: 600; color: var(--navy); }
@@ -391,14 +430,6 @@
     @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
     @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
 
-    /* ============ Sources ============ */
-    #sources { padding: clamp(3rem, 6vw, 4.5rem) 0; background: var(--surface); }
-    #sources h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
-    .src-list { list-style: none; display: grid; gap: 0.6rem; font-size: 0.9rem; color: var(--muted); }
-    .src-list li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.5rem; }
-    .src-list li:target { background: rgba(0, 131, 215, 0.08); border-radius: 8px; }
-    .src-list .n { font-weight: 700; color: var(--navy); }
-    .src-list a { word-break: break-word; }
   </style>
 </head>
 <body>
@@ -618,7 +649,7 @@
 <main id="main" tabindex="-1">
 
   <!-- ================= 01 DISCOVER ================= -->
-  <section id="discover" class="section" aria-labelledby="h-discover">
+  <section id="discover" class="section bg-white" aria-labelledby="h-discover">
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -680,7 +711,7 @@
       <div class="stat-band reveal">
         <h2>A growing asset base. A growing need for intelligence.</h2>
         <div>
-          <p><strong>More than 20 million electric cars</strong> were sold worldwide in 2025, up 20% from 2024 <sup class="ref"><a href="#source-1" aria-label="Source 1">[1]</a></sup>. EV battery deployment reached <strong>1.2 TWh</strong> in 2025, nearly 30% higher than in 2024 <sup class="ref"><a href="#source-2" aria-label="Source 2">[2]</a></sup>. The scale of the installed battery base makes it increasingly important to understand condition, risk and value after vehicles leave the factory.</p>
+          <p><strong>More than 20 million electric cars</strong> were sold worldwide in 2025, up 20% from 2024. EV battery deployment reached <strong>1.2 TWh</strong> in 2025, nearly 30% higher than in 2024. The scale of the installed battery base makes it increasingly important to understand condition, risk and value after vehicles leave the factory.</p>
           <p class="stat-note">These are industry figures, not MOBIUS+ deployment metrics.</p>
         </div>
       </div>
@@ -688,7 +719,7 @@
   </section>
 
   <!-- ================= 02 EXPERIENCE / VALUE ENGINE ================= -->
-  <section id="value-engine" class="section alt" aria-labelledby="h-value-engine">
+  <section id="value-engine" class="section bg-grey" aria-labelledby="h-value-engine">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">02 / EXPERIENCE</p>
@@ -746,7 +777,7 @@
   </section>
 
   <!-- ================= 03 ESTABLISH CONFIDENCE ================= -->
-  <section id="platform" class="section" aria-labelledby="h-platform">
+  <section id="platform" class="section bg-white" aria-labelledby="h-platform">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">03 / ESTABLISH CONFIDENCE</p>
@@ -793,7 +824,7 @@
   </section>
 
   <!-- ================= 04 EXPLORE / COMPLIANCE ================= -->
-  <section id="compliance" class="section alt" aria-labelledby="h-compliance">
+  <section id="compliance" class="section bg-tint" aria-labelledby="h-compliance">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">04 / EXPLORE</p>
@@ -817,10 +848,10 @@
         <p class="muted" style="max-width:880px">A digital passport is not simply a regulatory document. It can make it easier to identify the battery, find relevant product information and maintain continuity when the asset changes hands. Insurers and lenders can benefit from appropriate authorized information, even where they are not the economic operator responsible for creating the passport.</p>
         <div class="panel accent reg-panel">
           <div class="reg-item">
-            <p><strong>EU Digital Battery Passport:</strong> Article 77 of Regulation (EU) 2023/1542 requires electronic passports from 18 February 2027 for EV batteries, light means of transport (LMT) batteries and industrial batteries above 2 kWh placed on the EU market or put into service <sup class="ref"><a href="#source-3" aria-label="Source 3">[3]</a></sup>. The date applies to this specific obligation and covered categories, not to every battery worldwide or all compliance requirements. The responsible economic operator must establish accuracy, access and maintenance of applicable passport information. Articles 77–78 and Annex XIII describe the relevant information and design requirements. The platform can support preparation; it does not confer legal compliance or unrestricted rights to reuse passport data.</p>
+            <p><strong>EU Digital Battery Passport:</strong> Article 77 of Regulation (EU) 2023/1542 requires electronic passports from 18 February 2027 for EV batteries, light means of transport (LMT) batteries and industrial batteries above 2 kWh placed on the EU market or put into service. The date applies to this specific obligation and covered categories, not to every battery worldwide or all compliance requirements. The responsible economic operator must establish accuracy, access and maintenance of applicable passport information. Articles 77–78 and Annex XIII describe the relevant information and design requirements. The platform can support preparation; it does not confer legal compliance or unrestricted rights to reuse passport data.</p>
           </div>
           <div class="reg-item">
-            <p><strong>India Battery Aadhaar:</strong> India's published draft Battery Pack Aadhaar guidelines outline a proposed battery identification framework <sup class="ref"><a href="#source-4" aria-label="Source 4">[4]</a></sup>. Tata Elxsi has demonstrated Battery Aadhaar powered by MOBIUS+ <sup class="ref"><a href="#source-5" aria-label="Source 5">[5]</a></sup>. Readiness involves identifying assets and mapping required information to existing systems. This is not a claim of government certification, final nationwide obligations or a confirmed mandatory adoption date.</p>
+            <p><strong>India Battery Aadhaar:</strong> India's published draft Battery Pack Aadhaar guidelines outline a proposed battery identification framework. Tata Elxsi has demonstrated Battery Aadhaar powered by MOBIUS+. Readiness involves identifying assets and mapping required information to existing systems. This is not a claim of government certification, final nationwide obligations or a confirmed mandatory adoption date.</p>
           </div>
           <p class="reg-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Regulatory information last reviewed: 4 December 2026</p>
         </div>
@@ -836,7 +867,7 @@
   </section>
 
   <!-- ================= 05 UNDERSTAND / TECHNOLOGY ================= -->
-  <section id="technology" class="section" aria-labelledby="h-technology">
+  <section id="technology" class="section bg-navy" aria-labelledby="h-technology">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">05 / UNDERSTAND</p>
@@ -874,24 +905,25 @@
   </section>
 
   <!-- ================= 06 BUSINESS VALUE ================= -->
-  <section id="business-value" class="section" aria-label="Business value">
+  <section id="business-value" class="section bg-white" aria-label="Business value">
     <nav class="jump" aria-label="Business value sections">
       <div class="container">
         <span class="jump-label">06 / Business value</span>
         <ul role="list">
-          <li><a href="#insurance">Insurance</a></li>
-          <li><a href="#oems">OEMs</a></li>
-          <li><a href="#financiers">Financiers</a></li>
-          <li><a href="#asset-value">Asset Value &amp; RWA</a></li>
+          <li><a href="#insurance" class="jl-insurance">Insurance</a></li>
+          <li><a href="#oems" class="jl-oems">OEMs</a></li>
+          <li><a href="#financiers" class="jl-financiers">Financiers</a></li>
+          <li><a href="#asset-value" class="jl-asset-value">Asset Value &amp; RWA</a></li>
         </ul>
       </div>
     </nav>
 
     <!-- ---------- Insurance ---------- -->
-    <article id="insurance" class="icp" aria-labelledby="h-insurance">
+    <article id="insurance" class="icp aud-insurance" aria-labelledby="h-insurance">
       <div class="container">
         <div class="icp-head">
-          <div class="reveal">
+          <div class="icp-title reveal">
+            <span class="aud-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
             <p class="eyebrow">06 / BUSINESS VALUE — INSURANCE</p>
             <h2 id="h-insurance">Insurance companies | Understand the risk before you insure it.</h2>
           </div>
@@ -922,9 +954,14 @@
         <div class="cta-row"><a href="#contact" class="btn btn-primary">Discuss an EV insurance intelligence pilot</a></div>
 
         <div class="impact reveal">
-          <p class="eyebrow">06 / BUSINESS VALUE — INSURANCE — COMMERCIAL IMPACT</p>
-          <h3><button type="button" class="disc-btn" data-disclosure aria-expanded="true" aria-controls="impact-insurance"><span>Insurance | Build confidence in battery-related risk decisions.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button></h3>
-          <div class="impact-body" id="impact-insurance" role="region" aria-label="Insurance commercial impact">
+          <div class="impact-head">
+            <div>
+              <p class="eyebrow">06 / BUSINESS VALUE — INSURANCE — COMMERCIAL IMPACT</p>
+              <h3 id="impact-insurance-h">Insurance | Build confidence in battery-related risk decisions.</h3>
+            </div>
+            <button type="button" class="disc-btn" data-disclosure data-label-open="Hide commercial impact" data-label-closed="View commercial impact" aria-expanded="true" aria-controls="impact-insurance"><span class="disc-label">View commercial impact</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          </div>
+          <div class="impact-body" id="impact-insurance" role="region" aria-labelledby="impact-insurance-h">
             <h4>Where the economic value comes from</h4>
             <p>Better-organized battery identity, service history and authorized operating information can reduce the friction of gathering evidence for underwriting and claims. Claims teams can focus technical investigation on relevant events rather than repeatedly reconciling incomplete records. The opportunity is to make risk assessment more consistent and improve the experience of policyholders and OEM partners.</p>
             <p>Over time, a more complete view of battery condition and usage could help insurers evaluate differentiated coverage, refine risk segmentation and collaborate with OEMs on warranty-backed offerings. These are opportunities for improved operational efficiency, stronger customer relationships and better-informed portfolio management, not demonstrated reductions in claims losses. Any effect on underwriting performance must be validated by the insurer.</p>
@@ -939,10 +976,11 @@
     </article>
 
     <!-- ---------- OEMs ---------- -->
-    <article id="oems" class="icp" aria-labelledby="h-oems">
+    <article id="oems" class="icp aud-oems" aria-labelledby="h-oems">
       <div class="container">
         <div class="icp-head">
-          <div class="reveal">
+          <div class="icp-title reveal">
+            <span class="aud-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-5a2 2 0 012-1.4h10A2 2 0 0119 8l2 5v4h-2M5 17H3v-4h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></span>
             <p class="eyebrow">06 / BUSINESS VALUE — OEMS</p>
             <h2 id="h-oems">Automotive OEMs | Change the economics of battery warranty.</h2>
           </div>
@@ -974,9 +1012,14 @@
         <div class="cta-row"><a href="#contact" class="btn btn-primary">Explore a battery warranty and field intelligence pilot</a></div>
 
         <div class="impact reveal">
-          <p class="eyebrow">06 / BUSINESS VALUE — OEM — COMMERCIAL IMPACT</p>
-          <h3><button type="button" class="disc-btn" data-disclosure aria-expanded="true" aria-controls="impact-oems"><span>OEMs | Strengthen warranty and after-sales economics.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button></h3>
-          <div class="impact-body" id="impact-oems" role="region" aria-label="OEM commercial impact">
+          <div class="impact-head">
+            <div>
+              <p class="eyebrow">06 / BUSINESS VALUE — OEM — COMMERCIAL IMPACT</p>
+              <h3 id="impact-oems-h">OEMs | Strengthen warranty and after-sales economics.</h3>
+            </div>
+            <button type="button" class="disc-btn" data-disclosure data-label-open="Hide commercial impact" data-label-closed="View commercial impact" aria-expanded="true" aria-controls="impact-oems"><span class="disc-label">View commercial impact</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          </div>
+          <div class="impact-body" id="impact-oems" role="region" aria-labelledby="impact-oems-h">
             <h4>Where the economic value comes from</h4>
             <p>Connecting field performance with service history and manufacturing records can help engineers identify patterns that warrant further investigation. More targeted diagnostic workflows can support approved repair-versus-replacement decisions, reduce repetitive investigations and improve coordination across service locations. The goal is to avoid unnecessary interventions while maintaining safety and product quality.</p>
             <p>Portfolio visibility can help warranty teams understand exposure, prioritize engineering action and plan service resources more effectively. Field evidence can also inform future battery design, supplier discussions and customer-facing services. The indirect value lies in product reliability, customer confidence and stronger after-sales relationships. Any reduction in actual warranty expense or improvement in service productivity needs to be demonstrated through the OEM’s approved processes.</p>
@@ -991,16 +1034,17 @@
     </article>
 
     <!-- ---------- Financiers ---------- -->
-    <article id="financiers" class="icp" aria-labelledby="h-financiers">
+    <article id="financiers" class="icp aud-financiers" aria-labelledby="h-financiers">
       <div class="container">
         <div class="icp-head">
-          <div class="reveal">
+          <div class="icp-title reveal">
+            <span class="aud-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"/></svg></span>
             <p class="eyebrow">06 / BUSINESS VALUE — FINANCIERS</p>
             <h2 id="h-financiers">Financiers | Understand the asset behind the financing decision.</h2>
           </div>
           <div class="problem reveal">
             <h3>The business problem</h3>
-            <p>A loan or lease may be secured against an EV whose battery represents a significant component of its economic value. Traditional collateral assessment often relies on age, mileage, vehicle model and market benchmarks. These inputs may not fully reflect battery condition or the remaining utility of the asset. At origination, this can complicate valuation; during the contract, changes in condition may be hard to observe; at recovery or lease-end, uncertainty can make remarketing and reuse decisions difficult. RMI identifies residual value uncertainty as an important challenge for India's evolving EV financing market <sup class="ref"><a href="#source-6" aria-label="Source 6">[6]</a></sup>.</p>
+            <p>A loan or lease may be secured against an EV whose battery represents a significant component of its economic value. Traditional collateral assessment often relies on age, mileage, vehicle model and market benchmarks. These inputs may not fully reflect battery condition or the remaining utility of the asset. At origination, this can complicate valuation; during the contract, changes in condition may be hard to observe; at recovery or lease-end, uncertainty can make remarketing and reuse decisions difficult. RMI identifies residual value uncertainty as an important challenge for India's evolving EV financing market.</p>
           </div>
         </div>
         <div class="help-list">
@@ -1025,9 +1069,14 @@
         <div class="cta-row"><a href="#contact" class="btn btn-primary">Discuss a battery asset intelligence pilot</a></div>
 
         <div class="impact reveal">
-          <p class="eyebrow">06 / BUSINESS VALUE — FINANCIER — COMMERCIAL IMPACT</p>
-          <h3><button type="button" class="disc-btn" data-disclosure aria-expanded="true" aria-controls="impact-financiers"><span>Financiers | Strengthen collateral and asset lifecycle decisions.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button></h3>
-          <div class="impact-body" id="impact-financiers" role="region" aria-label="Financier commercial impact">
+          <div class="impact-head">
+            <div>
+              <p class="eyebrow">06 / BUSINESS VALUE — FINANCIER — COMMERCIAL IMPACT</p>
+              <h3 id="impact-financiers-h">Financiers | Strengthen collateral and asset lifecycle decisions.</h3>
+            </div>
+            <button type="button" class="disc-btn" data-disclosure data-label-open="Hide commercial impact" data-label-closed="View commercial impact" aria-expanded="true" aria-controls="impact-financiers"><span class="disc-label">View commercial impact</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          </div>
+          <div class="impact-body" id="impact-financiers" role="region" aria-labelledby="impact-financiers-h">
             <h4>Where the economic value comes from</h4>
             <p>Battery-specific condition and history can complement conventional vehicle appraisals, helping asset teams understand what additional technical evidence is needed at origination, during a lease and at recovery. More consistent records can support coordination between lenders, asset owners, independent valuers and remarketing partners, reducing information gaps and duplicated assessment effort where workflows permit.</p>
             <p>Improved asset transparency can support more informed recovery and resale decisions, clearer portfolio review and evaluation of new leasing or battery-as-a-service structures. These opportunities may strengthen confidence in the underlying asset without implying a higher collateral value, lower default rate or guaranteed recovery. Commercial outcomes depend on independent valuation, actual market conditions, credit policy and validated operational evidence.</p>
@@ -1042,10 +1091,11 @@
     </article>
 
     <!-- ---------- Asset value & RWA ---------- -->
-    <article id="asset-value" class="icp" aria-labelledby="h-asset-value">
+    <article id="asset-value" class="icp aud-asset-value" aria-labelledby="h-asset-value">
       <div class="container">
         <div class="icp-head">
-          <div class="reveal">
+          <div class="icp-title reveal">
+            <span class="aud-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
             <p class="eyebrow">06 / BUSINESS VALUE — ASSET VALUE AND RWA</p>
             <h2 id="h-asset-value">Real-world assets | Connect the digital representation to the physical battery.</h2>
           </div>
@@ -1077,7 +1127,7 @@
   </section>
 
   <!-- ================= 07 INTERACT ================= -->
-  <section id="experience" class="section alt" aria-labelledby="h-experience">
+  <section id="experience" class="section bg-grey" aria-labelledby="h-experience">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">07 / INTERACT</p>
@@ -1148,7 +1198,7 @@
   </section>
 
   <!-- ================= 08 IDENTIFY RELEVANCE ================= -->
-  <section id="relevance" class="section" aria-labelledby="h-relevance">
+  <section id="relevance" class="section bg-white" aria-labelledby="h-relevance">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">08 / IDENTIFY RELEVANCE</p>
@@ -1173,14 +1223,14 @@
 
       <div class="sub trust reveal">
         <h3>Engineered for trust</h3>
-        <p>Tata Elxsi combines engineering and digital technology expertise. Its published MOBIUS+ platform focuses on battery lifecycle and traceability, and its partnership with Minespider contributes traceability expertise <sup class="ref">[<a href="#source-5" aria-label="Source 5">5</a>,<a href="#source-7" aria-label="Source 7">7</a>]</sup>. The commercial workflows described here extend the client-provided concept; confirm product scope and deployment readiness for each use case.</p>
+        <p>Tata Elxsi combines engineering and digital technology expertise. Its published MOBIUS+ platform focuses on battery lifecycle and traceability, and its partnership with Minespider contributes traceability expertise. The commercial workflows described here extend the client-provided concept; confirm product scope and deployment readiness for each use case.</p>
       </div>
     </div>
   </section>
   <!-- ================= FAQ ================= -->
-  <section id="faq" class="section alt" aria-labelledby="h-faq">
+  <section id="faq" class="section bg-tint" aria-labelledby="h-faq">
     <div class="container faq-shell">
-      <div class="section-head reveal"><h2 id="h-faq">Frequently asked questions</h2></div>
+      <div class="section-head reveal"><p class="eyebrow">FAQ</p><h2 id="h-faq">Frequently asked questions</h2></div>
       <div data-tabs>
         <div role="tablist" aria-label="FAQ topics">
           <button role="tab" type="button" id="faq-t-general" aria-controls="faq-p-general" aria-selected="true">General</button>
@@ -1257,8 +1307,8 @@
         <div role="tabpanel" id="faq-p-compliance" aria-labelledby="faq-t-compliance" class="faq-group panel">
           <h3>Compliance | Questions buyers ask</h3>
           <div class="qa"><h4><button type="button" class="qa-btn" data-disclosure aria-expanded="true" aria-controls="faq-compliance-1" id="faq-compliance-1-q"><span>What is a digital battery passport?</span><span class="pm" aria-hidden="true"></span></button></h4><div class="qa-body" id="faq-compliance-1" role="region" aria-labelledby="faq-compliance-1-q"><p>A digital battery passport is a structured electronic record associated with an individual battery. It can connect required product, sustainability and lifecycle information with differentiated access rights for relevant stakeholders.</p></div></div>
-          <div class="qa"><h4><button type="button" class="qa-btn" data-disclosure aria-expanded="true" aria-controls="faq-compliance-2" id="faq-compliance-2-q"><span>Which batteries are covered by the EU battery passport requirement?</span><span class="pm" aria-hidden="true"></span></button></h4><div class="qa-body" id="faq-compliance-2" role="region" aria-labelledby="faq-compliance-2-q"><p>Article 77 of Regulation (EU) 2023/1542 covers EV batteries, light means of transport batteries and industrial batteries exceeding 2 kWh when placed on the EU market or put into service. The economic operator must evaluate applicable duties. See the scoped regulatory note and source <sup class="ref"><a href="#source-3" aria-label="Source 3">[3]</a></sup>.</p></div></div>
-          <div class="qa"><h4><button type="button" class="qa-btn" data-disclosure aria-expanded="true" aria-controls="faq-compliance-3" id="faq-compliance-3-q"><span>What is Battery Aadhaar in India?</span><span class="pm" aria-hidden="true"></span></button></h4><div class="qa-body" id="faq-compliance-3" role="region" aria-labelledby="faq-compliance-3-q"><p>Battery Aadhaar refers to India’s battery identification and lifecycle traceability initiative. The draft framework and Tata Elxsi’s demonstrator are relevant to readiness; confirm the current official legal status before describing it as mandatory. See sources <sup class="ref"><a href="#source-4" aria-label="Source 4">[4]</a></sup> and <sup class="ref"><a href="#source-5" aria-label="Source 5">[5]</a></sup>.</p></div></div>
+          <div class="qa"><h4><button type="button" class="qa-btn" data-disclosure aria-expanded="true" aria-controls="faq-compliance-2" id="faq-compliance-2-q"><span>Which batteries are covered by the EU battery passport requirement?</span><span class="pm" aria-hidden="true"></span></button></h4><div class="qa-body" id="faq-compliance-2" role="region" aria-labelledby="faq-compliance-2-q"><p>Article 77 of Regulation (EU) 2023/1542 covers EV batteries, light means of transport batteries and industrial batteries exceeding 2 kWh when placed on the EU market or put into service. The economic operator must evaluate applicable duties.</p></div></div>
+          <div class="qa"><h4><button type="button" class="qa-btn" data-disclosure aria-expanded="true" aria-controls="faq-compliance-3" id="faq-compliance-3-q"><span>What is Battery Aadhaar in India?</span><span class="pm" aria-hidden="true"></span></button></h4><div class="qa-body" id="faq-compliance-3" role="region" aria-labelledby="faq-compliance-3-q"><p>Battery Aadhaar refers to India’s battery identification and lifecycle traceability initiative. The draft framework and Tata Elxsi’s demonstrator are relevant to readiness; confirm the current official legal status before describing it as mandatory.</p></div></div>
           <div class="qa"><h4><button type="button" class="qa-btn" data-disclosure aria-expanded="true" aria-controls="faq-compliance-4" id="faq-compliance-4-q"><span>What is the difference between a battery passport and battery intelligence?</span><span class="pm" aria-hidden="true"></span></button></h4><div class="qa-body" id="faq-compliance-4" role="region" aria-labelledby="faq-compliance-4-q"><p>A passport organizes identity and lifecycle information; battery intelligence interprets available operational evidence to support decisions about condition, performance and risk. They can complement each other without being interchangeable.</p></div></div>
           <div class="faq-more" id="faq-more-compliance">
           <div class="qa"><h4><button type="button" class="qa-btn" data-disclosure aria-expanded="true" aria-controls="faq-compliance-5" id="faq-compliance-5-q"><span>Is an EU battery passport required for every insurer or financier?</span><span class="pm" aria-hidden="true"></span></button></h4><div class="qa-body" id="faq-compliance-5" role="region" aria-labelledby="faq-compliance-5-q"><p>No universal adoption obligation for insurers and financiers follows from Article 77. Responsibilities depend on the battery category, market placement and the organization’s role under applicable law.</p></div></div>
@@ -1307,7 +1357,7 @@
   </section>
 
   <!-- ================= 09 ENGAGE / CONTACT ================= -->
-  <section id="contact" class="section" aria-labelledby="h-contact">
+  <section id="contact" class="section bg-white" aria-labelledby="h-contact">
     <div class="container">
       <div class="contact-grid">
         <div class="contact-copy reveal">
@@ -1383,23 +1433,6 @@
     </div>
   </section>
 
-  <!-- ================= SOURCES ================= -->
-  <section id="sources" aria-labelledby="h-sources">
-    <div class="container">
-      <h2 id="h-sources">Sources</h2>
-      <ol class="src-list" role="list">
-        <li id="source-1"><span class="n">[1]</span><span>IEA, Global EV Outlook 2026, Trends in electric cars. <a href="https://www.iea.org/reports/global-ev-outlook-2026/trends-in-electric-cars" target="_blank" rel="noopener">https://www.iea.org/reports/global-ev-outlook-2026/trends-in-electric-cars</a></span></li>
-        <li id="source-2"><span class="n">[2]</span><span>IEA, Global EV Outlook 2026, Electric vehicle batteries. <a href="https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries" target="_blank" rel="noopener">https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries</a></span></li>
-        <li id="source-3"><span class="n">[3]</span><span>EUR-Lex, Regulation (EU) 2023/1542, consolidated 13 August 2026; Articles 77–78 and Annex XIII. <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/2026-08-13/eng/" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2023/1542/2026-08-13/eng/</a></span></li>
-        <li id="source-4"><span class="n">[4]</span><span>MoRTH, Draft Guidelines for Implementation of Battery Pack Aadhaar System, 30 December 2025. <a href="https://www.morth.gov.in/sites/default/files/Battery%20Pack%20Aadhaar%20Guideline_30122025.pdf" target="_blank" rel="noopener">https://www.morth.gov.in/sites/default/files/Battery%20Pack%20Aadhaar%20Guideline_30122025.pdf</a></span></li>
-        <li id="source-5"><span class="n">[5]</span><span>Tata Elxsi, Battery Aadhaar demonstrator. <a href="https://www.tataelxsi.com/news-and-events/press-releases/tata-elxsi-presents-battery-aadhaar-powered-by-mobius-at-battery-summit-2025" target="_blank" rel="noopener">https://www.tataelxsi.com/news-and-events/press-releases/tata-elxsi-presents-battery-aadhaar-powered-by-mobius-at-battery-summit-2025</a></span></li>
-        <li id="source-6"><span class="n">[6]</span><span>RMI, Understanding Residual Value Uncertainty in India's Evolving EV Market. <a href="https://rmi.org/resources/understanding-residual-value-uncertainty-in-indias-evolving-ev-market/" target="_blank" rel="noopener">https://rmi.org/resources/understanding-residual-value-uncertainty-in-indias-evolving-ev-market/</a></span></li>
-        <li id="source-7"><span class="n">[7]</span><span>Tata Elxsi, MOBIUS+ product and partnership information. <a href="https://www.tataelxsi.com/platforms/mobius-plus-digital-battery-passport" target="_blank" rel="noopener">https://www.tataelxsi.com/platforms/mobius-plus-digital-battery-passport</a></span></li>
-        <li id="source-8"><span class="n">[8]</span><span>Google Search Central, Guide to optimizing for generative AI features on Google Search. <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">https://developers.google.com/search/docs/fundamentals/ai-optimization-guide</a></span></li>
-      </ol>
-    </div>
-  </section>
-
 </main>
 
 <!-- Page behaviour: tabs, disclosures, explorer, motion. Nothing here sends data anywhere. -->
@@ -1441,6 +1474,8 @@
     // ---- Disclosures: commercial impact panels and FAQ answers (collapsed once JS runs) ----
     function setDisclosure(btn, open) {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var label = btn.querySelector('.disc-label');
+      if (label && btn.dataset.labelOpen) label.textContent = open ? btn.dataset.labelOpen : btn.dataset.labelClosed;
       var target = document.getElementById(btn.getAttribute('aria-controls'));
       if (target) target.hidden = !open;
     }
@@ -1603,9 +1638,8 @@
   <style>
     #footer {
       background: #0B1B33;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.78);
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 3.5rem 1.5rem 2.5rem;
       position: relative;
     }
     #footer::before {
@@ -1614,60 +1648,128 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
+      height: 2px;
       background: linear-gradient(90deg, #9BD117, #0083D7);
     }
-    #footer .footer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 2rem 3rem;
+    #footer .footer-inner { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.3fr);
+      gap: 2.5rem 2rem;
+      padding: 4.5rem 0 3.5rem;
     }
-    #footer .footer-brand { display: flex; flex-direction: column; gap: 1rem; }
-    #footer .footer-tag { margin: 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.8); }
-    #footer .footer-nav {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      max-width: 720px;
+    #footer .footer-brand { display: flex; flex-direction: column; gap: 1.1rem; }
+    #footer .footer-tag { margin: 0; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.85); }
+    #footer .footer-col-title {
+      margin: 0 0 1.1rem;
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
     }
-    #footer .footer-nav a {
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.7);
+    #footer .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+    #footer a { color: rgba(255, 255, 255, 0.72); text-decoration: none; border-radius: 4px; transition: color 0.2s ease; }
+    #footer .footer-links a { font-size: 0.9rem; }
+    #footer a:hover { color: #ffffff; text-decoration: underline; text-decoration-color: #9BD117; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+    #footer a:focus-visible { outline: 3px solid #9BD117; outline-offset: 3px; color: #ffffff; }
+    #footer .footer-cta {
+      align-self: start;
+      padding: 1.75rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    #footer .footer-cta a.footer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9BD117, #0083D7);
+      color: #0B1B33;
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      text-align: center;
       text-decoration: none;
-      border-radius: 4px;
-      transition: color 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    #footer .footer-nav a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
-    #footer a:focus-visible { outline: 3px solid #9BD117; outline-offset: 3px; }
+    #footer .footer-cta a.footer-btn:hover { color: #0B1B33; text-decoration: none; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 131, 215, 0.35); }
+    #footer .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.85rem;
+    }
+    #footer .footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.65); }
+    @media (max-width: 1080px) {
+      #footer .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #footer .footer-brand, #footer .footer-cta { grid-column: 1 / -1; }
+      #footer .footer-cta { max-width: 420px; }
+    }
+    @media (max-width: 600px) {
+      #footer .footer-top { grid-template-columns: 1fr 1fr; padding: 3.5rem 0 2.5rem; }
+      #footer .footer-cta { max-width: none; }
+      #footer .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 380px) {
+      #footer .footer-top { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { #footer * { transition: none !important; } }
   </style>
 
   <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius-2.png" alt="MOBIUS+ logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy">
-      <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius-2.png" alt="MOBIUS+ logo" style="max-height:36px;width:auto;object-fit:contain;display:block" loading="lazy">
+        <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
+      </div>
+
+      <nav aria-labelledby="footer-platform">
+        <h2 class="footer-col-title" id="footer-platform">Platform</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="#value-engine">Value Engine</a></li>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#compliance">Intelligence &amp; Compliance</a></li>
+          <li><a href="#technology">Technology</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-solutions">
+        <h2 class="footer-col-title" id="footer-solutions">Solutions</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="#insurance">Insurance</a></li>
+          <li><a href="#oems">OEMs</a></li>
+          <li><a href="#financiers">Financiers</a></li>
+          <li><a href="#asset-value">Asset Value &amp; RWA</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-resources">
+        <h2 class="footer-col-title" id="footer-resources">Resources</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-cta">
+        <a href="#contact" class="footer-btn">Request a business value consultation</a>
+      </div>
     </div>
 
-    <nav aria-label="Footer">
-      <ul class="footer-nav" role="list">
-        <li><a href="#value-engine">Value Engine</a></li>
-        <li><a href="#platform">Platform</a></li>
-        <li><a href="#compliance">Intelligence &amp; Compliance</a></li>
-        <li><a href="#technology">Technology</a></li>
-        <li><a href="#business-value">Business Value</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#sources">Sources</a></li>
-        <li><a href="/privacy-policy">Privacy Policy</a></li>
-      </ul>
-    </nav>
+    <div class="footer-bottom">
+      <p>© 2026 Tata Elxsi. All rights reserved.</p>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </div>
   </div>
 </footer>
 <!-- lpb-footer:end -->
