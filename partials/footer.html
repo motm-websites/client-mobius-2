@@ -22,8 +22,9 @@
       gap: 2.5rem 2rem;
       padding: 4.5rem 0 3.5rem;
     }
-    #footer .footer-brand { display: flex; flex-direction: column; gap: 1.1rem; }
-    #footer .footer-brand img { display: block; height: 44px; width: auto; }
+    #footer .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+    /* Logo never distorts: fixed height, natural width, contained */
+    #footer .footer-brand img { display: block; height: 48px; width: auto; max-width: 220px; object-fit: contain; flex-shrink: 0; }
     #footer .footer-tag { margin: 0; font-size: var(--fs-footer, 0.875rem); color: rgba(255, 255, 255, 0.85); }
     #footer .footer-col-title {
       margin: 0 0 1.1rem;
@@ -94,7 +95,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/images/mobius_logo-C0mQmByB.png" alt="MOBIUS+ – A Tata Elxsi Product" width="764" height="326" loading="lazy">
+        <img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
         <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
       </div>
 

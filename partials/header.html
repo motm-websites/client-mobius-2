@@ -13,18 +13,20 @@
     }
     #nav.scrolled { box-shadow: 0 6px 28px rgba(11, 27, 51, 0.28); }
     #nav .nav-inner {
-      max-width: 1320px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0 1.5rem;
-      height: 72px;
+      height: var(--nav-h, 80px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
-    #nav .nav-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; border-radius: 6px; }
-    #nav .nav-logo img { display: block; height: 40px; width: auto; }
-    @media (max-width: 767px) { #nav .nav-logo img { height: 32px; } }
+    #nav .nav-logo { display: flex; align-items: center; flex-shrink: 0; line-height: 0; text-decoration: none; border-radius: 6px; }
+    /* Logo never distorts: fixed height, natural width, contained */
+    #nav .nav-logo img { display: block; height: 52px; width: auto; max-width: none; object-fit: contain; flex-shrink: 0; }
+    @media (max-width: 1023px) { #nav .nav-logo img { height: 44px; } }
+    @media (max-width: 767px) { #nav .nav-logo img { height: 38px; } }
     #nav .nav-links {
       display: flex;
       align-items: center;
@@ -37,7 +39,7 @@
     }
     #nav .nav-links a {
       display: block;
-      padding: 0.5rem 0.7rem;
+      padding: 0.5rem 0.65rem;
       font-size: var(--fs-nav, 0.875rem);
       font-weight: 500;
       color: rgba(255, 255, 255, 0.78);
@@ -98,7 +100,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding: 0.75rem 1.5rem 1.5rem;
       gap: 0.125rem;
-      max-height: calc(100vh - 72px);
+      max-height: calc(100vh - var(--nav-h, 80px));
       overflow-y: auto;
     }
     #nav.mobile-open .nav-mobile-panel { display: flex; }
@@ -112,11 +114,12 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     #nav .nav-mobile-cta { margin-top: 1rem; padding: 0.85rem 1.25rem; }
-    @media (max-width: 1320px) {
-      #nav .nav-links a { padding: 0.5rem 0.5rem; }
-      #nav .nav-inner { gap: 1rem; }
+    @media (max-width: 1400px) {
+      #nav .nav-links a { padding: 0.5rem 0.4rem; }
+      #nav .nav-inner { gap: 0.75rem; }
+      #nav .nav-cta a { padding: 0.65rem 0.9rem; }
     }
-    @media (max-width: 1200px) {
+    @media (max-width: 1280px) {
       #nav .nav-links, #nav .nav-cta { display: none; }
       #nav .nav-hamburger { display: flex; }
     }
@@ -127,7 +130,7 @@
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="MOBIUS+ Home">
-      <img src="assets/images/mobius_logo-C0mQmByB.png" alt="MOBIUS+ – A Tata Elxsi Product" width="764" height="326" loading="eager">
+      <img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
     </a>
 
     <ul class="nav-links" role="list">
