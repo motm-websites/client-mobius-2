@@ -641,6 +641,37 @@
     .readmore-btn[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-1px); }
     .readmore-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
     .bg-navy .readmore-btn { color: #7FD0FF; }
+
+    /* =====================================================================
+       PHOTOGRAPHY (assets/new-images): <picture> with WebP srcset + original fallback
+       ===================================================================== */
+    picture { display: block; }
+    .media picture, .media img { width: 100%; height: auto; }
+    .media { box-shadow: 0 20px 50px rgba(11, 27, 51, 0.16); }
+    /* Hero: crop the 16:9 photo to 5:4, keeping the car and charger in frame */
+    .hero-media picture { border-radius: var(--radius-img); overflow: hidden; position: relative; z-index: 1; box-shadow: 0 30px 80px rgba(11, 27, 51, 0.30); }
+    .hero-media img.hero-img { aspect-ratio: 5 / 4; width: 100%; height: auto; object-fit: cover; object-position: 80% 60%; border-radius: 0; box-shadow: none; }
+    /* 07: full-width image above the decision lenses (crop sky/road only) */
+    .media-wide { margin: 0; }
+    .media-wide img { aspect-ratio: 21 / 9; object-fit: cover; object-position: center 62%; }
+    /* 06 banners: full width, object-fit cover, subject kept on the right */
+    .icp-banner picture, .icp-banner picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .aud-insurance .icp-banner img { object-position: 75% 60%; }
+    .aud-oems .icp-banner img { object-position: 70% 50%; }
+    .aud-financiers .icp-banner img { object-position: 72% 55%; }
+    .aud-asset-value .icp-banner img { object-position: 60% 45%; }
+    /* Overlay tuned for photos: white text stays ≥ 4.5:1 even over bright areas */
+    .icp-banner::after { background: linear-gradient(90deg, rgba(11, 27, 51, 0.95) 0%, rgba(11, 27, 51, 0.86) 45%, rgba(11, 27, 51, 0.28) 100%); }
+    .banner-inner h2 { text-shadow: 0 2px 18px rgba(11, 27, 51, 0.5); }
+    @media (max-width: 767px) {
+      .icp-banner { height: auto; min-height: 220px; }
+      .icp-banner::after { background: linear-gradient(0deg, rgba(11, 27, 51, 0.95) 0%, rgba(11, 27, 51, 0.82) 100%); }
+      .banner-inner { height: auto; min-height: 220px; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .banner-inner .aud-badge { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 0.6rem; }
+      .banner-inner .aud-badge svg { width: 22px; height: 22px; }
+      .media-wide img { aspect-ratio: 16 / 9; }
+      .hide-mobile { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -950,7 +981,7 @@
         </div>
         <div class="hero-media">
           <div class="hero-glow" aria-hidden="true"></div>
-          <img src="assets/images/hero-ev.webp" width="1200" height="1000" alt="Illustration of an electric vehicle with its battery pack highlighted and connected data points" fetchpriority="high" decoding="async">
+          <picture><source type="image/webp" srcset="assets/new-images/hero-ev-800.webp 800w, assets/new-images/hero-ev.webp 1600w" sizes="(max-width: 900px) 100vw, 600px"><img class="hero-img" src="assets/new-images/hero-ev.jpg" width="1600" height="900" alt="Electric car at a charging station at dusk, with its battery pack shown glowing through a transparent body" fetchpriority="high" decoding="async"></picture>
           <span class="glass-badge gb-1" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg>Insurance companies</span>
           <span class="glass-badge gb-2" aria-hidden="true"><svg class="ic"><use href="#i-car"/></svg>Automotive OEMs</span>
           <span class="glass-badge gb-3" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg>Financiers</span>
@@ -1007,7 +1038,7 @@
 
       <div class="media-split">
         <figure class="media reveal">
-          <img src="assets/images/battery-pack.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Illustration of an EV battery pack with its modules and a data connection">
+          <picture><source type="image/webp" srcset="assets/new-images/battery-pack-800.webp 800w, assets/new-images/battery-pack.webp 1600w" sizes="(max-width: 900px) 100vw, 600px"><img src="assets/new-images/battery-pack.jpg" width="1600" height="900" alt="Close-up of an open electric vehicle battery pack showing cells, modules and cabling" loading="lazy" decoding="async"></picture>
         </figure>
         <div class="panel accent engine-intro reveal">
           <h3>The Battery Value Engine</h3>
@@ -1070,7 +1101,7 @@
 
       <div class="media-split">
         <figure class="media reveal">
-          <img src="assets/images/data-network.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Illustration of separate systems connected through a central battery record">
+          <picture><source type="image/webp" srcset="assets/new-images/data-network-800.webp 800w, assets/new-images/data-network.webp 1600w" sizes="(max-width: 900px) 100vw, 600px"><img src="assets/new-images/data-network.png" width="1600" height="900" alt="Illustration of a battery at the centre, linked to a factory, a charging electric car, a service garage and a finance desk" loading="lazy" decoding="async"></picture>
         </figure>
         <div class="ps-stack">
           <div class="panel ps-problem reveal">
@@ -1178,7 +1209,7 @@
           <p class="lead">The commercial value of a battery cannot be inferred from age or mileage alone. Calendar ageing, cycle ageing, chemistry, temperature exposure and charging behaviour can influence its usable capacity and performance. Decision-makers need to understand what the available measurements can and cannot establish.</p>
         </div>
         <figure class="media reveal">
-          <img src="assets/images/battery-lab.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Illustration of a battery cell cross-section showing electrode layers beside a laboratory flask">
+          <picture><source type="image/webp" srcset="assets/new-images/battery-lab-800.webp 800w, assets/new-images/battery-lab.webp 1600w" sizes="(max-width: 900px) 100vw, 540px"><img src="assets/new-images/battery-lab.png" width="1600" height="901" alt="Researcher in a laboratory examining a cylindrical battery cell next to test equipment and a battery module" loading="lazy" decoding="async"></picture>
         </figure>
       </div>
 
@@ -1237,7 +1268,7 @@
     <!-- ---------- Insurance ---------- -->
     <article id="insurance" class="icp aud-insurance" aria-labelledby="h-insurance">
       <div class="icp-banner">
-        <img src="assets/images/insurance.webp" width="2000" height="720" loading="lazy" decoding="async" alt="Illustration of a shield protecting an electric vehicle">
+        <picture><source type="image/webp" srcset="assets/new-images/insurance-800.webp 800w, assets/new-images/insurance.webp 1600w" sizes="100vw"><img src="assets/new-images/insurance.png" width="1600" height="819" alt="Electric SUV on a road at night inside a glowing protective dome, with its battery pack visible" loading="lazy" decoding="async"></picture>
         <div class="container banner-inner">
           <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
           <p class="eyebrow">06 / BUSINESS VALUE — INSURANCE</p>
@@ -1297,7 +1328,7 @@
     <!-- ---------- OEMs ---------- -->
     <article id="oems" class="icp aud-oems" aria-labelledby="h-oems">
       <div class="icp-banner">
-        <img src="assets/images/oem-factory.webp" width="2000" height="720" loading="lazy" decoding="async" alt="Illustration of an electric vehicle on an assembly line beside a robotic arm">
+        <picture><source type="image/webp" srcset="assets/new-images/oem-factory-800.webp 800w, assets/new-images/oem-factory.webp 1600w" sizes="100vw"><img src="assets/new-images/oem-factory.png" width="1600" height="819" alt="Car body on an assembly line as a robotic arm lowers a battery pack into place" loading="lazy" decoding="async"></picture>
         <div class="container banner-inner">
           <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-factory"/></svg></span>
           <p class="eyebrow">06 / BUSINESS VALUE — OEMS</p>
@@ -1358,7 +1389,7 @@
     <!-- ---------- Financiers ---------- -->
     <article id="financiers" class="icp aud-financiers" aria-labelledby="h-financiers">
       <div class="icp-banner">
-        <img src="assets/images/finance.webp" width="2000" height="720" loading="lazy" decoding="async" alt="Illustration of a bank building holding a battery, linked to a stack of coins">
+        <picture><source type="image/webp" srcset="assets/new-images/finance-800.webp 800w, assets/new-images/finance.webp 1600w" sizes="100vw"><img src="assets/new-images/finance.png" width="1600" height="818" alt="Model electric car on an office desk beside a tablet and clipboard, with a projected battery pack above it" loading="lazy" decoding="async"></picture>
         <div class="container banner-inner">
           <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
           <p class="eyebrow">06 / BUSINESS VALUE — FINANCIERS</p>
@@ -1418,7 +1449,7 @@
     <!-- ---------- Asset value & RWA ---------- -->
     <article id="asset-value" class="icp aud-asset-value" aria-labelledby="h-asset-value">
       <div class="icp-banner">
-        <img src="assets/images/circular.webp" width="2000" height="720" loading="lazy" decoding="async" alt="Illustration of a circular battery lifecycle linking vehicle use, second life and recycling">
+        <picture><source type="image/webp" srcset="assets/new-images/circular-800.webp 800w, assets/new-images/circular.webp 1600w" sizes="100vw"><img src="assets/new-images/circular.png" width="1600" height="819" alt="Illustration of a battery pack at the centre of a loop linking an electric car, stationary energy storage and a recycling plant" loading="lazy" decoding="async"></picture>
         <div class="container banner-inner">
           <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-coins"/></svg></span>
           <p class="eyebrow">06 / BUSINESS VALUE — ASSET VALUE AND RWA</p>
@@ -1455,16 +1486,11 @@
   <!-- ================= 07 INTERACT ================= -->
   <section id="experience" class="section bg-grey pattern-dots" aria-labelledby="h-experience">
     <div class="container">
-      <div class="head-split">
-        <div class="section-head reveal">
+      <div class="section-head reveal">
           <p class="eyebrow">07 / INTERACT</p>
           <h2 id="h-experience" class="tagline">Same vehicle specification. Different battery journeys.</h2>
           <p class="lead">Consider two hypothetical EVs of the same age and model. One has operated within moderate temperature and charging conditions; the other has experienced heavier operating stress. Their actual health and remaining utility may differ. A commercial decision based solely on age or mileage may miss that distinction.</p>
         </div>
-        <figure class="media reveal">
-          <img src="assets/images/two-evs.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Illustration of two identical electric vehicles, one with a calm operating pattern and one with an intensive pattern">
-        </figure>
-      </div>
 
       <div class="explorer">
         <div class="panel accent reveal">
@@ -1489,6 +1515,9 @@
             </div>
           </div>
         </div>
+
+        <figure class="media media-wide reveal"><picture><source type="image/webp" srcset="assets/new-images/two-evs-800.webp 800w, assets/new-images/two-evs.webp 1600w" sizes="(max-width: 1240px) 100vw, 1200px"><img src="assets/new-images/two-evs.png" width="1600" height="818" alt="The same electric SUV shown twice: driving through a mild green landscape and through a hot desert, with its battery highlighted" loading="lazy" decoding="async"></picture></figure>
+
 
         <div class="grid-3 lens">
           <div class="card feature-card aud-insurance reveal"><span class="f-icon aud-tint" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span><p><strong>For insurers:</strong> what additional evidence would help an underwriter or claims specialist assess battery-specific exposure?</p></div>
@@ -1702,8 +1731,8 @@
           <p class="eyebrow">09 / ENGAGE</p>
           <h2 id="h-contact">Build your next business model.</h2>
           <p>The right starting point is not a generic product demonstration. It is a discussion about the decision you want to improve, the evidence available to support it and the economic outcome you want to measure.</p>
-          <figure class="media contact-media">
-            <img src="assets/images/consultation.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Illustration of two conversation bubbles, one with a battery and one with an idea, connected to a target">
+          <figure class="media contact-media hide-mobile">
+            <picture><source type="image/webp" srcset="assets/new-images/consultation-800.webp 800w, assets/new-images/consultation.webp 1600w" sizes="(max-width: 900px) 100vw, 500px"><img src="assets/new-images/consultation.png" width="1600" height="818" alt="Four colleagues in a meeting room discussing a battery lifecycle diagram on a wall screen" loading="lazy" decoding="async"></picture>
           </figure>
         </div>
         <div class="form-box reveal">
