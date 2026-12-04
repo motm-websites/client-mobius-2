@@ -743,6 +743,102 @@
     .rel-card p { margin-bottom: 1.25rem; }
     .section-head h2 + .readmore { margin-top: 1.25rem; }
     .card-btn { margin-top: auto; align-self: stretch; justify-content: center; white-space: normal; text-align: center; padding: 0.75rem 1.25rem; font-size: var(--fs-small); }
+    /* =====================================================================
+       HERO (first screen) + INTRO + STATS BAND
+       ===================================================================== */
+    #discover.hero-x {
+      position: relative; overflow: hidden; display: flex; align-items: center;
+      min-height: min(calc(100vh - var(--nav-h)), 820px);
+      min-height: min(calc(100svh - var(--nav-h)), 820px);
+      padding: 40px 0 76px;
+      background:
+        radial-gradient(rgba(11, 27, 51, 0.06) 1.1px, transparent 1.3px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #FFFFFF 0%, #F3F7FB 100%);
+    }
+    .hero-x-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 3vw, 3rem); align-items: center; width: 100%; }
+    .hero-x h1 { font-size: 3.75rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: #0B1B33; margin: 0; max-width: 640px; }
+    .hl-hero { color: #0083D7; }
+    @supports (-webkit-background-clip: text) { .hl-hero { background: linear-gradient(90deg, #9BD117 0%, #0083D7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; } }
+    .hero-x-sub { margin: 1.25rem 0 2rem; max-width: 560px; font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; line-height: 1.4; color: rgba(11, 27, 51, 0.8); }
+    .hero-x-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .btn-hero, .btn-hero-outline { height: 52px; padding: 0 1.25rem; font-size: 0.9375rem; white-space: nowrap; font-weight: 600; border-radius: 999px; }
+    /* Deeper shades of the brand gradient so white text keeps ≥ 4.5:1 */
+    .btn-hero { background: linear-gradient(90deg, #3F7F0C 0%, #006BB0 100%); color: #FFFFFF; box-shadow: 0 10px 28px rgba(0, 107, 176, 0.30); }
+    .btn-hero .ic { width: 20px; height: 20px; stroke: #FFFFFF; stroke-width: 2.2; transition: transform 0.25s var(--ease); }
+    .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0, 107, 176, 0.38); }
+    .btn-hero:hover .ic { transform: translateX(3px); }
+    .btn-hero-outline { background: rgba(255, 255, 255, 0.7); color: #0B1B33; box-shadow: inset 0 0 0 2px #0B1B33; }
+    .btn-hero-outline:hover { background: #0B1B33; color: #FFFFFF; }
+    .hero-x-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 0; padding: 0; }
+    .hero-x-pills a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.95rem; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line-strong); font-size: var(--fs-nav); font-weight: 600; color: #0B1B33; text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease; }
+    .hero-x-pills a:hover { border-color: #0083D7; color: #006BB0; }
+    .hero-x-pills .ic { width: 16px; height: 16px; stroke: #0083D7; stroke-width: 2; }
+
+    .hero-x-media { position: relative; }
+    .hero-x-media picture { position: relative; z-index: 1; border-radius: 24px; overflow: hidden; box-shadow: 0 34px 90px rgba(11, 27, 51, 0.28); }
+    .hero-x-img { display: block; width: 100%; height: clamp(320px, calc(100vh - 220px), 560px); object-fit: cover; object-position: 78% 60%; }
+    @media (min-width: 1360px) { .hero-x-media { margin-right: -56px; } }
+    .hero-x-glow { position: absolute; z-index: 0; inset: -16% -12%; border-radius: 50%;
+      background: radial-gradient(closest-side at 60% 45%, rgba(0, 181, 223, 0.30), transparent 70%), radial-gradient(closest-side at 35% 70%, rgba(155, 209, 23, 0.26), transparent 70%); filter: blur(24px); }
+    .glass-x { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1rem 0.6rem 0.65rem; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 34px rgba(11, 27, 51, 0.22); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-nav); color: #0B1B33; white-space: nowrap; animation: floaty 6s ease-in-out infinite; }
+    .glass-x .ic { width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: linear-gradient(90deg, #9BD117, #0083D7); stroke: #0B1B33; stroke-width: 2.2; }
+    .gx-1 { top: 9%; left: -28px; }
+    .gx-2 { bottom: 10%; right: 28px; animation-delay: -3s; }
+
+    /* Entrance motion */
+    @keyframes heroUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes heroIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+    .hero-x-copy > * { animation: heroUp 0.8s var(--ease) both; }
+    .hero-x-copy > :nth-child(2) { animation-delay: 0.08s; }
+    .hero-x-copy > :nth-child(3) { animation-delay: 0.16s; }
+    .hero-x-copy > :nth-child(4) { animation-delay: 0.24s; }
+    .hero-x-copy > :nth-child(5) { animation-delay: 0.32s; }
+    .hero-x-media { animation: heroIn 1.1s var(--ease) 0.15s both; }
+
+    /* Scroll indicator */
+    .hero-x-scroll { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line-strong); color: #0B1B33; animation: nudge 2.2s ease-in-out infinite; }
+    .hero-x-scroll .ic { width: 20px; height: 20px; stroke-width: 2.2; }
+    @keyframes nudge { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+    @media (prefers-reduced-motion: reduce) { .hero-x-copy > *, .hero-x-media, .glass-x, .hero-x-scroll { animation: none !important; } }
+
+    @media (max-width: 1023px) { .hero-x h1 { font-size: 2.75rem; } .hero-x-sub { font-size: 1.25rem; } }
+    @media (max-width: 900px) {
+      #discover.hero-x { min-height: 0; padding: 36px 0 56px; }
+      .hero-x-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-x-img { height: 280px; }
+      .gx-1 { left: 12px; top: 12px; }
+      .gx-2 { right: 12px; bottom: 12px; }
+      .hero-x-scroll { display: none; }
+    }
+    @media (max-width: 767px) {
+      .hero-x h1 { font-size: 2.125rem; }
+      .hero-x-sub { font-size: 1.125rem; margin-bottom: 1.5rem; }
+      .hero-x-ctas .btn { width: 100%; justify-content: center; white-space: normal; }
+      .glass-x { font-size: 0.75rem; padding: 0.4rem 0.75rem 0.4rem 0.45rem; }
+      .glass-x .ic { width: 22px; height: 22px; padding: 4px; }
+    }
+
+    /* Intro section */
+    #intro.section { padding-top: 104px; }
+    @media (max-width: 760px) { #intro.section { padding-top: 64px; } }
+    .intro-x-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+    .intro-x-text .lead { font-size: 1.125rem; color: #0B1B33; }
+    .intro-x-text p { color: var(--text-body); max-width: 680px; }
+    .intro-x-points { list-style: none; margin: 0; padding: clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: 1.35rem; background: #F3F7FB; border-radius: 20px; border-left: 5px solid #0083D7; }
+    .intro-x-points li { display: flex; align-items: flex-start; gap: 1rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.35; color: #0B1B33; }
+    .ix-icon { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #9BD117, #0083D7); }
+    .ix-icon .ic { width: 20px; height: 20px; stroke: #0B1B33; stroke-width: 2.6; }
+    @media (max-width: 900px) { .intro-x-grid { grid-template-columns: 1fr; } .intro-x-points li { font-size: 1.125rem; } }
+    .card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .card-link:hover { transform: translateY(-3px); }
+    .card-link .card-arrow { margin-top: auto; padding-top: 1rem; color: #006BB0; }
+    .card-link .card-arrow .ic { width: 22px; height: 22px; stroke-width: 2; transition: transform 0.25s var(--ease); }
+    .card-link:hover .card-arrow .ic { transform: translateX(4px); }
+
+    /* Stats band as its own section */
+    .stats-x .stat-band { margin-top: 0; padding: 0; background: transparent; border: 0; }
   </style>
 </head>
 <body>
@@ -1030,57 +1126,75 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- ================= 01 DISCOVER ================= -->
-  <section id="discover" class="section bg-white hero" aria-labelledby="h-discover">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Battery Intelligence Platform</p>
-          <h1 id="h-discover">Battery Intelligence <span class="hl">in the Cloud.</span></h1>
-          <p class="hero-sub">Know the battery. Understand the risk. Unlock its economic value.</p>
-          <p class="lead">Every electric vehicle carries a battery whose condition changes throughout its operating life. Yet the businesses that insure, manufacture and finance these vehicles often make consequential decisions without a connected view of that battery's identity, operating history and health.</p>
-          <p class="hero-intro">MOBIUS+ by Tata Elxsi connects battery science, trusted digital records and lifecycle intelligence to help enterprises turn battery information into better-informed commercial decisions.</p>
-          <ul class="hero-points" role="list">
-            <li><svg class="ic"><use href="#i-check"/></svg>Understand exposure before it becomes a cost.</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Evaluate the asset behind a warranty, policy or loan.</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Explore services that generate value beyond the original vehicle sale.</li>
-          </ul>
-          <div class="cta-row">
-            <a href="#contact" class="btn btn-primary">Explore your business opportunity</a>
-            <a href="#contact" class="btn btn-secondary">Experience the Battery Value Engine</a>
-          </div>
+  <!-- ================= 01 HERO (first screen) ================= -->
+  <section id="discover" class="hero-x" aria-labelledby="h-discover">
+    <div class="container hero-x-grid">
+      <div class="hero-x-copy">
+        <p class="eyebrow">Battery Intelligence Platform</p>
+        <h1 id="h-discover">Battery Intelligence <span class="hl-hero">in the Cloud.</span></h1>
+        <p class="hero-x-sub">Know the battery. Understand the risk. Unlock its economic value.</p>
+        <div class="hero-x-ctas">
+          <a href="#contact" class="btn btn-hero">Explore your business opportunity<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#value-engine" class="btn btn-hero-outline">Experience the Battery Value Engine</a>
         </div>
-        <div class="hero-media">
-          <div class="hero-glow" aria-hidden="true"></div>
-          <picture><source type="image/webp" srcset="assets/new-images/hero-ev-800.webp 800w, assets/new-images/hero-ev.webp 1600w" sizes="(max-width: 900px) 100vw, 600px"><img class="hero-img" src="assets/new-images/hero-ev.jpg" width="1600" height="900" alt="Electric car at a charging station at dusk, with its battery pack shown glowing through a transparent body" fetchpriority="high" decoding="async"></picture>
-          <span class="glass-badge gb-1" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg>Insurance companies</span>
-          <span class="glass-badge gb-2" aria-hidden="true"><svg class="ic"><use href="#i-car"/></svg>Automotive OEMs</span>
-          <span class="glass-badge gb-3" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg>Financiers</span>
-        </div>
+        <ul class="hero-x-pills" role="list">
+          <li><a href="#insurance"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Insurance companies</a></li>
+          <li><a href="#oems"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>Automotive OEMs</a></li>
+          <li><a href="#financiers"><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg>Financiers</a></li>
+        </ul>
       </div>
+      <div class="hero-x-media">
+        <div class="hero-x-glow" aria-hidden="true"></div>
+        <picture><source type="image/webp" srcset="assets/new-images/hero-ev-800.webp 800w, assets/new-images/hero-ev.webp 1600w" sizes="(max-width: 900px) 100vw, 680px"><img class="hero-x-img" src="assets/new-images/hero-ev.jpg" width="1600" height="900" alt="Electric car at a charging station at dusk, with its battery pack shown glowing through a transparent body" fetchpriority="high" decoding="async"></picture>
+        <span class="glass-x gx-1" aria-hidden="true"><svg class="ic"><use href="#i-fingerprint"/></svg>Battery identity</span>
+        <span class="glass-x gx-2" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg>Lifecycle intelligence</span>
+      </div>
+    </div>
+    <a href="#intro" class="hero-x-scroll" aria-label="Scroll to the introduction"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
 
-      <div class="intro-grid reveal">
-        <p>MOBIUS+ is Tata Elxsi’s battery lifecycle and intelligence platform, connecting battery identity, traceability and available condition evidence to support insurance risk assessment, OEM warranty management and EV asset financing decisions. The platform’s commercial workflows depend on authorized data, integration and validated capabilities.</p>
+  <!-- ================= INTRO (content moved out of the hero) ================= -->
+  <section id="intro" class="section bg-white intro-x" aria-label="Introduction">
+    <div class="container">
+      <div class="intro-x-grid">
+        <div class="intro-x-text reveal">
+          <p class="lead">Every electric vehicle carries a battery whose condition changes throughout its operating life. Yet the businesses that insure, manufacture and finance these vehicles often make consequential decisions without a connected view of that battery's identity, operating history and health.</p>
+          <p>MOBIUS+ is Tata Elxsi’s battery lifecycle and intelligence platform, connecting battery identity, traceability and available condition evidence to support insurance risk assessment, OEM warranty management and EV asset financing decisions. The platform’s commercial workflows depend on authorized data, integration and validated capabilities.</p>
+          <p>MOBIUS+ by Tata Elxsi connects battery science, trusted digital records and lifecycle intelligence to help enterprises turn battery information into better-informed commercial decisions.</p>
+        </div>
+        <ul class="intro-x-points reveal" role="list">
+          <li><span class="ix-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>Understand exposure before it becomes a cost.</li>
+          <li><span class="ix-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>Evaluate the asset behind a warranty, policy or loan.</li>
+          <li><span class="ix-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>Explore services that generate value beyond the original vehicle sale.</li>
+        </ul>
       </div>
 
       <div class="grid-3 icp-cards">
-        <div class="card aud-card aud-insurance reveal">
+        <a href="#insurance" class="card aud-card aud-insurance card-link reveal">
           <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
           <h3 class="card-title">Insurance companies</h3><p>Understand battery-specific exposure, improve the evidence available for underwriting and claims, and explore condition-informed insurance products.</p>
-        </div>
-        <div class="card aud-card aud-oems reveal">
+          <span class="card-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="#oems" class="card aud-card aud-oems card-link reveal">
           <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-car"/></svg></span>
           <h3 class="card-title">Automotive OEMs</h3><p>Understand how batteries perform in the field, manage warranty exposure, support regulatory readiness and explore connected after-sales services.</p>
-        </div>
-        <div class="card aud-card aud-financiers reveal">
+          <span class="card-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="#financiers" class="card aud-card aud-financiers card-link reveal">
           <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
           <h3 class="card-title">Financiers</h3><p>Evaluate the condition of the underlying asset, support collateral and residual-value assessments, and explore new asset-backed financing models.</p>
-        </div>
+          <span class="card-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
+    </div>
+  </section>
 
+  <!-- ================= STATISTICS BAND ================= -->
+  <section id="market" class="section bg-grey stats-x" aria-labelledby="h-market">
+    <div class="container">
       <div class="stat-band reveal">
         <div>
-          <h2>A growing asset base. <span class="hl">A growing need for intelligence.</span></h2>
+          <h2 id="h-market">A growing asset base. <span class="hl">A growing need for intelligence.</span></h2>
           <p>More than 20 million electric cars were sold worldwide in 2025, up 20% from 2024. EV battery deployment reached 1.2 TWh in 2025, nearly 30% higher than in 2024. The scale of the installed battery base makes it increasingly important to understand condition, risk and value after vehicles leave the factory.</p>
           <p class="stat-note">These are industry figures, not MOBIUS+ deployment metrics.</p>
         </div>
@@ -1094,7 +1208,7 @@
   </section>
 
   <!-- ================= 02 EXPERIENCE / VALUE ENGINE ================= -->
-  <section id="value-engine" class="section bg-grey pattern-dots" aria-labelledby="h-value-engine">
+  <section id="value-engine" class="section bg-tint pattern-dots" aria-labelledby="h-value-engine">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Battery Value Engine</p>
