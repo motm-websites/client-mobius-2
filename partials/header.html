@@ -1,4 +1,4 @@
-<nav id="nav">
+<nav id="nav" aria-label="Primary">
   <style>
     #nav {
       position: fixed;
@@ -6,36 +6,27 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      background: #0B1B33;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: box-shadow 0.3s ease;
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
     }
-    #nav.scrolled {
-      border-color: rgba(0, 131, 215, 0.12);
-      box-shadow: 0 2px 24px rgba(0, 131, 215, 0.08);
-      background: rgba(255, 255, 255, 0.97);
-    }
+    #nav.scrolled { box-shadow: 0 6px 28px rgba(11, 27, 51, 0.28); }
     #nav .nav-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0 2rem;
-      height: 68px;
+      padding: 0 1.5rem;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2rem;
+      gap: 1.5rem;
     }
-    #nav .nav-logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
+    #nav .nav-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; border-radius: 6px; }
     #nav .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.125rem;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -44,178 +35,128 @@
     }
     #nav .nav-links a {
       display: block;
-      padding: 0.45rem 0.75rem;
+      padding: 0.5rem 0.7rem;
       font-size: 0.8125rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--brand-fg, #111111);
+      color: rgba(255, 255, 255, 0.78);
       text-decoration: none;
-      border-radius: 6px;
-      transition: color 0.2s ease, background 0.2s ease;
+      border-radius: 8px;
       white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
     }
-    #nav .nav-links a:hover {
-      color: var(--brand-accent, #0083d7);
-      background: rgba(0, 131, 215, 0.06);
-    }
-    #nav .nav-links a.nav-current {
-      color: var(--brand-accent, #0083d7);
-    }
-    #nav .nav-cta {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    #nav .nav-cta a {
+    #nav .nav-links a:hover { color: #ffffff; background: rgba(255, 255, 255, 0.07); }
+    #nav .nav-links a.nav-current { color: #ffffff; background: rgba(255, 255, 255, 0.09); box-shadow: inset 0 -2px 0 #9BD117; }
+    #nav .nav-cta a,
+    #nav .nav-mobile-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.5rem 1.25rem;
+      padding: 0.65rem 1.15rem;
       font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-      background: var(--brand-accent, #0083d7);
-      border-radius: 7px;
+      font-weight: 700;
+      color: #0B1B33;
+      background: linear-gradient(90deg, #9BD117, #0083D7);
+      border-radius: 999px;
       text-decoration: none;
-      transition: background 0.2s ease, transform 0.15s ease;
       white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    #nav .nav-cta a:hover {
-      background: var(--brand-accent-2, #9bd117);
-      transform: translateY(-1px);
-    }
+    #nav .nav-cta a:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0, 131, 215, 0.35); }
+    #nav a:focus-visible,
+    #nav button:focus-visible { outline: 3px solid #9BD117; outline-offset: 3px; }
     #nav .nav-hamburger {
       display: none;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       gap: 5px;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       background: none;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       cursor: pointer;
       padding: 0;
-      border-radius: 6px;
-      transition: background 0.2s ease;
-    }
-    #nav .nav-hamburger:hover {
-      background: rgba(0, 131, 215, 0.06);
+      border-radius: 10px;
     }
     #nav .nav-hamburger span {
       display: block;
-      width: 22px;
+      width: 20px;
       height: 2px;
-      background: var(--brand-fg, #111111);
+      background: #ffffff;
       border-radius: 2px;
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
-    #nav.mobile-open .nav-hamburger span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    #nav.mobile-open .nav-hamburger span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    #nav.mobile-open .nav-hamburger span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
+    #nav.mobile-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav.mobile-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    #nav.mobile-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
     #nav .nav-mobile-panel {
       display: none;
       flex-direction: column;
-      background: var(--brand-bg, #ffffff);
-      border-top: 1px solid rgba(0, 131, 215, 0.1);
-      padding: 1rem 2rem 1.5rem;
-      gap: 0.25rem;
+      background: #0B1B33;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.75rem 1.5rem 1.5rem;
+      gap: 0.125rem;
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
     }
-    #nav.mobile-open .nav-mobile-panel {
-      display: flex;
-    }
-    #nav .nav-mobile-panel a {
+    #nav.mobile-open .nav-mobile-panel { display: flex; }
+    #nav .nav-mobile-panel a:not(.nav-mobile-cta) {
       display: block;
-      padding: 0.6rem 0.75rem;
-      font-size: 0.9rem;
+      padding: 0.75rem 0.5rem;
+      font-size: 0.95rem;
       font-weight: 500;
-      color: var(--brand-fg, #111111);
+      color: rgba(255, 255, 255, 0.85);
       text-decoration: none;
-      border-radius: 6px;
-      transition: color 0.2s ease, background 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    #nav .nav-mobile-panel a:hover {
-      color: var(--brand-accent, #0083d7);
-      background: rgba(0, 131, 215, 0.06);
+    #nav .nav-mobile-cta { margin-top: 1rem; padding: 0.85rem 1.25rem; font-size: 0.9rem; }
+    @media (max-width: 1240px) {
+      #nav .nav-links a { padding: 0.5rem 0.5rem; font-size: 0.78rem; }
     }
-    #nav .nav-mobile-panel .nav-mobile-cta {
-      margin-top: 0.5rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.65rem 1.25rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--brand-accent, #0083d7);
-      border-radius: 7px;
-      text-align: center;
+    @media (max-width: 1100px) {
+      #nav .nav-links, #nav .nav-cta { display: none; }
+      #nav .nav-hamburger { display: flex; }
     }
-    #nav .nav-mobile-panel .nav-mobile-cta:hover {
-      background: var(--brand-accent-2, #9bd117);
-    }
-    @media (max-width: 1024px) {
-      #nav .nav-links {
-        gap: 0;
-      }
-      #nav .nav-links a {
-        padding: 0.45rem 0.55rem;
-        font-size: 0.775rem;
-      }
-    }
-    @media (max-width: 860px) {
-      #nav .nav-links,
-      #nav .nav-cta {
-        display: none;
-      }
-      #nav .nav-hamburger {
-        display: flex;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      #nav *, #nav { transition: none !important; }
     }
   </style>
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="MOBIUS+ Home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius-2.png" alt="MOBIUS+ logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/mobius-2.png" alt="MOBIUS+ logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="eager">
     </a>
 
     <ul class="nav-links" role="list">
-      <li><a href="#platform-overview">Platform</a></li>
-      <li><a href="#battery-identity">Identity</a></li>
-      <li><a href="#battery-condition">Condition</a></li>
-      <li><a href="#battery-lifecycle">Lifecycle</a></li>
-      <li><a href="#use-cases">Use Cases</a></li>
-      <li><a href="#why-mobius">Why MOBIUS+</a></li>
-      <li><a href="#contact-form">Contact</a></li>
+      <li><a href="#value-engine">Value Engine</a></li>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#compliance">Intelligence &amp; Compliance</a></li>
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#business-value">Business Value</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
 
     <div class="nav-cta">
-      <a href="#contact-form">Get in Touch</a>
+      <a href="#contact">Explore your business opportunity</a>
     </div>
 
-    <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+    <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </div>
 
-  <div class="nav-mobile-panel" role="navigation" aria-label="Mobile navigation">
-    <a href="#platform-overview">Platform</a>
-    <a href="#battery-identity">Identity</a>
-    <a href="#battery-condition">Condition</a>
-    <a href="#battery-lifecycle">Lifecycle</a>
-    <a href="#use-cases">Use Cases</a>
-    <a href="#why-mobius">Why MOBIUS+</a>
-    <a href="#contact-form">Contact</a>
-    <a href="#contact-form" class="nav-mobile-cta">Get in Touch</a>
+  <div class="nav-mobile-panel" id="nav-mobile-panel">
+    <a href="#value-engine">Value Engine</a>
+    <a href="#platform">Platform</a>
+    <a href="#compliance">Intelligence &amp; Compliance</a>
+    <a href="#technology">Technology</a>
+    <a href="#business-value">Business Value</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-mobile-cta">Explore your business opportunity</a>
   </div>
 
   <script>
@@ -223,81 +164,38 @@
       var nav = document.getElementById('nav');
       if (!nav) return;
 
-      // Scroll state
-      function onScroll() {
-        if (window.scrollY > 24) {
-          nav.classList.add('scrolled');
-        } else {
-          nav.classList.remove('scrolled');
-        }
-      }
+      function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      // Hamburger toggle
       var hamburger = nav.querySelector('.nav-hamburger');
-      if (hamburger) {
-        hamburger.addEventListener('click', function () {
-          var open = nav.classList.toggle('mobile-open');
-          hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
+      function setOpen(open) {
+        nav.classList.toggle('mobile-open', open);
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       }
-
-      // Close mobile menu on anchor click
-      var mobileLinks = nav.querySelectorAll('.nav-mobile-panel a');
-      mobileLinks.forEach(function (link) {
-        link.addEventListener('click', function () {
-          nav.classList.remove('mobile-open');
-          if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
-        });
+      hamburger.addEventListener('click', function () { setOpen(!nav.classList.contains('mobile-open')); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('mobile-open')) { setOpen(false); hamburger.focus(); }
+      });
+      nav.querySelectorAll('.nav-mobile-panel a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
       });
 
-      // Smooth scroll for all anchor links in nav
-      var allNavLinks = nav.querySelectorAll('a[href^="#"]');
-      allNavLinks.forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          var target = document.querySelector(link.getAttribute('href'));
-          if (target) {
-            e.preventDefault();
-            var offset = nav.offsetHeight || 68;
-            var top = target.getBoundingClientRect().top + window.scrollY - offset - 8;
-            window.scrollTo({ top: top, behavior: 'smooth' });
-          }
-        });
-      });
-
-      // Active section highlighting via IntersectionObserver
-      var sections = [
-        { id: 'platform-overview', href: '#platform-overview' },
-        { id: 'battery-identity', href: '#battery-identity' },
-        { id: 'battery-condition', href: '#battery-condition' },
-        { id: 'battery-lifecycle', href: '#battery-lifecycle' },
-        { id: 'use-cases', href: '#use-cases' },
-        { id: 'why-mobius', href: '#why-mobius' },
-        { id: 'contact-form', href: '#contact-form' }
-      ];
-
+      // Highlight the nav link for the section currently in view
+      var ids = ['value-engine', 'platform', 'compliance', 'technology', 'business-value', 'experience', 'contact'];
       if ('IntersectionObserver' in window) {
-        var activeSection = null;
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              activeSection = entry.target.id;
-              var allLinks = nav.querySelectorAll('.nav-links a, .nav-mobile-panel a');
-              allLinks.forEach(function (a) {
-                a.classList.remove('nav-current');
-                if (a.getAttribute('href') === '#' + activeSection) {
-                  a.classList.add('nav-current');
-                }
-              });
-            }
+            if (!entry.isIntersecting) return;
+            nav.querySelectorAll('.nav-links a').forEach(function (a) {
+              var on = a.getAttribute('href') === '#' + entry.target.id;
+              a.classList.toggle('nav-current', on);
+              if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+            });
           });
-        }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
-
-        sections.forEach(function (s) {
-          var el = document.getElementById(s.id);
-          if (el) observer.observe(el);
-        });
+        }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+        ids.forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
       }
     })();
   </script>
