@@ -129,10 +129,10 @@
     #nav .nav-mobile-panel a:not(.nav-mobile-cta):hover { color: #ffffff; }
     #nav .nav-mobile-cta { display: flex; width: 100%; min-height: 48px; margin-top: 20px; font-size: 1rem; }
 
-    /* 1024–1359px: header CTA hidden, because logo + 7 links + CTA do not fit on one line */
-    @media (max-width: 1359px) {
-      #nav .nav-cta { display: none; }
-    }
+    /* Arrow icon in the CTA */
+    #nav .nav-arrow { width: 16px; height: 16px; margin-left: 6px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* 1024px and up: logo + 4 links + CTA fit on one line */
     @media (max-width: 1279px) {
       #nav .nav-links { gap: 18px; }
       #nav .nav-cta a { padding: 8px 14px; }
@@ -156,21 +156,18 @@
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="MOBIUS+ Home">
-      <img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
+      <img src="/assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
     </a>
 
     <ul class="nav-links" role="list">
       <li><a href="#value-engine">Value Engine</a></li>
-      <li><a href="#platform">Platform</a></li>
-      <li><a href="#compliance">Intelligence &amp; Compliance</a></li>
-      <li><a href="#technology">Technology</a></li>
-      <li><a href="#business-value">Business Value</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="#science">Science</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
     <div class="nav-cta">
-      <a href="#contact">Explore your business opportunity</a>
+      <a href="#contact">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
 
     <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -182,13 +179,10 @@
 
   <div class="nav-mobile-panel" id="nav-mobile-panel">
     <a href="#value-engine">Value Engine</a>
-    <a href="#platform">Platform</a>
-    <a href="#compliance">Intelligence &amp; Compliance</a>
-    <a href="#technology">Technology</a>
-    <a href="#business-value">Business Value</a>
-    <a href="#experience">Experience</a>
+    <a href="#science">Science</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a href="#contact" class="nav-mobile-cta">Explore your business opportunity</a>
+    <a href="#contact" class="nav-mobile-cta">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
 
   <script>
@@ -219,9 +213,17 @@
       function onBreakpoint(e) { if (e.matches) setOpen(false); }
       if (desktop.addEventListener) desktop.addEventListener('change', onBreakpoint); else if (desktop.addListener) desktop.addListener(onBreakpoint);
 
-      // Highlight the nav link for the section currently in view
-      var ids = ['value-engine', 'platform', 'compliance', 'technology', 'business-value', 'experience', 'contact'];
-      if ('IntersectionObserver' in window) {
+      // The sections come after this header, so wait until the page is parsed
+      function afterParse() {
+        // Pages without a linked section (e.g. /demo/) send that link to the live homepage section
+        nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          var id = a.getAttribute('href').slice(1);
+          if (id && !document.getElementById(id)) a.setAttribute('href', '/#' + id);
+        });
+
+        // Highlight the nav link for the section currently in view (none while the hero is in view)
+        var ids = ['hero', 'value-engine', 'science', 'about', 'contact'];
+        if (!('IntersectionObserver' in window)) return;
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
@@ -234,6 +236,7 @@
         }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
         ids.forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
       }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afterParse); else afterParse();
     })();
   </script>
 </nav>
