@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Archive – sections removed from the MOBIUS+ landing page</title>
+</head>
+<body>
+<!--
+  Sections removed from index.html during the client-feedback restructure (December 2026).
+  Markup is kept verbatim so any part can be restored. It relies on index.html's stylesheet
+  and icon sprite, so it will not look right when opened on its own.
+
+  Removed:
+    1. #intro (remainder)  – check points and audience cards. Its three paragraphs were moved:
+                             the first into the hero, the other two (approved wording) into #about.
+    2. #market             – "A growing asset base. A growing need for intelligence."
+    3. Statement band      – "The platform's value is the connection between evidence and the decision…"
+    4. #business-value     – Insurance / OEMs / Financiers / Asset Value & RWA articles
+    5. Statement band      – "Know the battery. Understand the risk. Unlock its economic value."
+
+  Replaced (originals kept for reference):
+    6. Previous hero (#discover) – boxed image, audience pills, floating labels
+    7. Previous #technology section (now #science, heading "The Science behind MOBIUS+")
+    8. Previous #contact heading "Build your next business model." (now "Build with MOBIUS+")
+-->
+
+<!-- ===== 1. #intro ===== -->
+  <!-- ================= INTRO (content moved out of the hero) ================= -->
+  <section id="intro" class="section bg-white intro-x" aria-label="Introduction">
+    <div class="container">
+      <div class="intro-x-grid">
+        <div class="intro-x-text reveal">
+          <p class="lead">Every electric vehicle carries a battery whose condition changes throughout its operating life. Yet the businesses that insure, manufacture and finance these vehicles often make consequential decisions without a connected view of that battery's identity, operating history and health.</p>
+          <p>MOBIUS+ is Tata Elxsi’s battery lifecycle and intelligence platform, connecting battery identity, traceability and available condition evidence to support insurance risk assessment, OEM warranty management and EV asset financing decisions. The platform’s commercial workflows depend on authorized data, integration and validated capabilities.</p>
+          <p>MOBIUS+ by Tata Elxsi connects battery science, trusted digital records and lifecycle intelligence to help enterprises turn battery information into better-informed commercial decisions.</p>
+        </div>
+        <ul class="intro-x-points reveal" role="list">
+          <li><span class="ix-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>Understand exposure before it becomes a cost.</li>
+          <li><span class="ix-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>Evaluate the asset behind a warranty, policy or loan.</li>
+          <li><span class="ix-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>Explore services that generate value beyond the original vehicle sale.</li>
+        </ul>
+      </div>
+
+      <div class="grid-3 icp-cards">
+        <a href="#insurance" class="card aud-card aud-insurance card-link reveal">
+          <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <h3 class="card-title">Insurance companies</h3><p>Understand battery-specific exposure, improve the evidence available for underwriting and claims, and explore condition-informed insurance products.</p>
+          <span class="card-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="#oems" class="card aud-card aud-oems card-link reveal">
+          <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-car"/></svg></span>
+          <h3 class="card-title">Automotive OEMs</h3><p>Understand how batteries perform in the field, manage warranty exposure, support regulatory readiness and explore connected after-sales services.</p>
+          <span class="card-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="#financiers" class="card aud-card aud-financiers card-link reveal">
+          <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
+          <h3 class="card-title">Financiers</h3><p>Evaluate the condition of the underlying asset, support collateral and residual-value assessments, and explore new asset-backed financing models.</p>
+          <span class="card-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== 2. #market ===== -->
+  <!-- ================= STATISTICS BAND ================= -->
+  <section id="market" class="section bg-grey stats-x" aria-labelledby="h-market">
+    <div class="container">
+      <div class="stat-band reveal">
+        <div>
+          <h2 id="h-market">A growing asset base. <span class="hl">A growing need for intelligence.</span></h2>
+          <p>More than 20 million electric cars were sold worldwide in 2025, up 20% from 2024. EV battery deployment reached 1.2 TWh in 2025, nearly 30% higher than in 2024. The scale of the installed battery base makes it increasingly important to understand condition, risk and value after vehicles leave the factory.</p>
+          <p class="stat-note">These are industry figures, not MOBIUS+ deployment metrics.</p>
+        </div>
+        <!-- Visual highlight of the two figures; the full sentence carries the meaning for assistive tech -->
+        <div class="stat-figs" aria-hidden="true">
+          <div class="stat"><span class="stat-icon"><svg class="ic"><use href="#i-car"/></svg></span><span class="stat-pre">More than</span><span class="stat-num">20 million</span><span class="stat-cap">electric cars were sold worldwide in 2025</span></div>
+          <div class="stat"><span class="stat-icon"><svg class="ic"><use href="#i-bolt"/></svg></span><span class="stat-pre">EV battery deployment reached</span><span class="stat-num">1.2 TWh</span><span class="stat-cap">in 2025</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== 3. Statement band (after #technology) ===== -->
+  <!-- Statement band (approved sentence from section 05) -->
+  <aside class="statement statement-gradient" aria-label="Key statement">
+    <div class="container">
+      <p class="statement-text reveal">The platform's value is the connection between evidence and the decision—not a universal score.</p>
+    </div>
+  </aside>
+
+<!-- ===== 4. #business-value ===== -->
+  <!-- ================= 06 BUSINESS VALUE ================= -->
+  <section id="business-value" class="section bg-white" aria-label="Business value">
+    <nav class="jump" aria-label="Business value sections">
+      <div class="container">
+        <span class="jump-label">Business value</span>
+        <ul role="list">
+          <li><a href="#insurance" class="jl-insurance">Insurance</a></li>
+          <li><a href="#oems" class="jl-oems">OEMs</a></li>
+          <li><a href="#financiers" class="jl-financiers">Financiers</a></li>
+          <li><a href="#asset-value" class="jl-asset-value">Asset Value &amp; RWA</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ---------- Insurance ---------- -->
+    <article id="insurance" class="icp aud-insurance" aria-labelledby="h-insurance">
+      <div class="icp-banner">
+        <picture><source type="image/webp" srcset="assets/new-images/insurance-800.webp 800w, assets/new-images/insurance.webp 1600w" sizes="100vw"><img src="assets/new-images/insurance.png" width="1600" height="819" alt="Electric SUV on a road at night inside a glowing protective dome, with its battery pack visible" loading="lazy" decoding="async"></picture>
+        <div class="container banner-inner">
+          <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <p class="eyebrow">Business value · Insurance companies</p>
+          <h2 id="h-insurance">Understand the risk <span class="hl">before you insure it.</span></h2>
+        </div>
+      </div>
+      <div class="container icp-body">
+        <div class="problem reveal">
+          <h3>The business problem</h3>
+          <div class="readmore" data-readmore="clamp">
+            <p>Vehicle age, mileage, make and claim history are useful underwriting inputs, but they do not necessarily describe battery-specific exposure. Two similar EVs can have different charging patterns, thermal exposure, repairs and degradation histories. When battery records are unavailable or fragmented, insurers may struggle to distinguish risk, investigate claims efficiently or design coverage around actual battery usage. The result can be uncertain pricing, inconsistent evidence, higher operational effort and missed product opportunities.</p>
+          </div>
+        </div>
+        <div class="help-list">
+          <h3 class="reveal">How MOBIUS+ can help</h3>
+          <div class="grid-2">
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-clipboard"/></svg></span><h4 class="card-title">Underwriting evidence</h4><p>Link the insured asset to relevant authorized battery identity and condition records. Examine battery usage and condition indicators alongside existing vehicle, policy and claims information. Validate whether these factors add predictive value before incorporating them into underwriting.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span><h4 class="card-title">Claims intelligence</h4><p>Assemble available operating history, service events and anomaly evidence for technical review. Help investigators identify what additional evidence is required, rather than relying only on post-event observations. A signal alone does not establish cause, policy exclusion or fraud.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span><h4 class="card-title">Portfolio and renewal review</h4><p>Examine changing condition and exposure across comparable asset groups where ongoing permitted data is available. Identify cohorts requiring further analysis and assess whether renewal or inspection workflows can be improved.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-sparkle"/></svg></span><h4 class="card-title">New insurance propositions</h4><p>Explore battery-specific cover, usage-informed insurance and insurance-backed OEM warranty programs. Product design, premiums, exclusions and claims decisions remain the insurer's responsibility and require actuarial and regulatory validation.</p></div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="panel drivers reveal">
+            <h3>Commercial value drivers</h3>
+            <p>Potentially reduce investigation and administrative costs, improve risk selection and loss experience if validated, and create incremental contribution from differentiated cover. The relevant metrics include claims handling cost, turnaround, claim frequency and severity, loss ratio and product contribution margin.</p>
+          </div>
+          <div class="panel reveal">
+            <h3>Indirect strategic value</h3>
+            <p>More consistent evidence for claims discussions; improved customer experience; stronger OEM relationships; a differentiated EV insurance proposition; and better technical understanding of portfolio exposure. These benefits should be tracked separately rather than converted into speculative revenue.</p>
+          </div>
+        </div>
+        <div class="cta-row"><a href="#contact" class="btn btn-primary">Discuss an EV insurance intelligence pilot</a></div>
+
+        <div class="impact reveal">
+          <div class="impact-head">
+            <div>
+              <p class="eyebrow">Commercial impact</p>
+              <h3 id="impact-insurance-h">Build confidence in battery-related risk decisions.</h3>
+            </div>
+            <button type="button" class="disc-btn" data-disclosure data-label-open="Hide commercial impact" data-label-closed="View commercial impact" aria-expanded="true" aria-controls="impact-insurance"><span class="disc-label">View commercial impact</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          </div>
+          <div class="impact-body" id="impact-insurance" role="region" aria-labelledby="impact-insurance-h">
+            <h4>Where the economic value comes from</h4>
+            <p>Better-organized battery identity, service history and authorized operating information can reduce the friction of gathering evidence for underwriting and claims. Claims teams can focus technical investigation on relevant events rather than repeatedly reconciling incomplete records. The opportunity is to make risk assessment more consistent and improve the experience of policyholders and OEM partners.</p>
+            <p>Over time, a more complete view of battery condition and usage could help insurers evaluate differentiated coverage, refine risk segmentation and collaborate with OEMs on warranty-backed offerings. These are opportunities for improved operational efficiency, stronger customer relationships and better-informed portfolio management, not demonstrated reductions in claims losses. Any effect on underwriting performance must be validated by the insurer.</p>
+            <h4>How to evaluate the value in your business</h4>
+            <p>Start with one vehicle population and an agreed claims or underwriting use case. Identify the data owner, lawful purpose, consent where required, and fields available. Compare matched cases, document missing data, and use historical claims outcomes and independent actuarial review for any risk model. Avoid attributing changes from pricing, seasonality or claims mix to the platform.</p>
+            <p class="kpi"><strong>Evidence and KPIs:</strong> asset match rate, data completeness, claim review duration, cost per file, model calibration, incurred claims and earned premium by matched cohort. Track complaints and fairness alongside efficiency.</p>
+            <p class="kpi"><strong>New revenue opportunity:</strong> explore battery-specific coverage and insurance-backed warranty programs. Product viability depends on actuarial evidence, customer demand, acquisition and servicing costs, and regulatory approval.</p>
+            <div class="cta-row"><a href="#contact" class="btn btn-primary">Build your insurer-specific business case</a></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- OEMs ---------- -->
+    <article id="oems" class="icp aud-oems" aria-labelledby="h-oems">
+      <div class="icp-banner">
+        <picture><source type="image/webp" srcset="assets/new-images/oem-factory-800.webp 800w, assets/new-images/oem-factory.webp 1600w" sizes="100vw"><img src="assets/new-images/oem-factory.png" width="1600" height="819" alt="Car body on an assembly line as a robotic arm lowers a battery pack into place" loading="lazy" decoding="async"></picture>
+        <div class="container banner-inner">
+          <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-factory"/></svg></span>
+          <p class="eyebrow">Business value · Automotive OEMs</p>
+          <h2 id="h-oems">Change the economics <span class="hl">of battery warranty.</span></h2>
+        </div>
+      </div>
+      <div class="container icp-body">
+        <div class="problem reveal">
+          <h3>The business problem</h3>
+          <div class="readmore" data-readmore="clamp">
+            <p>A vehicle manufacturer remains responsible for product quality and customer experience long after delivery. Batteries operate in diverse climates, duty cycles and charging environments, making field performance difficult to infer from laboratory testing alone. When condition data, service records and manufacturing history remain disconnected, engineering teams may struggle to isolate root causes, identify emerging issues or distinguish repairable faults from problems requiring pack replacement. Warranty teams face uncertainty in reserve planning and service networks face inconsistent evidence. Regulatory reporting introduces a separate information burden.</p>
+          </div>
+        </div>
+        <div class="help-list">
+          <h3 class="reveal">How MOBIUS+ can help</h3>
+          <div class="grid-2 grid-help-5">
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-activity"/></svg></span><h4 class="card-title">Field performance intelligence</h4><p>Compare available battery condition and operating patterns across appropriate cohorts, such as pack version, vehicle application and climate. Identify deviations requiring engineering review; use those findings to prioritize design validation and operating strategies.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-wrench"/></svg></span><h4 class="card-title">Warranty decision support</h4><p>Link relevant battery identity, production attributes, field data and service history. Give engineering and after-sales teams a better evidence base for investigation and approved repair-versus-replacement procedures. The OEM retains warranty responsibility and safety authority.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-bell"/></svg></span><h4 class="card-title">Proactive service</h4><p>Where models and workflows are validated, flag unusual behaviour for timely investigation and prioritize service action. This is not a promise that faults or thermal events will be prevented.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-scale"/></svg></span><h4 class="card-title">Warranty exposure and risk transfer</h4><p>Review portfolio condition and service patterns to inform reserve assumptions. Explore shared-risk or insurance-backed warranty arrangements with insurers, subject to technical, commercial and regulatory approval.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-filecheck"/></svg></span><h4 class="card-title">Compliance and digital services</h4><p>Structure battery records to support applicable passport and identity requirements. Explore customer-facing condition reports, extended warranty services and resale support using approved assessment processes.</p></div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="panel drivers reveal">
+            <h3>Commercial value drivers</h3>
+            <p>Potentially avoid unnecessary replacement expenditure, reduce diagnostic effort, improve warranty planning and generate incremental margin from connected service offerings. Track warranty cost per vehicle, replacement rates, diagnostic hours, service contribution and reserve forecast error.</p>
+          </div>
+          <div class="panel reveal">
+            <h3>Indirect strategic value</h3>
+            <p>Greater customer confidence; faster engineering feedback; improved service consistency; stronger supplier discussions; and better preparation for market-specific regulatory obligations. These create strategic value even where immediate cash savings are not yet measurable.</p>
+          </div>
+        </div>
+        <div class="cta-row"><a href="#contact" class="btn btn-primary">Explore a battery warranty and field intelligence pilot</a></div>
+
+        <div class="impact reveal">
+          <div class="impact-head">
+            <div>
+              <p class="eyebrow">Commercial impact</p>
+              <h3 id="impact-oems-h">Strengthen warranty and after-sales economics.</h3>
+            </div>
+            <button type="button" class="disc-btn" data-disclosure data-label-open="Hide commercial impact" data-label-closed="View commercial impact" aria-expanded="true" aria-controls="impact-oems"><span class="disc-label">View commercial impact</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          </div>
+          <div class="impact-body" id="impact-oems" role="region" aria-labelledby="impact-oems-h">
+            <h4>Where the economic value comes from</h4>
+            <p>Connecting field performance with service history and manufacturing records can help engineers identify patterns that warrant further investigation. More targeted diagnostic workflows can support approved repair-versus-replacement decisions, reduce repetitive investigations and improve coordination across service locations. The goal is to avoid unnecessary interventions while maintaining safety and product quality.</p>
+            <p>Portfolio visibility can help warranty teams understand exposure, prioritize engineering action and plan service resources more effectively. Field evidence can also inform future battery design, supplier discussions and customer-facing services. The indirect value lies in product reliability, customer confidence and stronger after-sales relationships. Any reduction in actual warranty expense or improvement in service productivity needs to be demonstrated through the OEM’s approved processes.</p>
+            <h4>How to evaluate the value in your business</h4>
+            <p>Use one pack family or comparable vehicle population. Establish baseline warranty cost, replacement and repair decisions, diagnostic time and failure classifications. Link approved field evidence to engineering review. Validate safety and repair eligibility with the OEM. Compare outcomes against a suitable baseline, including repeat repairs and customer impact.</p>
+            <p class="kpi"><strong>Evidence and KPIs:</strong> cost per warranty case, avoidable replacement rate, repeat repair rate, diagnostic turnaround, anomaly review quality, reserve accuracy and customer satisfaction. Do not treat reserve movements as cash savings or count replacement savings twice through a reduction in overall warranty spend.</p>
+            <p class="kpi"><strong>New revenue opportunity:</strong> explore paid battery condition reports and extended service packages, subject to approved assessment methods, customer demand and delivery economics.</p>
+            <div class="cta-row"><a href="#contact" class="btn btn-primary">Explore the value of your warranty and service opportunity</a></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- Financiers ---------- -->
+    <article id="financiers" class="icp aud-financiers" aria-labelledby="h-financiers">
+      <div class="icp-banner">
+        <picture><source type="image/webp" srcset="assets/new-images/finance-800.webp 800w, assets/new-images/finance.webp 1600w" sizes="100vw"><img src="assets/new-images/finance.png" width="1600" height="818" alt="Model electric car on an office desk beside a tablet and clipboard, with a projected battery pack above it" loading="lazy" decoding="async"></picture>
+        <div class="container banner-inner">
+          <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>
+          <p class="eyebrow">Business value · Financiers</p>
+          <h2 id="h-financiers">Understand the asset <span class="hl">behind the financing decision.</span></h2>
+        </div>
+      </div>
+      <div class="container icp-body">
+        <div class="problem reveal">
+          <h3>The business problem</h3>
+          <div class="readmore" data-readmore="clamp">
+            <p>A loan or lease may be secured against an EV whose battery represents a significant component of its economic value. Traditional collateral assessment often relies on age, mileage, vehicle model and market benchmarks. These inputs may not fully reflect battery condition or the remaining utility of the asset. At origination, this can complicate valuation; during the contract, changes in condition may be hard to observe; at recovery or lease-end, uncertainty can make remarketing and reuse decisions difficult. RMI identifies residual value uncertainty as an important challenge for India's evolving EV financing market.</p>
+          </div>
+        </div>
+        <div class="help-list">
+          <h3 class="reveal">How MOBIUS+ can help</h3>
+          <div class="grid-2">
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span><h4 class="card-title">Origination</h4><p>Associate the relevant battery identity with authorized history and condition evidence. Provide technical inputs to independent valuation and asset due diligence alongside borrower information and market comparisons.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg></span><h4 class="card-title">Portfolio monitoring</h4><p>Where approved connectivity and data rights exist, review condition trends across financed or leased assets. Identify exceptions for technical review and use the evidence to inform existing portfolio processes. Battery condition alone is not a predictor of borrower default.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-rotate"/></svg></span><h4 class="card-title">Lease-end and recovery</h4><p>Provide available condition and history information to support inspection, recovery, resale and repurposing assessment. Use independent market prices and actual testing to determine commercial value.</p></div>
+            <div class="card feature-card reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span><h4 class="card-title">Asset-backed innovation</h4><p>Explore battery-as-a-service, leasing, battery-specific collateral structures and RWA initiatives with appropriate ecosystem partners. A digital identity can link information to a physical battery, but does not establish legal title, security interest or enforceability by itself.</p></div>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="panel drivers reveal">
+            <h3>Commercial value drivers</h3>
+            <p>Potentially improve recovery proceeds and reduce assessment effort, and explore incremental risk-adjusted contribution from new financing products. Monitor loss given default (LGD), net recovery, valuation error, processing cost and portfolio contribution. Any change in credit terms or loan-to-value must follow validated credit policy.</p>
+          </div>
+          <div class="panel reveal">
+            <h3>Indirect strategic value</h3>
+            <p>Greater transparency between originator, asset owner and valuer; more consistent evidence for investors; improved secondary-market confidence; and a foundation for new asset-backed business models.</p>
+          </div>
+        </div>
+        <div class="cta-row"><a href="#contact" class="btn btn-primary">Discuss a battery asset intelligence pilot</a></div>
+
+        <div class="impact reveal">
+          <div class="impact-head">
+            <div>
+              <p class="eyebrow">Commercial impact</p>
+              <h3 id="impact-financiers-h">Strengthen collateral and asset lifecycle decisions.</h3>
+            </div>
+            <button type="button" class="disc-btn" data-disclosure data-label-open="Hide commercial impact" data-label-closed="View commercial impact" aria-expanded="true" aria-controls="impact-financiers"><span class="disc-label">View commercial impact</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          </div>
+          <div class="impact-body" id="impact-financiers" role="region" aria-labelledby="impact-financiers-h">
+            <h4>Where the economic value comes from</h4>
+            <p>Battery-specific condition and history can complement conventional vehicle appraisals, helping asset teams understand what additional technical evidence is needed at origination, during a lease and at recovery. More consistent records can support coordination between lenders, asset owners, independent valuers and remarketing partners, reducing information gaps and duplicated assessment effort where workflows permit.</p>
+            <p>Improved asset transparency can support more informed recovery and resale decisions, clearer portfolio review and evaluation of new leasing or battery-as-a-service structures. These opportunities may strengthen confidence in the underlying asset without implying a higher collateral value, lower default rate or guaranteed recovery. Commercial outcomes depend on independent valuation, actual market conditions, credit policy and validated operational evidence.</p>
+            <h4>How to evaluate the value in your business</h4>
+            <p>Choose one comparable vehicle and finance product segment. Establish the current valuation process, recovery net proceeds, recovery timing and assessment cost. Compare condition evidence with independent inspection and actual sale proceeds. Control for vehicle age, chemistry, mileage, location and market-price changes. Obtain data rights and verify asset matching, particularly where batteries have been replaced.</p>
+            <p class="kpi"><strong>Evidence and KPIs:</strong> data coverage, valuation error versus realized net sale price, turnaround, net recovery, LGD and cost to serve. Track credit model validation, privacy and fair treatment. Do not assume a reduction in probability of default from battery health data.</p>
+            <p class="kpi"><strong>New revenue opportunity:</strong> explore leasing and asset-backed financing structures with appropriate partners, subject to underwriting, legal rights, funding economics and regulatory approval.</p>
+            <div class="cta-row"><a href="#contact" class="btn btn-primary">Build a collateral and residual-value intelligence business case</a></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- Asset value & RWA ---------- -->
+    <article id="asset-value" class="icp aud-asset-value" aria-labelledby="h-asset-value">
+      <div class="icp-banner">
+        <picture><source type="image/webp" srcset="assets/new-images/circular-800.webp 800w, assets/new-images/circular.webp 1600w" sizes="100vw"><img src="assets/new-images/circular.png" width="1600" height="819" alt="Illustration of a battery pack at the centre of a loop linking an electric car, stationary energy storage and a recycling plant" loading="lazy" decoding="async"></picture>
+        <div class="container banner-inner">
+          <span class="aud-badge" aria-hidden="true"><svg class="ic"><use href="#i-coins"/></svg></span>
+          <p class="eyebrow">Business value · Real-world assets</p>
+          <h2 id="h-asset-value">Connect the digital representation <span class="hl">to the physical battery.</span></h2>
+        </div>
+      </div>
+      <div class="container icp-body">
+        <div class="problem reveal">
+          <p class="lead">A battery can remain economically useful through multiple ownership and application transitions. Yet an asset-backed structure needs more than a token or a digital record. Participants must be able to identify the physical asset, understand its condition, establish rights and verify the economic assumptions used to value it.</p>
+        </div>
+        <h3 class="reveal">From asset evidence to new business models</h3>
+        <ol class="rwa-grid" role="list">
+          <li class="card feature-card rwa-step reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-fingerprint"/></svg></span><h4 class="card-title">Identity and provenance</h4><p>Connect the relevant physical battery to its digital identifier, manufacturing information and authorized lifecycle events.</p></li>
+          <li class="card feature-card rwa-step reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-battery"/></svg></span><h4 class="card-title">Condition and usage</h4><p>Bring available health indicators, operating history and assessment evidence into the asset record. State the quality and limits of the information.</p></li>
+          <li class="card feature-card rwa-step reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-scale"/></svg></span><h4 class="card-title">Valuation inputs</h4><p>Combine technical evidence with independent appraisal, comparable transactions and market conditions. No single health score determines economic value.</p></li>
+          <li class="card feature-card rwa-step reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span><h4 class="card-title">Asset-backed structures</h4><p>Asset owners, lenders, lessors, trustees and authorized technology partners can evaluate leasing, battery-as-a-service, receivables financing or regulated tokenization structures.</p></li>
+          <li class="card feature-card rwa-step reveal"><span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-activity"/></svg></span><h4 class="card-title">Ongoing monitoring</h4><p>Where authorized data is available, track changes in the physical asset and update relevant assessment evidence. Legal rights, custody, cash-flow servicing and independent verification remain separate obligations.</p></li>
+        </ol>
+        <div class="value-row">
+          <div class="panel drivers reveal">
+            <h3>Why the distinction matters</h3>
+            <p>A token does not guarantee asset ownership, liquidity, a return, or recovery value. MOBIUS+ is proposed as an information and intelligence foundation for these ecosystems, not a lender, exchange, token issuer, custodian or certified valuer. Any RWA functionality must be confirmed with Tata Elxsi and the relevant regulated partners.</p>
+          </div>
+          <div class="panel reveal">
+            <h3>Circular value</h3>
+            <p>Condition evidence can also support preliminary second-life screening and recycling planning, subject to physical testing, safety requirements and appropriate certification. This creates a potential route to capture value beyond the first vehicle application without assuming reuse is always commercially or technically viable.</p>
+          </div>
+        </div>
+        <div class="cta-row"><a href="#contact" class="btn btn-primary">Explore asset intelligence and ecosystem partnerships</a></div>
+      </div>
+    </article>
+  </section>
+
+<!-- ===== 5. Statement band (after #relevance) ===== -->
+  <!-- Statement band (approved sub-headline) -->
+  <aside class="statement statement-navy" aria-label="Key statement">
+    <div class="container">
+      <p class="statement-text reveal">Know the battery. Understand the risk. Unlock its economic value.</p>
+    </div>
+  </aside>
+
+<!-- ===== 6. Previous hero ===== -->
+  <!-- ================= 01 HERO (first screen) ================= -->
+  <section id="discover" class="hero-x" aria-labelledby="h-discover">
+    <div class="container hero-x-grid">
+      <div class="hero-x-copy">
+        <p class="eyebrow">Battery Intelligence Platform</p>
+        <h1 id="h-discover">Battery Intelligence <span class="hl-hero">in the Cloud.</span></h1>
+        <p class="hero-x-sub">Know the battery. Understand the risk. Unlock its economic value.</p>
+        <div class="hero-x-ctas">
+          <a href="#contact" class="btn btn-hero">Explore your business opportunity<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#value-engine" class="btn btn-hero-outline">Experience the Battery Value Engine</a>
+        </div>
+        <ul class="hero-x-pills" role="list">
+          <li><a href="#insurance"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Insurance companies</a></li>
+          <li><a href="#oems"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>Automotive OEMs</a></li>
+          <li><a href="#financiers"><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg>Financiers</a></li>
+        </ul>
+      </div>
+      <div class="hero-x-media">
+        <div class="hero-x-glow" aria-hidden="true"></div>
+        <picture><source type="image/webp" srcset="assets/new-images/hero-ev-800.webp 800w, assets/new-images/hero-ev.webp 1600w" sizes="(max-width: 900px) 100vw, 680px"><img class="hero-x-img" src="assets/new-images/hero-ev.jpg" width="1600" height="900" alt="Electric car at a charging station at dusk, with its battery pack shown glowing through a transparent body" fetchpriority="high" decoding="async"></picture>
+        <span class="glass-x gx-1" aria-hidden="true"><svg class="ic"><use href="#i-fingerprint"/></svg>Battery identity</span>
+        <span class="glass-x gx-2" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg>Lifecycle intelligence</span>
+      </div>
+    </div>
+    <a href="#intro" class="hero-x-scroll" aria-label="Scroll to the introduction"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+<!-- ===== 7. Previous #technology ===== -->
+  <!-- ================= 05 UNDERSTAND / TECHNOLOGY ================= -->
+  <section id="technology" class="section bg-navy" aria-labelledby="h-technology">
+    <div class="container">
+      <div class="head-split">
+        <div class="section-head reveal">
+          <p class="eyebrow">Technology</p>
+          <h2 id="h-technology">From electrochemistry <span class="hl">to economics.</span></h2>
+          <p class="lead">The commercial value of a battery cannot be inferred from age or mileage alone. Calendar ageing, cycle ageing, chemistry, temperature exposure and charging behaviour can influence its usable capacity and performance. Decision-makers need to understand what the available measurements can and cannot establish.</p>
+        </div>
+        <figure class="media reveal">
+          <picture><source type="image/webp" srcset="assets/new-images/battery-lab-800.webp 800w, assets/new-images/battery-lab.webp 1600w" sizes="(max-width: 900px) 100vw, 540px"><img src="assets/new-images/battery-lab.png" width="1600" height="901" alt="Researcher in a laboratory examining a cylindrical battery cell next to test equipment and a battery module" loading="lazy" decoding="async"></picture>
+        </figure>
+      </div>
+
+      <h3 class="reveal">Five connected layers of intelligence</h3>
+      <div class="layers-wrap">
+        <div class="stack" aria-hidden="true">
+          <svg viewBox="0 0 360 470" focusable="false">
+            <rect x="20" y="20" width="280" height="430" rx="28" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <rect x="120" y="4" width="80" height="18" rx="6" fill="rgba(255,255,255,0.35)"/>
+            <g class="slab" data-layer="5"><rect x="36" y="36" width="248" height="70" rx="14" fill="#0083D7"/><text class="n" x="58" y="78">05</text><text x="100" y="78">Economic intelligence</text></g>
+            <g class="slab" data-layer="4"><rect x="36" y="118" width="248" height="70" rx="14" fill="#00A0DC"/><text class="n" x="58" y="160">04</text><text x="100" y="160">Battery intelligence</text></g>
+            <g class="slab" data-layer="3"><rect x="36" y="200" width="248" height="70" rx="14" fill="#00B5DF"/><text class="n" x="58" y="242">03</text><text x="100" y="242">Digital trust</text></g>
+            <g class="slab" data-layer="2"><rect x="36" y="282" width="248" height="70" rx="14" fill="#4FC083"/><text class="n" x="58" y="324">02</text><text x="100" y="324">Connected data</text></g>
+            <g class="slab" data-layer="1"><rect x="36" y="364" width="248" height="70" rx="14" fill="#9BD117"/><text class="n" x="58" y="406">01</text><text x="100" y="406">Battery science</text></g>
+          </svg>
+        </div>
+        <ol class="layer-list">
+          <li data-layer="1" data-n="01" class="reveal"><strong>01 / Battery science.</strong> Understand physical characteristics, chemistry, ageing mechanisms and the operating limits relevant to a battery. The value is a technically meaningful basis for interpreting field behaviour.</li>
+          <li data-layer="2" data-n="02" class="reveal"><strong>02 / Connected data.</strong> Assemble available voltage, current, temperature, charging history, usage patterns, service events and other supported information. Check coverage, quality, timestamp consistency and asset matching before analysis.</li>
+          <li data-layer="3" data-n="03" class="reveal"><strong>03 / Digital trust.</strong> Associate evidence with a persistent identity, maintain provenance and govern access to relevant records. Trust depends on source quality, integrity and permission—not on a digital identifier alone.</li>
+          <li data-layer="4" data-n="04" class="reveal"><strong>04 / Battery intelligence.</strong> Interpret condition indicators, degradation patterns and unusual behaviour in the context of relevant chemistry, operating environment and available data. State of health (SoH) reflects a defined aspect of battery condition; remaining useful life (RUL) is a conditional estimate, not a guaranteed expiry date. Models require validation for intended applications.</li>
+          <li data-layer="5" data-n="05" class="reveal"><strong>05 / Economic intelligence.</strong> Convert technical evidence into decision inputs: engineering review priority, warranty exposure scenarios, underwriting evidence, residual value assessment and recovery options. The business owner makes the final decision using additional commercial and regulatory factors.</li>
+        </ol>
+      </div>
+
+      <div class="sub meaning reveal">
+        <h3>From an observation to an action</h3>
+        <p>Suppose a population of otherwise similar vehicles shows differing capacity retention. Engineering can investigate usage and manufacturing differences; warranty teams can review relevant service cases; authorized financial partners can use appropriately validated evidence in their own assessment. The platform's value is the connection between evidence and the decision—not a universal score.</p>
+      </div>
+
+      <div class="cta-row"><a href="#contact" class="btn btn-primary">Explore how battery science supports your business</a></div>
+    </div>
+  </section>
+
+<!-- ===== 8. Previous contact heading ===== -->
+          <h2 id="h-contact">Build your next <span class="hl">business model.</span></h2>
+
+</body>
+</html>
