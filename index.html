@@ -221,61 +221,68 @@
     }
 
     /* =====================================================================
-       THE BATTERY VALUE ENGINE — fits one desktop screen
+       THE BATTERY VALUE ENGINE — calm layout, fits one desktop screen
        ===================================================================== */
-    .ve-section { padding: 48px 0; }
-    .ve-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2.5rem; margin-bottom: 1.25rem; }
-    .ve-head .eyebrow { margin-bottom: 0.6rem; }
-    .ve-head h2 { font-size: 2rem; line-height: 1.15; max-width: 640px; }
-    .ve-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; flex-shrink: 0; }
-    .ve-chips li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem 0.4rem 0.45rem; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); font-size: 0.8125rem; line-height: 1.2; color: var(--text-body); white-space: nowrap; }
-    .ve-chips strong { font-family: var(--font-display); font-weight: 700; }
-    .ve-chips .ve-chip-ic { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); flex-shrink: 0; }
-    .ve-chips .ve-chip-ic .ic { width: 13px; height: 13px; stroke: var(--navy); stroke-width: 2.4; }
+    .ve-section { --ve-muted: #64748B; padding: 56px 0; background: #fff; }
+    .ve-head { text-align: center; margin: 0 auto 32px; }
+    .ve-head .eyebrow { justify-content: center; margin-bottom: 0.6rem; }
+    .ve-head h2 { font-size: 2.125rem; line-height: 1.15; margin: 0; }
 
-    .ve-tabs[role="tablist"] { display: flex; flex-wrap: nowrap; gap: 0.4rem; margin: 0 0 1rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+    /* Tabs: plain text with one sliding gradient underline */
+    .ve-tabs[role="tablist"] { position: relative; display: flex; flex-wrap: nowrap; gap: 0.25rem 1.75rem; margin: 0 0 32px; overflow-x: auto; scrollbar-width: none; padding: 0 2px; border-bottom: 1px solid #E8EEF3; }
     .ve-tabs[role="tablist"]::-webkit-scrollbar { display: none; }
+    .ve-tabs button:first-of-type { margin-left: auto; }
+    .ve-tabs button:last-of-type { margin-right: auto; }
     [role="tab"] {
-      font: 600 0.875rem/1.2 var(--font-body); color: var(--navy); background: #fff; border: 1px solid var(--line-strong);
-      padding: 0.6rem 1rem; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      font: 600 0.875rem/1.2 var(--font-body); color: var(--ve-muted, #64748B); background: none; border: 0;
+      padding: 0.55rem 0 0.75rem; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: color 0.2s ease;
     }
-    [role="tab"]:hover { border-color: var(--blue); }
-    [role="tab"][aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: inset 0 -3px 0 #9BD117; }
+    [role="tab"]:hover { color: var(--navy); }
+    [role="tab"][aria-selected="true"] { color: var(--navy); }
+    [role="tab"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+    .ve-tab-ind { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px; background: var(--grad); transform-origin: 0 0; transition: transform 0.3s var(--ease), width 0.3s var(--ease); pointer-events: none; }
     .no-js [role="tablist"] { display: none; }
 
-    /* Row 3: diagram (55%) + detail (45%), one fixed height so switching tabs never moves the page */
-    .ve-main { --ve-h: 420px; display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 1.25rem; height: var(--ve-h); }
-    .ve-diagram {
-      position: relative; display: flex; flex-direction: column; min-height: 0;
-      background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-md); padding: 1.1rem 1.1rem 0.95rem;
-    }
-    .ve-row { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1.3fr) 34px minmax(0, 1fr); align-items: stretch; }
-    .ve-col { display: flex; flex-direction: column; min-height: 0; }
-    .ve-col-label { margin: 0 0 0.55rem; text-align: center; font: 700 0.6875rem/1.3 var(--font-display); letter-spacing: 0.12em; color: var(--blue-ink); }
-    .ve-card {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.2rem;
-      background: #F5F8FA; border: 1px solid var(--line); border-radius: 14px; padding: 0.75rem 0.6rem;
-    }
-    .ve-card .ve-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--grad-soft); margin-bottom: 0.3rem; }
-    .ve-card .ve-icon .ic { width: 21px; height: 21px; stroke: url(#g-brand); stroke-width: 2; }
-    .ve-card-title { font: 700 0.9375rem/1.3 var(--font-display); color: var(--navy); margin: 0; }
-    .ve-card-meta { margin: 0; font-size: 0.8125rem; color: var(--text-body); line-height: 1.4; }
-    .ve-platform {
-      flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem; border-radius: 16px; min-height: 0;
-      background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; border: 2px solid transparent;
-      box-shadow: 0 12px 30px rgba(0, 131, 215, 0.14);
-    }
-    .ve-platform-name { margin: 0; text-align: center; font: 800 1.125rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+    /* Content: diagram (50%) + detail (50%), one fixed height so tab changes never move the page */
+    .ve-main { --ve-h: 400px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; height: var(--ve-h); }
+
+    /* Diagram: one soft card, three nodes, no boxes */
+    .ve-diagram { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 0; background: #F7FAFC; border-radius: 24px; padding: 1.75rem 1.5rem 1.25rem; }
+    .ve-flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    .ve-node { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+    .ve-col-label { margin: 0 0 1rem; font: 600 0.625rem/1.3 var(--font-display); letter-spacing: 0.14em; color: var(--ve-muted, #64748B); }
+    .ve-node-btn { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; background: none; border: 0; padding: 0.25rem; border-radius: 16px; font: inherit; color: inherit; }
+    button.ve-node-btn { cursor: help; }
+    button.ve-node-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .ve-node-ic { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 6px 18px rgba(11, 27, 51, 0.08); transition: box-shadow 0.25s ease, transform 0.25s var(--ease); }
+    .ve-node-ic .ic { width: 26px; height: 26px; stroke: url(#g-brand); stroke-width: 1.9; fill: none; }
+    button.ve-node-btn:hover .ve-node-ic, button.ve-node-btn:focus-visible .ve-node-ic { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 131, 215, 0.18); }
+    .ve-node-mark { width: 76px; height: 76px; margin: -6px 0; background: var(--navy); box-shadow: 0 0 0 6px rgba(0, 181, 223, 0.12), 0 10px 26px rgba(11, 27, 51, 0.22); }
+    .ve-node-mark .ic { width: 30px; height: 30px; stroke: url(#g-brand); stroke-width: 3.2; stroke-linecap: round; }
+    .ve-node-name { font: 700 0.9375rem/1.3 var(--font-display); color: var(--navy); }
+    .ve-platform-name { font-weight: 800; letter-spacing: -0.01em; }
     .ve-platform-name span { color: var(--blue); }
     @supports (-webkit-background-clip: text) { .ve-platform-name span { background: var(--grad-text-light); -webkit-background-clip: text; background-clip: text; color: transparent; } }
-    .ve-platform .ve-card { padding: 0.55rem 0.5rem; }
-    .ve-intel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.4rem; font-size: 0.8125rem; color: var(--text-body); line-height: 1.4; }
-    .ve-intel-list li + li::before { content: '·'; margin-right: 0.4rem; color: var(--blue); font-weight: 700; }
-    .ve-outcome { background: var(--navy); border-color: var(--navy); }
-    .ve-outcome .ve-icon { background: var(--grad); }
-    .ve-outcome .ve-icon .ic { stroke: var(--navy); }
-    .ve-outcome .ve-card-title { color: #fff; font-size: 1rem; }
+
+    /* One flow line from the first icon to the last; the icons sit on top of it */
+    .ve-flow-line { position: absolute; left: 16.67%; right: 16.67%; top: calc(0.625rem * 1.3 + 1rem + 0.25rem + 32px); height: 2px; margin-top: -1px;
+      background: repeating-linear-gradient(90deg, #00B5DF 0 7px, transparent 7px 13px); background-size: 13px 2px; animation: veFlow 0.9s linear infinite; opacity: 0.8; }
+    @keyframes veFlow { from { background-position: 0 0; } to { background-position: 13px 0; } }
+    @keyframes veFlowV { from { background-position: 0 0; } to { background-position: 0 13px; } }
+
+    /* Popovers: the detail lists, shown on hover or keyboard focus */
+    .ve-pop { position: absolute; z-index: 5; top: calc(100% + 0.5rem); left: 50%; width: max-content; max-width: 230px; transform: translate(-50%, 6px);
+      background: #fff; border-radius: 14px; padding: 0.75rem 0.9rem; box-shadow: 0 16px 40px rgba(11, 27, 51, 0.16); text-align: center;
+      opacity: 0; visibility: hidden; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s; pointer-events: none; }
+    .ve-pop::before { content: ''; position: absolute; top: -6px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #fff; }
+    .ve-pop-wide { max-width: 270px; display: grid; gap: 0.6rem; }
+    .ve-node:hover .ve-pop, .ve-node:focus-within .ve-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s; }
+    .ve-node.pop-closed .ve-pop { opacity: 0; visibility: hidden; }
+    .ve-pop-item + .ve-pop-item { padding-top: 0.6rem; border-top: 1px solid #EEF2F6; }
+    .ve-card-title { font: 700 0.8125rem/1.3 var(--font-display); color: var(--navy); margin: 0 0 0.15rem; }
+    .ve-card-meta { margin: 0; font-size: 0.8125rem; color: var(--ve-muted, #64748B); line-height: 1.45; }
+    .ve-intel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.35rem; font-size: 0.8125rem; color: var(--ve-muted, #64748B); line-height: 1.45; }
+    .ve-pop .ve-intel-list { flex-direction: column; align-items: center; }
 
     /* Crossfade stack: variants share one grid cell, so their size never changes the layout */
     .fade-stack { display: grid; width: 100%; }
@@ -283,98 +290,97 @@
     .fade-stack > .is-off { opacity: 0; visibility: hidden; }
     .fade-stack > .is-on { opacity: 1; visibility: visible; transition: opacity 0.2s ease, visibility 0s; }
 
-    /* Animated flow lines */
-    .ve-link { position: relative; align-self: center; height: 20px; margin-top: 1.4rem; }
-    .ve-link::before {
-      content: ''; position: absolute; left: 4px; right: 8px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px;
-      background: repeating-linear-gradient(90deg, #00B5DF 0 8px, transparent 8px 14px); background-size: 14px 3px;
-      animation: veFlow 0.8s linear infinite;
-    }
-    .ve-link::after { content: ''; position: absolute; right: 0; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 9px solid #0083D7; border-right: 0; }
-    @keyframes veFlow { from { background-position: 0 0; } to { background-position: 14px 0; } }
-    @keyframes veFlowV { from { background-position: 0 0; } to { background-position: 0 14px; } }
+    /* Thin return arrow from the outcome back to the platform */
+    .ve-loop { position: relative; height: 54px; margin-top: 0.75rem; }
+    .ve-loop-path { position: absolute; top: 0; left: 50%; width: 33.33%; height: 22px; border: 1.5px dashed rgba(0, 131, 215, 0.45); border-top: 0; border-radius: 0 0 24px 24px; }
+    .ve-loop-path::before { content: ''; position: absolute; left: -5px; top: -2px; border: 4px solid transparent; border-bottom: 7px solid #0083D7; border-top: 0; opacity: 0.8; }
+    .ve-loop-label { position: absolute; left: 0; right: 0; top: 30px; margin: 0; text-align: center; padding-left: 33.33%; font-size: 0.6875rem; font-weight: 500; color: var(--ve-muted, #64748B); line-height: 1.3; }
+    .ve-governance { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0.9rem 0 0; font: 600 0.625rem/1.4 var(--font-display); letter-spacing: 0.12em; color: var(--ve-muted, #64748B); }
+    .ve-governance .ic { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; flex-shrink: 0; }
 
-    /* Feedback loop: from the outcome back to the platform */
-    .ve-loop-row { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1.3fr) 34px minmax(0, 1fr); flex-shrink: 0; }
-    .ve-loop { grid-column: 3 / 6; position: relative; height: 52px; }
-    .ve-loop-path {
-      position: absolute; top: 0; height: 26px;
-      left: calc((100% - 34px) * 0.2826); right: calc((100% - 34px) * 0.2174);
-      border: 2px dashed rgba(0, 131, 215, 0.55); border-top: 0; border-radius: 0 0 28px 28px;
-    }
-    .ve-loop-path::before { content: ''; position: absolute; left: -7px; top: -3px; border: 6px solid transparent; border-bottom: 9px solid #0083D7; border-top: 0; }
-    .ve-loop-label {
-      position: absolute; left: calc((100% - 34px) * 0.2826 - 40px); right: calc((100% - 34px) * 0.2174 - 40px); top: 31px;
-      text-align: center; font-size: 0.75rem; font-weight: 600; color: var(--blue-ink); line-height: 1.3; margin: 0; white-space: nowrap;
-    }
-    .ve-governance {
-      flex-shrink: 0; margin: 0.4rem 0 0; padding: 0.45rem 0.75rem; border-radius: 10px; text-align: center;
-      background: var(--navy); color: #FFFFFF; font: 700 0.6875rem/1.4 var(--font-display); letter-spacing: 0.12em;
-    }
-
-    /* Detail panel (fixed height; scrolls inside if a tab's text is long) */
-    .ve-detail { position: relative; min-height: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-md); overflow: hidden; }
-    .ve-detail::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--grad); z-index: 2; }
+    /* Detail panel: headline, one paragraph, feature titles; the rest behind "View details" */
+    .ve-detail { position: relative; min-height: 0; }
     .ve-detail > .fade-stack { height: 100%; }
     .ve-panel { min-height: 0; height: 100%; overflow: hidden; }
-    .ve-scroll { height: 100%; overflow-y: auto; padding: 1.5rem 1.5rem 1.25rem; scrollbar-width: thin; }
-    .ve-scroll.has-more { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
-    .ve-panel .eyebrow { margin-bottom: 0.6rem; font-size: 0.75rem; }
-    .ve-panel h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.6rem; }
-    .ve-panel p { font-size: 0.9375rem; line-height: 1.6; color: var(--text-body); margin-bottom: 0.7rem; }
-    .ve-panel .ve-sub { font-family: var(--font-display); font-weight: 600; color: var(--navy); }
-    .ve-features { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
-    .ve-features li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 0.7rem; align-items: start; font-size: 0.875rem; line-height: 1.45; color: var(--text-body); }
-    .ve-features .ve-f-icon { grid-row: span 2; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--grad); }
-    .ve-features .ve-f-icon .ic { width: 15px; height: 15px; stroke: var(--navy); stroke-width: 2.6; }
-    .ve-features strong { font-family: var(--font-display); font-size: 0.875rem; }
+    .ve-scroll { height: 100%; overflow-y: auto; padding: 0.25rem 0.5rem 0.75rem 0; display: flex; flex-direction: column; justify-content: center; scrollbar-width: thin; }
+    .ve-scroll > * { flex-shrink: 0; }
+    .ve-panel.is-open .ve-scroll { justify-content: flex-start; }
+    .ve-scroll.has-more { -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent 100%); mask-image: linear-gradient(180deg, #000 85%, transparent 100%); }
+    .ve-panel .eyebrow { margin-bottom: 0.75rem; font-size: 0.75rem; }
+    .ve-panel h3 { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); margin: 0 0 0.9rem; }
+    .ve-panel p { font-size: 0.9375rem; line-height: 1.6; color: var(--ve-muted, #64748B); margin: 0; }
+    .ve-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+    .ve-panel.is-open .ve-lead { display: block; -webkit-line-clamp: unset; }
+    .ve-features { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+    .ve-features li { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.9375rem; line-height: 1.35; color: var(--ve-muted, #64748B); }
+    .ve-features .ve-f-icon { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 131, 215, 0.1); flex-shrink: 0; }
+    .ve-features .ve-f-icon .ic { width: 12px; height: 12px; stroke: var(--blue); stroke-width: 3; }
+    .ve-features strong { font-family: var(--font-display); font-weight: 600; color: var(--navy); }
+    .ve-f-desc, .ve-panel .ve-sub { display: none; }
+    .ve-panel.is-open .ve-features { flex-direction: column; flex-wrap: nowrap; gap: 0.75rem; }
+    .ve-panel.is-open .ve-features li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0.1rem 0.55rem; align-items: start; }
+    .ve-panel.is-open .ve-f-icon { margin-top: 1px; }
+    .ve-panel.is-open .ve-f-desc { display: block; grid-column: 2; }
+    .ve-panel.is-open .ve-sub { display: block; margin-top: 1rem; }
+    .ve-more-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 1.1rem; padding: 0.2rem 0; background: none; border: 0; cursor: pointer;
+      font: 600 0.8125rem/1.2 var(--font-body); color: var(--blue-ink); }
+    .ve-more-btn:hover { color: var(--navy); }
+    .ve-more-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+    .ve-more-plus { display: inline-block; font-size: 1rem; line-height: 1; transition: transform 0.2s ease; }
+    .ve-more-btn[aria-expanded="true"] .ve-more-plus { transform: rotate(45deg); }
+
+    /* Three pillars: one slim muted line at the bottom */
+    .ve-pillars { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0; font-size: 0.8125rem; color: var(--ve-muted, #64748B); }
+    .ve-pillars li + li::before { content: '•'; margin: 0 0.9rem; color: #B6C2CF; }
+    .ve-pillars strong { font-weight: 600; color: #475569; }
 
     /* Desktop: the whole section fits one screen below the header */
     @media (min-width: 1024px) {
       .ve-section { min-height: calc(100vh - var(--nav-h) - 1px); max-height: calc(100vh - var(--nav-h) - 1px); display: flex; align-items: center; }
       .ve-section > .container { width: 100%; }
-      .ve-main { --ve-h: clamp(330px, calc(100vh - var(--nav-h) - 290px), 420px); }
+      .ve-main { --ve-h: clamp(330px, calc(100vh - var(--nav-h) - 345px), 420px); }
     }
     @media (min-width: 1024px) and (max-width: 1279px) {
-      .ve-head { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-      .ve-head h2 { font-size: 1.75rem; max-width: none; }
-      .ve-chips { justify-content: flex-start; flex-wrap: nowrap; }
-      .ve-main { --ve-h: clamp(360px, calc(100vh - var(--nav-h) - 290px), 420px); grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
-      .ve-row, .ve-loop-row { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.5fr) 26px minmax(0, 1fr); }
-      .ve-platform { gap: 0.35rem; padding: 0.45rem; }
-      .ve-platform .ve-card { padding: 0.4rem 0.45rem; gap: 0.1rem; }
-      .ve-diagram { padding: 0.9rem 0.85rem 0.8rem; }
-      .ve-loop { height: 40px; }
+      .ve-main { gap: 2rem; }
+      .ve-diagram { padding: 1.5rem 1rem 1rem; }
+      .ve-node-name { font-size: 0.875rem; }
     }
     @media (max-width: 1023px) {
-      .ve-head { flex-direction: column; align-items: flex-start; }
-      .ve-chips { justify-content: flex-start; }
-      .ve-main { grid-template-columns: minmax(0, 1fr); height: auto; }
-      .ve-diagram { min-height: 400px; }
+      .ve-main { grid-template-columns: minmax(0, 1fr); height: auto; gap: 2rem; }
       .ve-detail > .fade-stack, .ve-panel { height: auto; }
-      .ve-scroll { height: auto; overflow: visible; }
+      .ve-scroll { height: auto; overflow: visible; padding: 0; }
       .ve-scroll.has-more { -webkit-mask-image: none; mask-image: none; }
       .ve-detail > .fade-stack { position: relative; }
       .ve-detail > .fade-stack > .ve-panel.is-off { position: absolute; top: 0; left: 0; right: 0; }
     }
     @media (max-width: 767px) {
       .ve-section { padding: 48px 0; }
+      .ve-head { margin-bottom: 24px; }
       .ve-head h2 { font-size: 1.625rem; }
-      .ve-chips li { white-space: normal; }
-      .ve-tabs[role="tablist"] { margin: 0 -20px 1rem; padding: 2px 20px 6px; scroll-snap-type: x proximity; }
+      .ve-tabs[role="tablist"] { margin: 0 -20px 24px; padding: 0 20px; scroll-snap-type: x proximity; scroll-padding-inline: 20px; gap: 1.25rem; }
+      .ve-tabs button:first-of-type { margin-left: 0; }
+      .ve-tabs button:last-of-type { margin-right: 0; }
       .ve-tabs [role="tab"] { scroll-snap-align: start; }
-      .ve-diagram { min-height: 0; }
-      .ve-row { grid-template-columns: minmax(0, 1fr); }
-      .ve-card { padding: 0.9rem 0.75rem; }
-      .ve-link { height: 34px; margin: 0.4rem 0; justify-self: center; width: 22px; }
-      .ve-link::before { left: 50%; right: auto; top: 3px; bottom: 10px; width: 3px; height: auto; margin: 0 0 0 -1.5px; background: repeating-linear-gradient(180deg, #00B5DF 0 8px, transparent 8px 14px); background-size: 3px 14px; animation-name: veFlowV; }
-      .ve-link::after { left: 50%; right: auto; top: auto; bottom: 0; margin: 0 0 0 -6px; border: 6px solid transparent; border-top: 9px solid #0083D7; border-bottom: 0; }
-      .ve-loop-row { display: block; }
-      .ve-loop { height: auto; margin: 0.75rem 0 0; }
+      .ve-diagram { padding: 1.5rem 1rem 1.25rem; }
+      .ve-flow { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+      .ve-flow-line { left: 50%; right: auto; top: 3rem; bottom: 3rem; width: 2px; height: auto; margin: 0 0 0 -1px;
+        background: repeating-linear-gradient(180deg, #00B5DF 0 7px, transparent 7px 13px); background-size: 2px 13px; animation-name: veFlowV; }
+      .ve-col-label { margin-bottom: 0.6rem; position: relative; z-index: 1; background: #F7FAFC; padding: 0 0.4rem; }
+      .ve-node-name { background: #F7FAFC; padding: 0 0.4rem; position: relative; z-index: 1; }
+      .ve-pop { position: static; transform: none; max-width: none; width: 100%; margin-top: 0.6rem; display: none; box-shadow: 0 6px 18px rgba(11, 27, 51, 0.08); }
+      .ve-pop::before { display: none; }
+      .ve-node:focus-within .ve-pop { display: grid; transform: none; }
+      .ve-node.pop-closed .ve-pop { display: none; }
+      .ve-loop { height: auto; margin-top: 1.5rem; }
       .ve-loop-path { display: none; }
-      .ve-loop-label { position: static; white-space: normal; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
-      .ve-loop-label::before { content: '↻'; font-size: 1rem; color: var(--blue); }
-      .ve-governance { margin-top: 0.75rem; }
+      .ve-loop-label { position: static; padding: 0; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+      .ve-loop-label::before { content: '↻'; font-size: 0.9rem; color: var(--blue); }
+      .ve-pillars { flex-direction: column; align-items: center; gap: 0.35rem; }
+      .ve-pillars li + li::before { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ve-flow-line { animation: none; }
+      .ve-tab-ind, .ve-pop, .ve-node-ic { transition: none; }
     }
 
     /* =====================================================================
@@ -570,6 +576,9 @@
     .no-js .ve-section { max-height: none; }
     .no-js .ve-main { height: auto; }
     .no-js .ve-scroll { height: auto; overflow: visible; }
+    .no-js .ve-f-desc, .no-js .ve-panel .ve-sub { display: block; }
+    .no-js .ve-lead { display: block; }
+    .no-js .ve-more-btn, .no-js .ve-tab-ind { display: none; }
 
     /* =====================================================================
        CONTACT
@@ -917,18 +926,11 @@
   </section>
 
   <!-- ================= THE BATTERY VALUE ENGINE ================= -->
-  <section id="value-engine" class="ve-section bg-white pattern-dots" aria-labelledby="h-value-engine">
+  <section id="value-engine" class="ve-section" aria-labelledby="h-value-engine">
     <div class="container">
       <div class="ve-head reveal">
-        <div>
-          <p class="eyebrow">The Battery Value Engine</p>
-          <h2 id="h-value-engine">One battery. Trusted identity. <span class="hl">Multiple business models.</span></h2>
-        </div>
-        <ul class="ve-chips" role="list">
-          <li><span class="ve-chip-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span><span><strong>Build trust</strong> · Compliance</span></li>
-          <li><span class="ve-chip-ic" aria-hidden="true"><svg class="ic"><use href="#i-cpu"/></svg></span><span><strong>Understand the battery</strong> · Intelligence</span></li>
-          <li><span class="ve-chip-ic" aria-hidden="true"><svg class="ic"><use href="#i-coins"/></svg></span><span><strong>Unlock value</strong> · New business models</span></li>
-        </ul>
+        <p class="eyebrow">The Battery Value Engine</p>
+        <h2 id="h-value-engine">One battery. Trusted identity. <span class="hl">Multiple business models.</span></h2>
       </div>
 
       <div class="ve" data-tabs>
@@ -940,31 +942,39 @@
           <button role="tab" type="button" id="ve-t5" aria-controls="ve-p5" aria-selected="false" tabindex="-1">Resale</button>
           <button role="tab" type="button" id="ve-t6" aria-controls="ve-p6" aria-selected="false" tabindex="-1">Engineering</button>
           <button role="tab" type="button" id="ve-t7" aria-controls="ve-p7" aria-selected="false" tabindex="-1">Second life</button>
+          <span class="ve-tab-ind" aria-hidden="true"></span>
         </div>
 
         <div class="ve-main">
-          <!-- Diagram: visible for every tab; the Intelligence items and the outcome crossfade with the active tab -->
+          <!-- Diagram: three nodes; the detail lists live in popovers shown on hover or keyboard focus -->
           <div class="ve-diagram">
-            <div class="ve-row">
-              <div class="ve-col">
+            <div class="ve-flow">
+              <span class="ve-flow-line" aria-hidden="true"></span>
+
+              <div class="ve-node">
                 <p class="ve-col-label">PHYSICAL ASSET</p>
-                <div class="ve-card">
-                  <span class="ve-icon" aria-hidden="true"><svg class="ic"><use href="#i-battery"/></svg></span>
-                  <p class="ve-card-title">Connected battery</p>
+                <button type="button" class="ve-node-btn" aria-describedby="ve-pop1">
+                  <span class="ve-node-ic" aria-hidden="true"><svg class="ic"><use href="#i-battery"/></svg></span>
+                  <span class="ve-node-name">Connected battery</span>
+                </button>
+                <div class="ve-pop" id="ve-pop1" role="tooltip">
                   <p class="ve-card-meta">Condition · Usage · History</p>
                 </div>
               </div>
-              <div class="ve-link" aria-hidden="true"></div>
-              <div class="ve-col">
+
+              <div class="ve-node ve-node-hub">
                 <p class="ve-col-label">INTELLIGENCE PLATFORM</p>
-                <div class="ve-platform">
-                  <p class="ve-platform-name"><span>MOBIUS+</span></p>
-                  <div class="ve-card">
+                <button type="button" class="ve-node-btn" aria-describedby="ve-pop2">
+                  <span class="ve-node-ic ve-node-mark" aria-hidden="true"><svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg></span>
+                  <span class="ve-node-name ve-platform-name"><span>MOBIUS+</span></span>
+                </button>
+                <div class="ve-pop ve-pop-wide" id="ve-pop2" role="tooltip">
+                  <div class="ve-pop-item">
                     <p class="ve-card-title">Compliance</p>
                     <p class="ve-card-meta">Battery Passport · Battery Aadhaar</p>
                     <p class="ve-card-meta">Identity linkage · Lifecycle traceability</p>
                   </div>
-                  <div class="ve-card">
+                  <div class="ve-pop-item">
                     <p class="ve-card-title">Intelligence</p>
                     <!-- RENDER-TODO: Intelligence-card items for Battery Passport, Battery Aadhaar, Insurance, Warranty, Resale and Engineering
                          should come from Anil's render HTML (not available); the approved default is shown for those tabs. -->
@@ -984,33 +994,32 @@
                   </div>
                 </div>
               </div>
-              <div class="ve-link" aria-hidden="true"></div>
-              <div class="ve-col">
+
+              <div class="ve-node ve-node-out">
                 <p class="ve-col-label">BUSINESS OUTCOME</p>
-                <div class="ve-card ve-outcome">
-                  <span class="ve-icon" aria-hidden="true"><svg class="ic"><use href="#i-target"/></svg></span>
-                  <div class="fade-stack" aria-live="polite">
-                    <p class="ve-card-title" data-for="ve-t1" data-fade>Battery Passport</p>
-                    <p class="ve-card-title" data-for="ve-t2" data-fade>Battery Aadhaar</p>
-                    <p class="ve-card-title" data-for="ve-t3" data-fade>Insurance</p>
-                    <p class="ve-card-title" data-for="ve-t4" data-fade>Warranty</p>
-                    <p class="ve-card-title" data-for="ve-t5" data-fade>Resale</p>
-                    <p class="ve-card-title" data-for="ve-t6" data-fade>Engineering</p>
-                    <p class="ve-card-title" data-for="ve-t7" data-fade>Second life</p>
+                <div class="ve-node-btn">
+                  <span class="ve-node-ic" aria-hidden="true"><svg class="ic"><use href="#i-target"/></svg></span>
+                  <div class="fade-stack ve-node-name" aria-live="polite">
+                    <span data-for="ve-t1" data-fade>Battery Passport</span>
+                    <span data-for="ve-t2" data-fade>Battery Aadhaar</span>
+                    <span data-for="ve-t3" data-fade>Insurance</span>
+                    <span data-for="ve-t4" data-fade>Warranty</span>
+                    <span data-for="ve-t5" data-fade>Resale</span>
+                    <span data-for="ve-t6" data-fade>Engineering</span>
+                    <span data-for="ve-t7" data-fade>Second life</span>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="ve-loop-row">
-              <div class="ve-loop">
-                <span class="ve-loop-path" aria-hidden="true"></span>
-                <p class="ve-loop-label">Continuous learning and outcome feedback</p>
-              </div>
+
+            <div class="ve-loop">
+              <span class="ve-loop-path" aria-hidden="true"></span>
+              <p class="ve-loop-label">Continuous learning and outcome feedback</p>
             </div>
-            <p class="ve-governance">AUTHORIZED DATA ACCESS · USER CONSENT · GOVERNANCE</p>
+            <p class="ve-governance"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>AUTHORIZED DATA ACCESS · USER CONSENT · GOVERNANCE</p>
           </div>
 
-          <!-- Detail panel for the active tab -->
+          <!-- Detail panel for the active tab: headline, one paragraph and feature titles; the rest behind "View details" -->
           <div class="ve-detail">
             <div class="fade-stack">
               <!-- Battery Passport -->
@@ -1018,7 +1027,7 @@
                 <div class="ve-scroll" tabindex="0">
                   <!-- RENDER-TODO: Battery Passport eyebrow, headline and three feature items should come from Anil's render HTML (not available).
                        The approved fallback text is used below. -->
-                  <p>Compliance — connect battery identity, provenance and lifecycle records to support regulatory readiness and trusted information exchange.</p>
+                  <p class="ve-lead">Compliance — connect battery identity, provenance and lifecycle records to support regulatory readiness and trusted information exchange.</p>
                 </div>
               </div>
 
@@ -1027,12 +1036,13 @@
                 <div class="ve-scroll" tabindex="0">
                   <p class="eyebrow">FOR THE INDIAN BATTERY ECOSYSTEM</p>
                   <h3>One battery. One trusted identity.</h3>
-                  <p>Explore a unique digital identity for batteries in India, linking authorized lifecycle records across ecosystem participants. Battery Aadhaar is presented as an emerging national identity concept, subject to final Indian requirements and ecosystem integration. It can complement international passport initiatives without implying government approval or live deployment.</p>
+                  <p class="ve-lead">Explore a unique digital identity for batteries in India, linking authorized lifecycle records across ecosystem participants. Battery Aadhaar is presented as an emerging national identity concept, subject to final Indian requirements and ecosystem integration. It can complement international passport initiatives without implying government approval or live deployment.</p>
                   <ul class="ve-features" role="list">
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Unique battery identity</strong><span>Support a persistent identity across lifecycle events.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Lifecycle linkage</strong><span>Connect authorized records across participants.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Interoperability readiness</strong><span>Explore interoperability with battery passports and evolving Indian standards.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Unique battery identity</strong><span class="ve-f-desc">Support a persistent identity across lifecycle events.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Lifecycle linkage</strong><span class="ve-f-desc">Connect authorized records across participants.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Interoperability readiness</strong><span class="ve-f-desc">Explore interoperability with battery passports and evolving Indian standards.</span></li>
                   </ul>
+                  <button type="button" class="ve-more-btn" aria-expanded="false">View details <span class="ve-more-plus" aria-hidden="true">+</span></button>
                 </div>
               </div>
 
@@ -1041,13 +1051,14 @@
                 <div class="ve-scroll" tabindex="0">
                   <!-- RENDER-TODO: eyebrow for Insurance, if the render has one -->
                   <h3>Insure the battery you understand.</h3>
-                  <p class="ve-sub">Enable differentiated insurance products through consent-based battery condition, usage and risk intelligence.</p>
-                  <p>Battery condition and usage can reveal differences in risk that conventional vehicle-level information may not capture. With the owner's consent, insurers can explore more relevant coverage and pricing approaches while retaining control of underwriting decisions.</p>
+                  <p class="ve-lead">Battery condition and usage can reveal differences in risk that conventional vehicle-level information may not capture. With the owner's consent, insurers can explore more relevant coverage and pricing approaches while retaining control of underwriting decisions.</p>
                   <ul class="ve-features" role="list">
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Personalized insurance opportunities</strong><span>Explore coverage aligned to individual battery usage and condition.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Usage-informed underwriting</strong><span>Complement existing underwriting inputs with battery-specific evidence.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Battery risk visibility</strong><span>Monitor changes in condition to inform renewal and risk review.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Personalized insurance opportunities</strong><span class="ve-f-desc">Explore coverage aligned to individual battery usage and condition.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Usage-informed underwriting</strong><span class="ve-f-desc">Complement existing underwriting inputs with battery-specific evidence.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Battery risk visibility</strong><span class="ve-f-desc">Monitor changes in condition to inform renewal and risk review.</span></li>
                   </ul>
+                  <button type="button" class="ve-more-btn" aria-expanded="false">View details <span class="ve-more-plus" aria-hidden="true">+</span></button>
+                  <p class="ve-sub">Enable differentiated insurance products through consent-based battery condition, usage and risk intelligence.</p>
                 </div>
               </div>
 
@@ -1056,13 +1067,14 @@
                 <div class="ve-scroll" tabindex="0">
                   <!-- RENDER-TODO: eyebrow for Warranty, if the render has one -->
                   <h3>Change the economics of warranty.</h3>
-                  <p class="ve-sub">Connect battery condition with proactive intervention, warranty exposure assessment and financial planning.</p>
-                  <p>Continuous condition monitoring can help OEMs identify emerging issues and prioritize investigation before they become expensive claims. Portfolio-level insights can also support reserve planning and evaluation of repair versus replacement options.</p>
+                  <p class="ve-lead">Continuous condition monitoring can help OEMs identify emerging issues and prioritize investigation before they become expensive claims. Portfolio-level insights can also support reserve planning and evaluation of repair versus replacement options.</p>
                   <ul class="ve-features" role="list">
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Early anomaly identification</strong><span>Identify unusual behaviour for timely engineering review.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Warranty exposure assessment</strong><span>Understand exposure across battery populations and operating profiles.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Repair versus replacement insights</strong><span>Support evidence-led service decisions and potential cost avoidance.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Early anomaly identification</strong><span class="ve-f-desc">Identify unusual behaviour for timely engineering review.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Warranty exposure assessment</strong><span class="ve-f-desc">Understand exposure across battery populations and operating profiles.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Repair versus replacement insights</strong><span class="ve-f-desc">Support evidence-led service decisions and potential cost avoidance.</span></li>
                   </ul>
+                  <button type="button" class="ve-more-btn" aria-expanded="false">View details <span class="ve-more-plus" aria-hidden="true">+</span></button>
+                  <p class="ve-sub">Connect battery condition with proactive intervention, warranty exposure assessment and financial planning.</p>
                 </div>
               </div>
 
@@ -1071,13 +1083,14 @@
                 <div class="ve-scroll" tabindex="0">
                   <!-- RENDER-TODO: eyebrow for Resale, if the render has one -->
                   <h3>Give battery condition an economic value.</h3>
-                  <p class="ve-sub">Bring greater transparency to used EV transactions through condition assessments, certificates and residual value intelligence.</p>
-                  <p>A used EV's battery condition is a major factor in its economic value. Consistent condition assessments can help buyers, sellers and finance partners make more informed decisions rather than relying only on age and mileage.</p>
+                  <p class="ve-lead">A used EV's battery condition is a major factor in its economic value. Consistent condition assessments can help buyers, sellers and finance partners make more informed decisions rather than relying only on age and mileage.</p>
                   <ul class="ve-features" role="list">
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Condition-informed valuation</strong><span>Add battery-specific evidence to vehicle valuation.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Paid assessment services</strong><span>Explore paid condition reports and certification services.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Battery condition certification</strong><span>Improve transparency between buyers, sellers and financing partners.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Condition-informed valuation</strong><span class="ve-f-desc">Add battery-specific evidence to vehicle valuation.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Paid assessment services</strong><span class="ve-f-desc">Explore paid condition reports and certification services.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Battery condition certification</strong><span class="ve-f-desc">Improve transparency between buyers, sellers and financing partners.</span></li>
                   </ul>
+                  <button type="button" class="ve-more-btn" aria-expanded="false">View details <span class="ve-more-plus" aria-hidden="true">+</span></button>
+                  <p class="ve-sub">Bring greater transparency to used EV transactions through condition assessments, certificates and residual value intelligence.</p>
                 </div>
               </div>
 
@@ -1086,7 +1099,7 @@
                 <div class="ve-scroll" tabindex="0">
                   <!-- RENDER-TODO: Engineering eyebrow, headline and three feature items should come from Anil's render HTML (not available).
                        The approved fallback text is used below. -->
-                  <p>Engineering: field operating profiles → cohort comparisons → identify operating stresses and design priorities → better validation and future product decisions.</p>
+                  <p class="ve-lead">Engineering: field operating profiles → cohort comparisons → identify operating stresses and design priorities → better validation and future product decisions.</p>
                 </div>
               </div>
 
@@ -1095,18 +1108,25 @@
                 <div class="ve-scroll" tabindex="0">
                   <p class="eyebrow">FOR THE CIRCULAR ECONOMY</p>
                   <h3>Discover value beyond the first life.</h3>
-                  <p>Use condition history and lifecycle information to support repurposing and asset recovery decisions. A battery that is no longer suitable for its original application may retain useful capacity. Condition history and remaining-life estimates can help assess alternative applications, subject to safety and technical validation.</p>
+                  <p class="ve-lead">Use condition history and lifecycle information to support repurposing and asset recovery decisions. A battery that is no longer suitable for its original application may retain useful capacity. Condition history and remaining-life estimates can help assess alternative applications, subject to safety and technical validation.</p>
                   <ul class="ve-features" role="list">
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Second-life suitability</strong><span>Screen assets for potential reuse.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Remaining-life assessment</strong><span>Inform suitability assessments for stationary storage.</span></li>
-                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Informed recovery decisions</strong><span>Support recovery and recycling decisions with lifecycle evidence.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Second-life suitability</strong><span class="ve-f-desc">Screen assets for potential reuse.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Remaining-life assessment</strong><span class="ve-f-desc">Inform suitability assessments for stationary storage.</span></li>
+                    <li><span class="ve-f-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Informed recovery decisions</strong><span class="ve-f-desc">Support recovery and recycling decisions with lifecycle evidence.</span></li>
                   </ul>
+                  <button type="button" class="ve-more-btn" aria-expanded="false">View details <span class="ve-more-plus" aria-hidden="true">+</span></button>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <ul class="ve-pillars" role="list">
+        <li><strong>Build trust</strong> · Compliance</li>
+        <li><strong>Understand the battery</strong> · Intelligence</li>
+        <li><strong>Unlock value</strong> · New business models</li>
+      </ul>
     </div>
   </section>
 
@@ -1360,6 +1380,33 @@
       if (!list) return;
       var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
       function show(el, on) { if (el.hasAttribute('data-fade')) setFade(el, on); else el.hidden = !on; }
+      // Sliding underline under the active tab
+      var ind = list.querySelector('.ve-tab-ind');
+      function moveInd(tab) {
+        if (!ind || !tab) return;
+        ind.style.width = tab.offsetWidth + 'px';
+        ind.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+      }
+      // "View details": reveals the sub-line and the feature descriptions inside the fixed-height panel
+      function setOpen(panel, open) {
+        panel.classList.toggle('is-open', open);
+        var b = panel.querySelector('.ve-more-btn');
+        if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var sc = panel.querySelector('.ve-scroll');
+        if (sc) { if (!open) sc.scrollTop = 0; updateMore(sc); }
+      }
+      root.querySelectorAll('.ve-more-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var panel = b.closest('.ve-panel');
+          setOpen(panel, !panel.classList.contains('is-open'));
+        });
+      });
+      // Popovers on the diagram nodes: Escape hides them until the pointer or focus leaves
+      root.querySelectorAll('.ve-node').forEach(function (n) {
+        n.addEventListener('keydown', function (e) { if (e.key === 'Escape') n.classList.add('pop-closed'); });
+        n.addEventListener('mouseleave', function () { n.classList.remove('pop-closed'); });
+        n.addEventListener('focusout', function () { n.classList.remove('pop-closed'); });
+      });
       function select(tab, focus) {
         tabs.forEach(function (t) {
           var on = t === tab;
@@ -1373,7 +1420,9 @@
           show(el, el.getAttribute('data-for').split(' ').indexOf(tab.id) !== -1);
         });
         var active = document.getElementById(tab.getAttribute('aria-controls'));
+        root.querySelectorAll('.ve-panel.is-open').forEach(function (p) { setOpen(p, false); });
         if (active) { var sc = active.querySelector('.ve-scroll'); if (sc) { sc.scrollTop = 0; updateMore(sc); } }
+        moveInd(tab);
         if (focus) {
           tab.focus();
           if (tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -1392,7 +1441,11 @@
       });
       var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
       select(current, false);
-      window.addEventListener('resize', function () { root.querySelectorAll('.ve-scroll').forEach(updateMore); });
+      window.addEventListener('resize', function () {
+        root.querySelectorAll('.ve-scroll').forEach(updateMore);
+        moveInd(list.querySelector('[aria-selected="true"]'));
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveInd(list.querySelector('[aria-selected="true"]')); });
     });
 
     // ---- The Science behind MOBIUS+: isometric glass stack with a double helix winding through it ----
