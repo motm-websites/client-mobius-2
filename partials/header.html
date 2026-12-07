@@ -129,7 +129,10 @@
     #nav .nav-mobile-panel a:not(.nav-mobile-cta):hover { color: #ffffff; }
     #nav .nav-mobile-cta { display: flex; width: 100%; min-height: 48px; margin-top: 20px; font-size: 1rem; }
 
-    /* 1024px and up: logo + 4 links + CTA fit on one line */
+    /* 1024–1359px: header CTA hidden, because logo + 7 links + CTA do not fit on one line */
+    @media (max-width: 1359px) {
+      #nav .nav-cta { display: none; }
+    }
     @media (max-width: 1279px) {
       #nav .nav-links { gap: 18px; }
       #nav .nav-cta a { padding: 8px 14px; }
@@ -158,8 +161,11 @@
 
     <ul class="nav-links" role="list">
       <li><a href="#value-engine">Value Engine</a></li>
-      <li><a href="#science">Science</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#compliance">Intelligence &amp; Compliance</a></li>
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#business-value">Business Value</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -176,8 +182,11 @@
 
   <div class="nav-mobile-panel" id="nav-mobile-panel">
     <a href="#value-engine">Value Engine</a>
-    <a href="#science">Science</a>
-    <a href="#about">About</a>
+    <a href="#platform">Platform</a>
+    <a href="#compliance">Intelligence &amp; Compliance</a>
+    <a href="#technology">Technology</a>
+    <a href="#business-value">Business Value</a>
+    <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
     <a href="#contact" class="nav-mobile-cta">Explore your business opportunity</a>
   </div>
