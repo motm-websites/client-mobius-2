@@ -459,6 +459,9 @@
     }
     #footer .footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.66); }
     #footer .footer-bottom-links { display: flex; align-items: center; gap: 1.5rem; }
+    #footer .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+    #footer .footer-policies { display: flex; align-items: center; gap: 0.65rem; }
+    #footer .footer-sep { color: rgba(255, 255, 255, 0.3); }
     #footer .footer-bottom a:hover { color: #ffffff; }
     #footer .footer-top-btn {
       display: inline-flex;
@@ -535,15 +538,17 @@
         <p class="footer-h" id="footer-resources">Resources</p>
         <ul class="footer-links" role="list">
           <li><a href="../index.html#contact">Request a conversation</a></li>
-          <li><a href="../privacy-policy">Privacy Policy</a></li>
+          <li><a href="../assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="footer-bottom">
-      <p>© 2026 Tata Elxsi. All rights reserved.</p>
+      <div class="footer-legal">
+        <p>© 2026 Tata Elxsi. All rights reserved.</p>
+        <p class="footer-policies"><a href="../assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="../assets/legal/Tata-Elxsi-Cookie-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" target="_blank" rel="noopener" aria-label="Cookie Policy (PDF, opens in a new tab)">Cookie Policy</a></p>
+      </div>
       <div class="footer-bottom-links">
-        <a href="../privacy-policy">Privacy Policy</a>
         <button type="button" class="footer-top-btn" data-back-to-top>Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
     </div>
@@ -558,6 +563,11 @@
         var id = a.getAttribute('href').slice(1), tab = a.getAttribute('data-ve-tab');
         if (id && !document.getElementById(id)) a.setAttribute('href', home + (tab ? '?tab=' + tab : '') + '#' + id);
       });
+      // Policy PDFs resolve against the same base as the footer logo ('/' on the live site, '../' in /blog/, '' in a relative copy)
+      var logo = document.querySelector('#footer .footer-brand img');
+      var base = logo ? (logo.getAttribute('src').match(/^(.*?)assets\//) || ['', ''])[1] : '';
+      if (base === '/' && location.protocol === 'file:') base = '';
+      document.querySelectorAll('#footer a[data-asset]').forEach(function (a) { a.setAttribute('href', base + a.getAttribute('data-asset')); });
       // Business-model links open the matching Value Engine tab, then the browser jumps to the section
       document.querySelectorAll('#footer [data-ve-tab]').forEach(function (a) {
         a.addEventListener('click', function () {

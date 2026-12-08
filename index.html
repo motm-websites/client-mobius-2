@@ -231,33 +231,46 @@
     }
 
     /* =====================================================================
-       THE BATTERY VALUE ENGINE — light and spacious: heading → diagram → tabs → active panel
+       THE BATTERY VALUE ENGINE — compact: heading → tabs → diagram → active tab content
        ===================================================================== */
-    .ve-section { background: #FFFFFF; padding: clamp(120px, 10vw, 160px) 0; }
-    .ve-section .section-head { max-width: 900px; margin: 0 auto 72px; text-align: center; }
+    .ve-section { background: #FFFFFF; padding: clamp(80px, 6.6vw, 96px) 0; }
+    .ve-section .section-head { max-width: 65ch; margin: 0 auto 28px; text-align: center; }
 
-    /* Diagram: open layout on white, thin lines, one accent colour per node */
+    /* Tabs: one centred row of compact pills on a light track */
+    .ve-tabs-scroll { display: flex; justify-content: center; margin: 0 0 28px; }
+    .ve-tabs[role="tablist"] { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 4px; border-radius: 999px; background: #F3F6F8; }
+    .ve-tabs [role="tab"] {
+      height: 38px; padding: 0 1rem; font: 600 0.875rem/1 var(--font-body); color: var(--ink-2); background: transparent;
+      border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ve-tabs [role="tab"]:hover { color: var(--navy); }
+    .ve-tabs [role="tab"][aria-selected="true"] { color: var(--teal); background: #fff; box-shadow: 0 1px 2px rgba(11, 27, 51, 0.08), inset 0 0 0 1px rgba(14, 124, 123, 0.22); }
+    .ve-tabs [role="tab"]:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+    .no-js .ve-tabs-scroll { display: none; }
+
+    /* Diagram: one compact horizontal row, thin lines, one accent colour per node */
     .ve-diagram { position: relative; }
-    .ve-cols { display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1.2fr) 112px minmax(0, 1fr); align-items: stretch; }
+    .ve-cols { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.2fr) 72px minmax(0, 1fr); align-items: stretch; }
     .ve-col { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
     .ve-col-asset { --node: #0E7C7B; }
     .ve-col-platform { --node: #0083D7; }
     .ve-col-outcome { --node: #4F8A10; }
-    .ve-col-label { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; font: 600 0.75rem/1.3 var(--font-display); letter-spacing: 0.16em; color: var(--muted-2); }
+    .ve-col-label { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; font: 600 0.6875rem/1.3 var(--font-display); letter-spacing: 0.16em; color: var(--muted-2); }
     .ve-step { font-weight: 700; letter-spacing: 0.04em; color: var(--node); }
 
     .ve-node, .ve-platform {
       flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      border-radius: 20px; background: #fff; border: 1px solid #E6EDF0; padding: 36px 28px;
+      border-radius: 16px; background: #fff; border: 1px solid #E6EDF0; padding: 18px 16px;
     }
 
     /* 01 — battery pack */
-    .ve-pack { width: 104px; height: auto; }
-    .ve-asset-title { margin: 1.25rem 0 0; font: 700 1.0625rem/1.3 var(--font-display); color: var(--navy); }
-    .ve-asset-meta { margin: 0.35rem 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted-2); }
+    .ve-pack { width: 76px; height: auto; }
+    .ve-asset-title { margin: 0.75rem 0 0; font: 700 1rem/1.3 var(--font-display); color: var(--navy); }
+    .ve-asset-meta { margin: 0.2rem 0 0; font-size: 0.75rem; line-height: 1.5; color: var(--muted-2); }
 
     /* Connectors: hairlines; one slow light particle on the active path */
-    .ve-link { width: 100%; height: 100%; min-height: 120px; align-self: stretch; overflow: visible; }
+    .ve-link { width: 100%; height: 100%; min-height: 90px; align-self: stretch; overflow: visible; }
     .ve-wire { fill: none; stroke: #D7E4E8; stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke 0.3s ease; }
     .ve-spark { fill: none; stroke: #00B5DF; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1.5 98.5; animation: veSpark 4.5s linear infinite; opacity: 0; transition: opacity 0.3s ease; }
     .ve-link-out .ve-spark { stroke: #7DB81A; opacity: 0.7; animation-delay: -2.2s; }
@@ -266,12 +279,12 @@
     @keyframes veDashV { to { background-position: 0 12px; } }
 
     /* 02 — MOBIUS+ */
-    .ve-platform { gap: 12px; padding: 28px 24px; }
-    .ve-platform-name { margin: 0 0 4px; font: 800 1.25rem/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--navy); }
-    .ve-card { width: 100%; border-radius: 14px; padding: 14px 16px; text-align: center; background: #F7F9FA; border: 1px solid transparent; transition: opacity 0.3s ease, background 0.3s ease, border-color 0.3s ease; }
-    .ve-card-title { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0 0 0.3rem; font: 700 1rem/1.3 var(--font-display); color: var(--navy); }
-    .ve-card-title .ic { width: 16px; height: 16px; stroke: var(--node); stroke-width: 1.75; }
-    .ve-card-line { margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--muted-2); }
+    .ve-platform { gap: 8px; padding: 14px 14px; }
+    .ve-platform-name { margin: 0 0 2px; font: 800 1.0625rem/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--navy); }
+    .ve-card { width: 100%; border-radius: 12px; padding: 8px 12px; text-align: center; background: #F7F9FA; border: 1px solid transparent; transition: opacity 0.3s ease, background 0.3s ease, border-color 0.3s ease; }
+    .ve-card-title { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0 0 0.15rem; font: 700 0.9375rem/1.3 var(--font-display); color: var(--navy); }
+    .ve-card-title .ic { width: 14px; height: 14px; stroke: var(--node); stroke-width: 1.75; }
+    .ve-card-line { margin: 0; font-size: 0.75rem; line-height: 1.5; color: var(--muted-2); }
 
     /* Active path: the card that matches the tab is tinted; the other steps back */
     .ve-diagram[data-path="compliance"] .ve-card-compliance,
@@ -284,44 +297,35 @@
     .ve-diagram[data-path="intel"] .ve-link-in .ve-spark.ve-wire-i { opacity: 0.7; }
 
     /* 03 — outcome */
-    .ve-orb { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: rgba(79, 138, 16, 0.07); border: 1px solid rgba(79, 138, 16, 0.22); margin: 0 0 1.25rem; }
+    .ve-orb { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(79, 138, 16, 0.07); border: 1px solid rgba(79, 138, 16, 0.22); margin: 0 0 0.75rem; }
     .ve-orb .fade-stack { width: 100%; height: 100%; place-items: center; }
-    .ve-orb .ic { width: 28px; height: 28px; margin: auto; stroke: var(--node); stroke-width: 1.6; }
-    .ve-outcome-label p { margin: 0; font: 700 1.0625rem/1.3 var(--font-display); color: var(--navy); }
+    .ve-orb .ic { width: 22px; height: 22px; margin: auto; stroke: var(--node); stroke-width: 1.6; }
+    .ve-outcome-label p { margin: 0; font: 700 1rem/1.3 var(--font-display); color: var(--navy); }
     .ve-diagram .fade-stack > * { transition-duration: 0.25s; }
 
     /* Feedback loop + governance caption */
-    .ve-loop { position: relative; height: 56px; margin-top: 20px; }
-    .ve-loop-line { position: absolute; top: 0; height: 28px; left: calc((100% - 224px) / 3.2 * 0.5); right: calc((100% - 224px) / 3.2 * 0.5);
-      border: 1px dashed #C5D6DC; border-top: 0; border-radius: 0 0 20px 20px; }
+    .ve-loop { position: relative; height: 40px; margin-top: 12px; }
+    .ve-loop-line { position: absolute; top: 0; height: 20px; left: calc((100% - 144px) / 3.2 * 0.5); right: calc((100% - 144px) / 3.2 * 0.5);
+      border: 1px dashed #C5D6DC; border-top: 0; border-radius: 0 0 16px 16px; }
     .ve-loop-line::before { content: ''; position: absolute; left: -5px; top: -3px; border: 5px solid transparent; border-bottom: 7px solid #9DB5BD; border-top: 0; }
-    .ve-loop-pill { position: absolute; left: 50%; top: 28px; transform: translate(-50%, -50%); margin: 0; padding: 0.4rem 1rem; border-radius: 999px; background: #fff; border: 1px solid #E2EAEE; color: var(--ink-2); font-size: 0.8125rem; font-weight: 500; line-height: 1.3; white-space: nowrap; }
-    .ve-governance { margin: 8px 0 0; text-align: center; font: 600 0.6875rem/1.4 var(--font-display); letter-spacing: 0.16em; color: var(--muted-2); }
+    .ve-loop-pill { position: absolute; left: 50%; top: 20px; transform: translate(-50%, -50%); margin: 0; padding: 0.3rem 0.85rem; border-radius: 999px; background: #fff; border: 1px solid #E2EAEE; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+    .ve-governance { margin: 2px 0 0; text-align: center; font: 600 0.6875rem/1.4 var(--font-display); letter-spacing: 0.16em; color: var(--muted-2); }
 
-    /* Tabs: airy pills, one accent for the active state */
-    .ve-tabs[role="tablist"] { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 72px 0 40px; }
-    .ve-tabs [role="tab"] {
-      font: 600 0.9375rem/1.2 var(--font-body); color: var(--ink-2); background: transparent; border: 1px solid transparent; border-radius: 999px;
-      padding: 0.7rem 1.25rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .ve-tabs [role="tab"]:hover { color: var(--navy); background: #F3F6F8; }
-    .ve-tabs [role="tab"][aria-selected="true"] { color: var(--teal); background: rgba(14, 124, 123, 0.08); border-color: rgba(14, 124, 123, 0.25); }
-    .ve-tabs [role="tab"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-    .no-js .ve-tabs { display: none; }
-
-    /* Active tab content: one clean, single-column panel */
-    .ve-detail { max-width: 760px; margin: 0 auto; }
-    .ve-panel { padding: 48px 56px; border: 1px solid #E6EDF0; border-radius: 20px; background: #fff; }
-    .ve-panel:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-    .ve-eyebrow { margin: 0 0 0.75rem; font: 700 0.75rem/1.4 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
-    .ve-copy h3 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 1rem; }
-    .ve-copy p:not(.ve-eyebrow) { font-size: 1.0625rem; line-height: 1.7; color: var(--text-body); margin: 0; }
-    .ve-features { list-style: none; margin: 2rem 0 0; padding: 2rem 0 0; border-top: 1px solid #EEF2F5; display: grid; gap: 1.25rem; }
-    .ve-features li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0.9rem; }
-    .ve-features .ic { width: 20px; height: 20px; stroke: var(--teal); stroke-width: 1.75; margin-top: 2px; }
-    .ve-features h4 { margin: 0 0 0.2rem; font-size: 1rem; line-height: 1.4; font-weight: 700; color: var(--navy); }
-    .ve-features p { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--muted-2); }
+    /* Active tab content: one compact panel that fits its content and fades in */
+    .ve-detail { max-width: 720px; margin: 28px auto 0; padding-top: 28px; border-top: 1px solid #EEF2F5; }
+    .ve-detail .fade-stack { display: block; }
+    .ve-detail .fade-stack > .is-off { display: none; }
+    .ve-detail .fade-stack > .is-on { animation: veIn 0.2s ease both; }
+    @keyframes veIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .ve-panel:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; }
+    .ve-eyebrow { margin: 0 0 0.5rem; font: 700 0.6875rem/1.4 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+    .ve-copy h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 0.5rem; }
+    .ve-copy p:not(.ve-eyebrow) { font-size: 1rem; line-height: 1.65; color: var(--text-body); margin: 0; }
+    .ve-features { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+    .ve-features li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0.6rem; }
+    .ve-features .ic { width: 18px; height: 18px; stroke: var(--teal); stroke-width: 1.75; margin-top: 2px; }
+    .ve-features h4 { margin: 0 0 0.15rem; font-size: 0.875rem; line-height: 1.4; font-weight: 700; color: var(--navy); }
+    .ve-features p { margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--muted-2); }
 
     /* Crossfade stack: variants share one grid cell, so the tallest sets the height and nothing jumps */
     .fade-stack { display: grid; width: 100%; }
@@ -330,35 +334,38 @@
     .fade-stack > .is-on { opacity: 1; visibility: visible; transition: opacity 0.25s ease, visibility 0s; }
 
     @media (min-width: 1024px) and (max-width: 1279px) {
-      .ve-cols { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.2fr) 72px minmax(0, 1fr); }
-      .ve-loop-line { left: calc((100% - 144px) / 3.2 * 0.5); right: calc((100% - 144px) / 3.2 * 0.5); }
+      .ve-cols { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.2fr) 48px minmax(0, 1fr); }
+      .ve-loop-line { left: calc((100% - 96px) / 3.2 * 0.5); right: calc((100% - 96px) / 3.2 * 0.5); }
       .ve-col-label { letter-spacing: 0.12em; }
-      .ve-node, .ve-platform { padding-left: 20px; padding-right: 20px; }
     }
+    /* Tablet and mobile: tabs scroll in one row with faded edges; the diagram stacks */
     @media (max-width: 1023px) {
-      .ve-section { padding: 96px 0; }
-      .ve-section .section-head { margin-bottom: 56px; }
+      .ve-section { padding: 72px 0; }
+      .ve-tabs-scroll {
+        justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 -32px 24px; padding: 0 32px; scroll-padding-inline: 32px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+      }
+      .ve-tabs-scroll::-webkit-scrollbar { display: none; }
+      .ve-tabs[role="tablist"] { flex-shrink: 0; margin: 0 auto; }
       .ve-cols { grid-template-columns: minmax(0, 1fr); }
-      .ve-col { max-width: 440px; width: 100%; justify-self: center; }
+      .ve-col { max-width: 420px; width: 100%; justify-self: center; }
       .ve-link { display: none; }
-      .ve-vlink { display: block; justify-self: center; width: 1px; height: 48px; margin: 1rem 0; background: repeating-linear-gradient(180deg, #9DB5BD 0 4px, transparent 4px 12px); background-size: 1px 12px; animation: veDashV 1.6s linear infinite; }
-      .ve-loop { height: auto; margin-top: 2rem; text-align: center; }
+      .ve-vlink { display: block; justify-self: center; width: 1px; height: 32px; margin: 0.6rem 0; background: repeating-linear-gradient(180deg, #9DB5BD 0 4px, transparent 4px 12px); background-size: 1px 12px; animation: veDashV 1.6s linear infinite; }
+      .ve-loop { height: auto; margin-top: 1.25rem; text-align: center; }
       .ve-loop-line { display: none; }
       .ve-loop-pill { position: static; transform: none; display: inline-block; white-space: normal; }
-      .ve-governance { margin-top: 1rem; }
-      .ve-tabs[role="tablist"] { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 56px -32px 32px; padding: 2px 32px 4px; scroll-padding-inline: 32px; }
-      .ve-tabs[role="tablist"]::-webkit-scrollbar { display: none; }
-      .ve-panel { padding: 40px 36px; }
+      .ve-governance { margin-top: 0.75rem; }
+      .ve-detail { margin-top: 24px; padding-top: 24px; }
     }
     @media (max-width: 767px) {
-      .ve-section { padding: 72px 0; }
-      .ve-section .section-head { margin-bottom: 48px; }
-      .ve-tabs[role="tablist"] { margin: 48px -20px 28px; padding: 2px 20px 4px; scroll-padding-inline: 20px; }
-      .ve-tabs [role="tab"] { padding: 0.65rem 1.1rem; }
-      .ve-node, .ve-platform { padding: 28px 20px; }
-      .ve-panel { padding: 28px 22px; border-radius: 16px; }
-      .ve-copy h3 { font-size: 1.5rem; }
-      .ve-copy p:not(.ve-eyebrow) { font-size: 1rem; }
+      .ve-section { padding: 56px 0; }
+      .ve-section .section-head { margin-bottom: 24px; }
+      .ve-tabs-scroll { margin: 0 -20px 24px; padding: 0 20px; scroll-padding-inline: 20px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%); }
+      .ve-features { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+      .ve-copy h3 { font-size: 1.25rem; }
       .ve-governance { letter-spacing: 0.1em; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1054,6 +1061,19 @@
       </div>
 
       <div class="ve" data-tabs>
+        <!-- Business-model tabs -->
+        <div class="ve-tabs-scroll">
+          <div class="ve-tabs" role="tablist" aria-label="Business models">
+            <button role="tab" type="button" id="ve-t1" aria-controls="ve-p1" aria-selected="true">Battery Passport</button>
+            <button role="tab" type="button" id="ve-t2" aria-controls="ve-p2" aria-selected="false" tabindex="-1">Battery Aadhaar</button>
+            <button role="tab" type="button" id="ve-t3" aria-controls="ve-p3" aria-selected="false" tabindex="-1">Insurance</button>
+            <button role="tab" type="button" id="ve-t4" aria-controls="ve-p4" aria-selected="false" tabindex="-1">Warranty</button>
+            <button role="tab" type="button" id="ve-t5" aria-controls="ve-p5" aria-selected="false" tabindex="-1">Resale</button>
+            <button role="tab" type="button" id="ve-t6" aria-controls="ve-p6" aria-selected="false" tabindex="-1">Engineering</button>
+            <button role="tab" type="button" id="ve-t7" aria-controls="ve-p7" aria-selected="false" tabindex="-1">Second life</button>
+          </div>
+        </div>
+
         <!-- Diagram: everything visible; the Compliance lines, Intelligence lines, outcome icon and outcome label follow the active tab -->
         <div class="ve-diagram reveal" data-path="compliance">
           <div class="ve-cols">
@@ -1153,17 +1173,6 @@
             <p class="ve-loop-pill">Continuous learning and outcome feedback</p>
           </div>
           <p class="ve-governance">AUTHORIZED DATA ACCESS · USER CONSENT · GOVERNANCE</p>
-        </div>
-
-        <!-- Business-model tabs -->
-        <div class="ve-tabs" role="tablist" aria-label="Business models">
-          <button role="tab" type="button" id="ve-t1" aria-controls="ve-p1" aria-selected="true">Battery Passport</button>
-          <button role="tab" type="button" id="ve-t2" aria-controls="ve-p2" aria-selected="false" tabindex="-1">Battery Aadhaar</button>
-          <button role="tab" type="button" id="ve-t3" aria-controls="ve-p3" aria-selected="false" tabindex="-1">Insurance</button>
-          <button role="tab" type="button" id="ve-t4" aria-controls="ve-p4" aria-selected="false" tabindex="-1">Warranty</button>
-          <button role="tab" type="button" id="ve-t5" aria-controls="ve-p5" aria-selected="false" tabindex="-1">Resale</button>
-          <button role="tab" type="button" id="ve-t6" aria-controls="ve-p6" aria-selected="false" tabindex="-1">Engineering</button>
-          <button role="tab" type="button" id="ve-t7" aria-controls="ve-p7" aria-selected="false" tabindex="-1">Second life</button>
         </div>
 
         <!-- Detail panel for the active tab -->
@@ -1569,7 +1578,7 @@
                 <textarea id="cf-challenge" name="challenge" rows="4"></textarea>
               </div>
             </div>
-            <p class="privacy" id="cf-privacy">We use the information you submit only to respond to your enquiry. For details of how your personal data is handled, please read our <a href="/privacy-policy">Privacy Policy</a>.</p>
+            <p class="privacy" id="cf-privacy">We use the information you submit only to respond to your enquiry. For details of how your personal data is handled, please read our <a href="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a>.</p>
             <div class="consent">
               <input type="checkbox" id="cf-consent" name="consent" required aria-describedby="cf-privacy">
               <label for="cf-consent">I agree to my information being processed to respond to this enquiry, as described in the Privacy Policy. <span class="req" aria-hidden="true">*</span></label>
@@ -2124,6 +2133,9 @@
     }
     #footer .footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.66); }
     #footer .footer-bottom-links { display: flex; align-items: center; gap: 1.5rem; }
+    #footer .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+    #footer .footer-policies { display: flex; align-items: center; gap: 0.65rem; }
+    #footer .footer-sep { color: rgba(255, 255, 255, 0.3); }
     #footer .footer-bottom a:hover { color: #ffffff; }
     #footer .footer-top-btn {
       display: inline-flex;
@@ -2200,15 +2212,17 @@
         <p class="footer-h" id="footer-resources">Resources</p>
         <ul class="footer-links" role="list">
           <li><a href="#contact">Request a conversation</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="footer-bottom">
-      <p>© 2026 Tata Elxsi. All rights reserved.</p>
+      <div class="footer-legal">
+        <p>© 2026 Tata Elxsi. All rights reserved.</p>
+        <p class="footer-policies"><a href="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" target="_blank" rel="noopener" aria-label="Cookie Policy (PDF, opens in a new tab)">Cookie Policy</a></p>
+      </div>
       <div class="footer-bottom-links">
-        <a href="/privacy-policy">Privacy Policy</a>
         <button type="button" class="footer-top-btn" data-back-to-top>Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
     </div>
@@ -2223,6 +2237,11 @@
         var id = a.getAttribute('href').slice(1), tab = a.getAttribute('data-ve-tab');
         if (id && !document.getElementById(id)) a.setAttribute('href', home + (tab ? '?tab=' + tab : '') + '#' + id);
       });
+      // Policy PDFs resolve against the same base as the footer logo ('/' on the live site, '../' in /blog/, '' in a relative copy)
+      var logo = document.querySelector('#footer .footer-brand img');
+      var base = logo ? (logo.getAttribute('src').match(/^(.*?)assets\//) || ['', ''])[1] : '';
+      if (base === '/' && location.protocol === 'file:') base = '';
+      document.querySelectorAll('#footer a[data-asset]').forEach(function (a) { a.setAttribute('href', base + a.getAttribute('data-asset')); });
       // Business-model links open the matching Value Engine tab, then the browser jumps to the section
       document.querySelectorAll('#footer [data-ve-tab]').forEach(function (a) {
         a.addEventListener('click', function () {
