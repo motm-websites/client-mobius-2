@@ -3,6 +3,7 @@
     #footer {
       position: relative;
       overflow: hidden;
+      isolation: isolate;
       background: #0B1B33;
       color: rgba(255, 255, 255, 0.72);
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
@@ -16,43 +17,86 @@
       right: 0;
       height: 2px;
       background: linear-gradient(90deg, #9BD117, #0083D7);
+      z-index: 1;
     }
-    /* Very faint wordmark in the background */
-    #footer .footer-mark {
+    /* Very low-contrast background: a soft teal/green glow and faint data lines */
+    #footer .footer-bg {
       position: absolute;
-      right: -2%;
-      bottom: -0.18em;
-      margin: 0;
-      font: 800 clamp(7rem, 20vw, 18rem)/1 var(--font-display, 'Manrope', system-ui, sans-serif);
-      letter-spacing: -0.04em;
-      color: #ffffff;
-      opacity: 0.03;
-      white-space: nowrap;
+      inset: 0;
+      z-index: -1;
       pointer-events: none;
-      user-select: none;
+      background:
+        radial-gradient(560px 300px at 88% 0%, rgba(31, 164, 160, 0.16), transparent 70%),
+        radial-gradient(480px 260px at 4% 100%, rgba(155, 209, 23, 0.07), transparent 70%);
+    }
+    #footer .footer-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
     }
     #footer .footer-inner { position: relative; max-width: 1240px; margin: 0 auto; padding: 0 32px; box-sizing: content-box; }
+
+    /* CTA band */
+    #footer .footer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 3rem;
+      padding: 56px 0 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #footer .footer-cta-title {
+      margin: 0;
+      font: 800 clamp(1.5rem, 2.4vw, 2rem)/1.2 var(--font-display, 'Manrope', system-ui, sans-serif);
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    #footer .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      height: 52px;
+      padding: 0 1.6rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9BD117, #0083D7);
+      color: #0B1B33;
+      font: 700 0.9375rem/1 var(--font-display, 'Manrope', system-ui, sans-serif);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #footer .footer-cta-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; transition: transform 0.2s ease; }
+    #footer .footer-cta-btn:hover { color: #0B1B33; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 131, 215, 0.35); }
+    #footer .footer-cta-btn:hover svg { transform: translateX(3px); }
+    #footer .footer-cta-btn:focus-visible { color: #0B1B33; }
+
+    /* Main area: brand + three link columns */
     #footer .footer-top {
       display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
       gap: 2.5rem 3rem;
-      padding: 64px 0 3rem;
+      padding: 64px 0 56px;
     }
     #footer .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
     /* Logo never distorts: fixed height, natural width, contained */
     #footer .footer-brand img { display: block; height: 44px; width: auto; max-width: 220px; object-fit: contain; flex-shrink: 0; margin-bottom: 0.35rem; }
     #footer .footer-tag { margin: 0; font-size: 0.9375rem; font-weight: 600; color: #ffffff; }
-    #footer .footer-line { margin: 0; max-width: 34ch; font-size: 0.875rem; line-height: 1.6; color: rgba(255, 255, 255, 0.72); }
+    #footer .footer-line { margin: 0; max-width: 32ch; font-size: 0.9375rem; line-height: 1.6; color: rgba(255, 255, 255, 0.72); }
     #footer .footer-h {
-      margin: 0 0 1.1rem;
+      margin: 0 0 1.25rem;
       font: 700 0.75rem/1.3 var(--font-display, 'Manrope', system-ui, sans-serif);
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #7CCBC6;
     }
-    #footer .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+    #footer .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
     #footer a { color: rgba(255, 255, 255, 0.72); text-decoration: none; border-radius: 4px; transition: color 0.2s ease; }
-    #footer .footer-links a { position: relative; display: inline-block; font-size: 0.875rem; font-weight: 500; padding: 2px 0; }
+    #footer .footer-links a { position: relative; display: inline-block; font-size: 0.9375rem; font-weight: 500; padding: 2px 0; }
     #footer .footer-links a::after {
       content: '';
       position: absolute;
@@ -69,29 +113,15 @@
     #footer .footer-links a:hover { color: #ffffff; }
     #footer .footer-links a:hover::after { transform: scaleX(1); }
     #footer a:focus-visible, #footer button:focus-visible { outline: 3px solid #9BD117; outline-offset: 3px; color: #ffffff; }
-    #footer .footer-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      height: 46px;
-      padding: 0 1.35rem;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #9BD117, #0083D7);
-      color: #0B1B33;
-      font: 700 0.9375rem/1 var(--font-display, 'Manrope', system-ui, sans-serif);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    #footer .footer-cta-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.4; fill: none; transition: transform 0.2s ease; }
-    #footer .footer-cta-btn:hover { color: #0B1B33; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 131, 215, 0.35); }
-    #footer .footer-cta-btn:focus-visible { color: #0B1B33; }
-    #footer .footer-cta-btn:hover svg { transform: translate(2px, -2px); }
+
+    /* Bottom bar */
     #footer .footer-bottom {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1.5rem;
-      padding: 24px 0;
+      padding: 24px 0 28px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 0.8125rem;
     }
@@ -114,25 +144,30 @@
     #footer .footer-top-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; transition: transform 0.2s ease; }
     #footer .footer-top-btn:hover { color: #ffffff; }
     #footer .footer-top-btn:hover svg { transform: translateY(-2px); }
+
+    /* Tablet: brand on its own row, then the three link columns */
     @media (max-width: 1023px) {
-      #footer .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      #footer .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 2rem; }
       #footer .footer-brand { grid-column: 1 / -1; }
     }
     @media (max-width: 767px) {
       #footer .footer-inner { padding: 0 20px; }
-      #footer .footer-top { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding: 52px 0 2.25rem; text-align: center; }
-      #footer .footer-brand { align-items: center; }
-      #footer .footer-line { margin: 0 auto; }
-      #footer .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1rem; }
-      #footer .footer-cta-btn { display: flex; justify-content: center; width: 100%; box-sizing: border-box; }
-      #footer .footer-bottom { flex-direction: column; text-align: center; }
+      #footer .footer-cta { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+      #footer .footer-cta-btn { width: 100%; justify-content: center; box-sizing: border-box; }
+      #footer .footer-top { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 48px 0 40px; }
+      #footer .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
     @media (prefers-reduced-motion: reduce) { #footer *, #footer *::after { transition: none !important; } }
   </style>
 
-  <p class="footer-mark" aria-hidden="true">MOBIUS+</p>
+  <div class="footer-bg" aria-hidden="true"></div>
 
   <div class="footer-inner">
+    <div class="footer-cta">
+      <p class="footer-cta-title">Battery Intelligence in the Cloud.</p>
+      <a class="footer-cta-btn" href="#contact">Explore your business opportunity<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
     <div class="footer-top">
       <div class="footer-brand">
         <img src="/assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
@@ -150,10 +185,26 @@
         </ul>
       </nav>
 
-      <div class="footer-cta">
-        <p class="footer-h">Build with MOBIUS+</p>
-        <a class="footer-cta-btn" href="#contact">Request a demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-      </div>
+      <nav aria-labelledby="footer-models">
+        <p class="footer-h" id="footer-models">Business models</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#value-engine" data-ve-tab="ve-t1">Battery Passport</a></li>
+          <li><a href="#value-engine" data-ve-tab="ve-t2">Battery Aadhaar</a></li>
+          <li><a href="#value-engine" data-ve-tab="ve-t3">Insurance</a></li>
+          <li><a href="#value-engine" data-ve-tab="ve-t4">Warranty</a></li>
+          <li><a href="#value-engine" data-ve-tab="ve-t5">Resale</a></li>
+          <li><a href="#value-engine" data-ve-tab="ve-t6">Engineering</a></li>
+          <li><a href="#value-engine" data-ve-tab="ve-t7">Second life</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-resources">
+        <p class="footer-h" id="footer-resources">Resources</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#contact">Request a conversation</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+        </ul>
+      </nav>
     </div>
 
     <div class="footer-bottom">
@@ -171,6 +222,13 @@
       document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
         var id = a.getAttribute('href').slice(1);
         if (id && !document.getElementById(id)) a.setAttribute('href', '/#' + id);
+      });
+      // Business-model links open the matching Value Engine tab, then the browser jumps to the section
+      document.querySelectorAll('#footer [data-ve-tab]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var tab = document.getElementById(a.getAttribute('data-ve-tab'));
+          if (tab && tab.getAttribute('role') === 'tab') tab.click();
+        });
       });
       // Back to top: smooth unless the visitor prefers reduced motion; keyboard focus returns to the top of the page
       var btn = document.querySelector('#footer [data-back-to-top]');
