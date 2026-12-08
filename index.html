@@ -5,20 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Battery Intelligence for Insurers, OEMs &amp; Financiers | MOBIUS+</title>
   <meta name="description" content="Connect battery identity, condition and lifecycle intelligence to support insurance risk, OEM warranty economics, financing and asset value decisions.">
-  <!-- DEPLOY STEP: if the page is not served at the site root, replace href with the absolute live URL -->
-  <link rel="canonical" href="/">
+  <!-- CLIENT: add <link rel="canonical" href="https://YOUR-DOMAIN/"> with the page's absolute live URL -->
   <meta name="theme-color" content="#0B1B33">
   <meta property="og:title" content="Battery Intelligence for Insurers, OEMs &amp; Financiers | MOBIUS+">
   <meta property="og:description" content="Connect battery identity, condition and lifecycle intelligence to support insurance risk, OEM warranty economics, financing and asset value decisions.">
   <meta property="og:type" content="website">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/Battery-Intelligence-in-the-Cloud.webp" type="image/webp" fetchpriority="high">
 
   <style>
+    /* ============ Fonts (self-hosted, SIL OFL 1.1 - see assets/fonts/LICENSES) ============ */
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500 800; font-display: swap; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500 800; font-display: swap; src: url("assets/fonts/manrope-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
     /* ============ Tokens ============ */
     :root {
       --navy: #0B1B33;
@@ -780,7 +784,6 @@
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 </svg>
 
-<!-- lpb-header:start — edit partials/header.html, not this block -->
 <nav id="nav" aria-label="Primary">
   <style>
     #nav {
@@ -938,8 +941,8 @@
   </style>
 
   <div class="nav-inner">
-    <a href="/" class="nav-logo" aria-label="MOBIUS+ Home">
-      <img src="/assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
+    <a href="index.html" class="nav-logo" aria-label="MOBIUS+ Home">
+      <img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
     </a>
 
     <ul class="nav-links" role="list">
@@ -1001,7 +1004,7 @@
       // The sections come after this header, so wait until the page is parsed
       function afterParse() {
         // Pages without a linked section (e.g. /demo/, /blog/) send that link to the homepage section
-        var home = '/';
+        var home = 'index.html';
         nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
           var id = a.getAttribute('href').slice(1);
           if (id && !document.getElementById(id)) a.setAttribute('href', home + '#' + id);
@@ -1026,14 +1029,13 @@
     })();
   </script>
 </nav>
-<!-- lpb-header:end -->
 
 <main id="main" tabindex="-1">
 
   <!-- ================= HERO ================= -->
   <section id="hero" class="hero" aria-labelledby="h-hero">
     <div class="hero-media">
-      <img class="hero-img" src="assets/Battery-Intelligence-in-the-Cloud.webp" width="1672" height="941" alt="Open electric vehicle battery pack with glowing cells, linked by streams of light to a cloud" loading="eager" fetchpriority="high" decoding="async">
+      <img class="hero-img" src="assets/Battery-Intelligence-in-the-Cloud.webp" width="1672" height="941" alt="Open electric vehicle battery pack with glowing cells, linked by streams of light to a cloud" loading="eager" fetchpriority="high">
     </div>
     <div class="hero-fade" aria-hidden="true"></div>
     <div class="hero-deco" aria-hidden="true"></div>
@@ -1529,7 +1531,8 @@
 
         <div class="form-box">
           <h3 class="form-title">Request a business value consultation</h3>
-          <form id="consultation-form" novalidate>
+          <!-- CLIENT: connect this form to your own server-side handler or email service -->
+          <form id="consultation-form" action="" method="post" novalidate>
             <div class="form-grid">
               <div class="fg">
                 <label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -1918,23 +1921,21 @@
   })();
 </script>
 
-<!-- Contact form: existing lead-submission endpoint retained -->
+<!-- Contact form: front-end validation and thank-you state only (no data is sent anywhere) -->
 <script>
   (function () {
     'use strict';
-
-    const PROJECT_ID = "mobius-2";
 
     var form = document.getElementById('consultation-form');
     var statusEl = document.getElementById('form-status');
     if (!form || !statusEl) return;
 
-    var SUBMIT_TEXT = 'Request a business value consultation';
-
     form.addEventListener('submit', function (e) {
+      // CLIENT: this handler only validates and shows the thank-you message.
+      // To deliver enquiries, connect the form to your own server-side handler or email service
+      // (set the form's action/method, or send the data from here), then show the thank-you state on success.
       e.preventDefault();
 
-      function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
       var required = ['cf-name', 'cf-email', 'cf-org', 'cf-role', 'cf-country', 'cf-interest'];
       var firstInvalid = null;
       required.forEach(function (id) {
@@ -1953,57 +1954,12 @@
         return;
       }
 
-      var message = [
-        'Role: ' + val('cf-role'),
-        'Country: ' + val('cf-country'),
-        'Primary business interest: ' + val('cf-interest'),
-        'Portfolio size band: ' + (val('cf-portfolio') || 'Not provided'),
-        'Privacy consent: Yes',
-        '',
-        'Business challenge:',
-        val('cf-challenge') || 'Not provided'
-      ].join('\n');
-
-      var submitBtn = form.querySelector('.form-submit');
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
-      statusEl.className = 'form-status';
-      statusEl.textContent = '';
-
-      fetch('https://studio.forgegrowth.agency/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          projectId: PROJECT_ID,
-          name: val('cf-name'),
-          email: val('cf-email'),
-          company: val('cf-org'),
-          message: message
-        })
-      })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });
-      })
-      .then(function (result) {
-        if (result.ok) {
-          statusEl.className = 'form-status success';
-          statusEl.textContent = 'Our team will review your requirements and contact you to discuss the appropriate next step.';
-          form.reset();
-        } else {
-          statusEl.className = 'form-status error';
-          statusEl.textContent = (result.data && result.data.error) ? result.data.error : 'Your enquiry could not be sent. Please try again.';
-        }
-      })
-      .catch(function () {
-        statusEl.className = 'form-status error';
-        statusEl.textContent = 'Your enquiry could not be sent. Please try again.';
-      })
-      .finally(function () {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = SUBMIT_TEXT; }
-      });
+      statusEl.className = 'form-status success';
+      statusEl.textContent = 'Our team will review your requirements and contact you to discuss the appropriate next step.';
+      form.reset();
     });
   })();
 </script>
-<!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
   <style>
     #footer {
@@ -2179,7 +2135,7 @@
 
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="/assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
+        <img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
         <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
         <p class="footer-line">Know the battery. Understand the risk. Unlock its economic value.</p>
       </div>
@@ -2232,7 +2188,7 @@
     (function () {
       // Pages without a linked section (e.g. /demo/, /blog/) send that link to the homepage section;
       // business-model links also carry their tab, so the homepage opens it
-      var home = '/';
+      var home = 'index.html';
       document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
         var id = a.getAttribute('href').slice(1), tab = a.getAttribute('data-ve-tab');
         if (id && !document.getElementById(id)) a.setAttribute('href', home + (tab ? '?tab=' + tab : '') + '#' + id);
@@ -2261,6 +2217,5 @@
     })();
   </script>
 </footer>
-<!-- lpb-footer:end -->
 </body>
 </html>
