@@ -547,6 +547,39 @@
     .no-js .ve-panel + .ve-panel { margin-top: 3rem; }
 
     /* =====================================================================
+       INSIGHTS — three article cards (same component as blog/*.html)
+       ===================================================================== */
+    .insights-section { background: #FFFFFF; border-top: 1px solid #EEF2F5; }
+    .ins-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .ins-card {
+      position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+      background: #fff; border: 1px solid #E6EDF0; border-radius: 20px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
+    }
+    .ins-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #D5E3E7; }
+    .ins-media { aspect-ratio: 16 / 9; background: #EEF6F7; border-bottom: 1px solid #EEF2F5; }
+    .ins-media img { width: 100%; height: 100%; object-fit: cover; }
+    .ins-body { display: flex; flex-direction: column; flex: 1; padding: 28px 28px 24px; }
+    .ins-tag {
+      align-self: flex-start; display: inline-block; margin: 0 0 1rem; padding: 0.4rem 0.75rem; border-radius: 999px;
+      font: 700 0.6875rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); background: rgba(14, 124, 123, 0.08);
+    }
+    .ins-title { font-size: 1.25rem; font-weight: 700; line-height: 1.35; margin: 0 0 0.75rem; }
+    .ins-excerpt { margin: 0 0 1.5rem; font-size: 0.9375rem; line-height: 1.65; color: var(--ink-2); }
+    .ins-meta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid #EEF2F5; font-size: 0.875rem; }
+    .ins-time { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted-2); }
+    .ins-time svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .ins-link { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--blue-ink); text-decoration: none; border-radius: 4px; }
+    .ins-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ease); }
+    .ins-link::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }   /* whole card is clickable */
+    .ins-card:hover .ins-link svg { transform: translateX(3px); }
+    .ins-card:has(.ins-link:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .ins-link:focus-visible { outline: none; }
+    @media (max-width: 1023px) { .ins-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+    @media (max-width: 767px) { .ins-grid { grid-template-columns: minmax(0, 1fr); } .ins-body { padding: 24px 22px 22px; } }
+    .ins-more { margin-top: 56px; text-align: center; }
+
+    /* =====================================================================
        CONTACT — one card: navy brand panel (45%) + form (55%)
        ===================================================================== */
     .contact-section {
@@ -906,6 +939,7 @@
       <li><a href="#value-engine">Value Engine</a></li>
       <li><a href="#science">Science</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#insights">Insights</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -924,6 +958,7 @@
     <a href="#value-engine">Value Engine</a>
     <a href="#science">Science</a>
     <a href="#about">About</a>
+    <a href="#insights">Insights</a>
     <a href="#contact">Contact</a>
     <a href="#contact" class="nav-mobile-cta">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
@@ -958,14 +993,15 @@
 
       // The sections come after this header, so wait until the page is parsed
       function afterParse() {
-        // Pages without a linked section (e.g. /demo/) send that link to the live homepage section
+        // Pages without a linked section (e.g. /demo/, /blog/) send that link to the homepage section
+        var home = '/';
         nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
           var id = a.getAttribute('href').slice(1);
-          if (id && !document.getElementById(id)) a.setAttribute('href', '/#' + id);
+          if (id && !document.getElementById(id)) a.setAttribute('href', home + '#' + id);
         });
 
         // Highlight the nav link for the section currently in view (none while the hero is in view)
-        var ids = ['hero', 'value-engine', 'science', 'about', 'contact'];
+        var ids = ['hero', 'value-engine', 'science', 'about', 'insights', 'contact'];
         if (!('IntersectionObserver' in window)) return;
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
@@ -1397,6 +1433,62 @@
     </div>
   </section>
 
+  <!-- ================= INSIGHTS ================= -->
+  <section id="insights" class="section insights-section" aria-labelledby="h-insights">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Insights</p>
+        <h2 id="h-insights">Perspectives on <span class="hl">battery intelligence.</span></h2>
+        <p class="intro">Regulation, identity and risk are changing how batteries are documented, insured and financed. These articles explain what is known today, what remains open and how organizations can prepare.</p>
+      </div>
+      <ul class="ins-grid" role="list">
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="assets/blog/eu-battery-passport.svg" alt="Abstract illustration: a glowing data pattern over battery cells" width="1200" height="675" loading="lazy"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Compliance</p>
+                <h3 class="ins-title" id="ins-1">The EU Digital Battery Passport: what changes on 18 February 2027</h3>
+                <p class="ins-excerpt">Which batteries are covered, what information a passport holds, who is responsible, and how to start preparing your battery data now.</p>
+                <div class="ins-meta">
+                  <span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>6 min</span>
+                  <a class="ins-link" href="blog/eu-battery-passport.html" aria-describedby="ins-1">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="assets/blog/battery-aadhaar-india.svg" alt="Abstract illustration: a single battery pack with a fine identity line" width="1200" height="675" loading="lazy"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Compliance</p>
+                <h3 class="ins-title" id="ins-2">Battery Aadhaar: India's proposed digital identity for battery packs</h3>
+                <p class="ins-excerpt">What the draft Battery Pack Aadhaar guidelines propose, what remains to be confirmed, and why a persistent battery identity matters beyond compliance.</p>
+                <div class="ins-meta">
+                  <span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>6 min</span>
+                  <a class="ins-link" href="blog/battery-aadhaar-india.html" aria-describedby="ins-2">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="assets/blog/ev-battery-insurance-intelligence.svg" alt="Abstract illustration: a shield of data lines around battery cells" width="1200" height="675" loading="lazy"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Insurance</p>
+                <h3 class="ins-title" id="ins-3">Insuring the battery, not just the vehicle</h3>
+                <p class="ins-excerpt">Why age and mileage do not describe battery-specific exposure, and how authorized battery evidence can support underwriting, claims and renewal.</p>
+                <div class="ins-meta">
+                  <span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>7 min</span>
+                  <a class="ins-link" href="blog/ev-battery-insurance-intelligence.html" aria-describedby="ins-3">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+      </ul>
+      <div class="ins-more"><a class="btn btn-hero-outline" href="blog/index.html">View all insights</a></div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact-section" aria-labelledby="h-contact">
     <div class="container">
@@ -1552,6 +1644,9 @@
         });
       });
       var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+      // A link such as index.html?tab=ve-t5#value-engine (from the footer on other pages) opens that tab
+      var wanted = (location.search.match(/[?&]tab=(ve-t[1-7])(?:&|$)/) || [])[1];
+      if (wanted) current = tabs.filter(function (t) { return t.id === wanted; })[0] || current;
       select(current, false);
     });
 
@@ -2083,6 +2178,7 @@
           <li><a href="#value-engine">Value Engine</a></li>
           <li><a href="#science">Science</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#insights">Insights</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -2120,10 +2216,12 @@
 
   <script>
     (function () {
-      // Pages without a linked section (e.g. /demo/) send that link to the live homepage section
+      // Pages without a linked section (e.g. /demo/, /blog/) send that link to the homepage section;
+      // business-model links also carry their tab, so the homepage opens it
+      var home = '/';
       document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
-        var id = a.getAttribute('href').slice(1);
-        if (id && !document.getElementById(id)) a.setAttribute('href', '/#' + id);
+        var id = a.getAttribute('href').slice(1), tab = a.getAttribute('data-ve-tab');
+        if (id && !document.getElementById(id)) a.setAttribute('href', home + (tab ? '?tab=' + tab : '') + '#' + id);
       });
       // Business-model links open the matching Value Engine tab, then the browser jumps to the section
       document.querySelectorAll('#footer [data-ve-tab]').forEach(function (a) {

@@ -181,6 +181,7 @@
           <li><a href="#value-engine">Value Engine</a></li>
           <li><a href="#science">Science</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#insights">Insights</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -218,10 +219,12 @@
 
   <script>
     (function () {
-      // Pages without a linked section (e.g. /demo/) send that link to the live homepage section
+      // Pages without a linked section (e.g. /demo/, /blog/) send that link to the homepage section;
+      // business-model links also carry their tab, so the homepage opens it
+      var home = '/';
       document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
-        var id = a.getAttribute('href').slice(1);
-        if (id && !document.getElementById(id)) a.setAttribute('href', '/#' + id);
+        var id = a.getAttribute('href').slice(1), tab = a.getAttribute('data-ve-tab');
+        if (id && !document.getElementById(id)) a.setAttribute('href', home + (tab ? '?tab=' + tab : '') + '#' + id);
       });
       // Business-model links open the matching Value Engine tab, then the browser jumps to the section
       document.querySelectorAll('#footer [data-ve-tab]').forEach(function (a) {

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights | MOBIUS+</title>
+  <meta name="description" content="Regulation, identity and risk are changing how batteries are documented, insured and financed. These articles explain what is known today, what remains open and how organizations can prepare.">
+  <!-- CLIENT: add <link rel="canonical" href="https://YOUR-DOMAIN/blog/index.html"> with the page's absolute live URL -->
+  <meta name="theme-color" content="#0B1B33">
+  <meta property="og:title" content="Insights | MOBIUS+">
+  <meta property="og:description" content="Regulation, identity and risk are changing how batteries are documented, insured and financed. These articles explain what is known today, what remains open and how organizations can prepare.">
+  <meta property="og:type" content="website">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/manrope-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/blog.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav" aria-label="Primary">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #0B1B33;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: box-shadow 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #nav.scrolled { box-shadow: 0 6px 28px rgba(11, 27, 51, 0.28); }
+
+    /* Bar: logo | links | CTA — one line, never wraps */
+    #nav .nav-inner {
+      box-sizing: content-box;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: var(--nav-h, 72px);
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo: fixed height, natural width, never distorted */
+    #nav .nav-logo { display: flex; align-items: center; flex-shrink: 0; line-height: 0; text-decoration: none; border-radius: 6px; }
+    #nav .nav-logo img { display: block; height: 44px; width: auto; max-width: none; object-fit: contain; flex-shrink: 0; }
+
+    #nav .nav-links {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0 0 0 auto;
+      padding: 0;
+      white-space: nowrap;
+    }
+    #nav .nav-links a {
+      display: block;
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 4px;
+      box-shadow: inset 0 -2px 0 transparent;
+      transition: color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #nav .nav-links a:hover { color: #ffffff; box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.35); }
+    #nav .nav-links a.nav-current { color: #ffffff; box-shadow: inset 0 -2px 0 #9BD117; }
+
+    #nav .nav-cta { flex-shrink: 0; }
+    #nav .nav-cta a,
+    #nav .nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #0B1B33;
+      background: linear-gradient(90deg, #9BD117, #0083D7);
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #nav .nav-cta a:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0, 131, 215, 0.35); }
+    #nav a:focus-visible,
+    #nav button:focus-visible { outline: 3px solid #9BD117; outline-offset: 3px; }
+
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      padding: 0;
+      border-radius: 10px;
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav.mobile-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    #nav.mobile-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile dropdown panel: full width under the bar */
+    #nav .nav-mobile-panel {
+      display: none;
+      flex-direction: column;
+      background: #0B1B33;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 24px 24px;
+      max-height: calc(100vh - var(--nav-h, 72px));
+      overflow-y: auto;
+    }
+    #nav .nav-mobile-panel a:not(.nav-mobile-cta) {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 4px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #nav .nav-mobile-panel a:not(.nav-mobile-cta):hover { color: #ffffff; }
+    #nav .nav-mobile-cta { display: flex; width: 100%; min-height: 48px; margin-top: 20px; font-size: 1rem; }
+
+    /* Arrow icon in the CTA */
+    #nav .nav-arrow { width: 16px; height: 16px; margin-left: 6px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* 1024px and up: logo + 4 links + CTA fit on one line */
+    @media (max-width: 1279px) {
+      #nav .nav-links { gap: 18px; }
+      #nav .nav-cta a { padding: 8px 14px; }
+    }
+
+    /* Below 1024px: hamburger + dropdown */
+    @media (max-width: 1023px) {
+      #nav .nav-links, #nav .nav-cta { display: none; }
+      #nav .nav-hamburger { display: flex; }
+      #nav.mobile-open .nav-mobile-panel { display: flex; }
+      #nav .nav-logo img { height: 40px; }
+    }
+    @media (max-width: 767px) {
+      #nav .nav-inner { padding: 0 20px; }
+      #nav .nav-logo img { height: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #nav *, #nav { transition: none !important; }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="MOBIUS+ Home">
+      <img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#value-engine">Value Engine</a></li>
+      <li><a href="../index.html#science">Science</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#insights">Insights</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="../index.html#contact">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+
+    <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel">
+    <a href="../index.html#value-engine">Value Engine</a>
+    <a href="../index.html#science">Science</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#insights">Insights</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="../index.html#contact" class="nav-mobile-cta">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+
+      function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Hamburger: CSS shows it only below 1024px; no JS breakpoint logic
+      var hamburger = nav.querySelector('.nav-hamburger');
+      function setOpen(open) {
+        nav.classList.toggle('mobile-open', open);
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      hamburger.addEventListener('click', function () { setOpen(!nav.classList.contains('mobile-open')); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('mobile-open')) { setOpen(false); hamburger.focus(); }
+      });
+      nav.querySelectorAll('.nav-mobile-panel a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+      // If the window grows to desktop width while the menu is open, close it
+      var desktop = window.matchMedia('(min-width: 1024px)');
+      function onBreakpoint(e) { if (e.matches) setOpen(false); }
+      if (desktop.addEventListener) desktop.addEventListener('change', onBreakpoint); else if (desktop.addListener) desktop.addListener(onBreakpoint);
+
+      // The sections come after this header, so wait until the page is parsed
+      function afterParse() {
+        // Pages without a linked section (e.g. /demo/, /blog/) send that link to the homepage section
+        var home = '../index.html';
+        nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          var id = a.getAttribute('href').slice(1);
+          if (id && !document.getElementById(id)) a.setAttribute('href', home + '#' + id);
+        });
+
+        // Highlight the nav link for the section currently in view (none while the hero is in view)
+        var ids = ['hero', 'value-engine', 'science', 'about', 'insights', 'contact'];
+        if (!('IntersectionObserver' in window)) return;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            nav.querySelectorAll('.nav-links a').forEach(function (a) {
+              var on = a.getAttribute('href') === '#' + entry.target.id;
+              a.classList.toggle('nav-current', on);
+              if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+        ids.forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afterParse); else afterParse();
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+
+<main id="main" tabindex="-1">
+  <section class="listing-head" aria-labelledby="h-insights">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><span aria-current="page">Insights</span></li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Insights</p>
+      <h1 id="h-insights">Perspectives on battery intelligence.</h1>
+      <p class="intro">Regulation, identity and risk are changing how batteries are documented, insured and financed. These articles explain what is known today, what remains open and how organizations can prepare.</p>
+    </div>
+  </section>
+
+  <section class="listing" aria-label="Articles">
+    <div class="container">
+      <ul class="ins-grid" role="list">
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="../assets/blog/eu-battery-passport.svg" alt="Abstract illustration: a glowing data pattern over battery cells" width="1200" height="675" loading="lazy"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Compliance</p>
+                <h2 class="ins-title" id="ins-1">The EU Digital Battery Passport: what changes on 18 February 2027</h2>
+                <p class="ins-excerpt">Which batteries are covered, what information a passport holds, who is responsible, and how to start preparing your battery data now.</p>
+                <div class="ins-meta">
+                  <span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>6 min</span>
+                  <a class="ins-link" href="eu-battery-passport.html" aria-describedby="ins-1">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="../assets/blog/battery-aadhaar-india.svg" alt="Abstract illustration: a single battery pack with a fine identity line" width="1200" height="675" loading="lazy"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Compliance</p>
+                <h2 class="ins-title" id="ins-2">Battery Aadhaar: India's proposed digital identity for battery packs</h2>
+                <p class="ins-excerpt">What the draft Battery Pack Aadhaar guidelines propose, what remains to be confirmed, and why a persistent battery identity matters beyond compliance.</p>
+                <div class="ins-meta">
+                  <span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>6 min</span>
+                  <a class="ins-link" href="battery-aadhaar-india.html" aria-describedby="ins-2">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="../assets/blog/ev-battery-insurance-intelligence.svg" alt="Abstract illustration: a shield of data lines around battery cells" width="1200" height="675" loading="lazy"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Insurance</p>
+                <h2 class="ins-title" id="ins-3">Insuring the battery, not just the vehicle</h2>
+                <p class="ins-excerpt">Why age and mileage do not describe battery-specific exposure, and how authorized battery evidence can support underwriting, claims and renewal.</p>
+                <div class="ins-meta">
+                  <span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>7 min</span>
+                  <a class="ins-link" href="ev-battery-insurance-intelligence.html" aria-describedby="ins-3">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: #0B1B33;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    /* Thin brand line along the top edge */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #9BD117, #0083D7);
+      z-index: 1;
+    }
+    /* Very low-contrast background: a soft teal/green glow and faint data lines */
+    #footer .footer-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(560px 300px at 88% 0%, rgba(31, 164, 160, 0.16), transparent 70%),
+        radial-gradient(480px 260px at 4% 100%, rgba(155, 209, 23, 0.07), transparent 70%);
+    }
+    #footer .footer-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
+    }
+    #footer .footer-inner { position: relative; max-width: 1240px; margin: 0 auto; padding: 0 32px; box-sizing: content-box; }
+
+    /* CTA band */
+    #footer .footer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 3rem;
+      padding: 56px 0 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #footer .footer-cta-title {
+      margin: 0;
+      font: 800 clamp(1.5rem, 2.4vw, 2rem)/1.2 var(--font-display, 'Manrope', system-ui, sans-serif);
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    #footer .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      height: 52px;
+      padding: 0 1.6rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9BD117, #0083D7);
+      color: #0B1B33;
+      font: 700 0.9375rem/1 var(--font-display, 'Manrope', system-ui, sans-serif);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #footer .footer-cta-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; transition: transform 0.2s ease; }
+    #footer .footer-cta-btn:hover { color: #0B1B33; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 131, 215, 0.35); }
+    #footer .footer-cta-btn:hover svg { transform: translateX(3px); }
+    #footer .footer-cta-btn:focus-visible { color: #0B1B33; }
+
+    /* Main area: brand + three link columns */
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+      gap: 2.5rem 3rem;
+      padding: 64px 0 56px;
+    }
+    #footer .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+    /* Logo never distorts: fixed height, natural width, contained */
+    #footer .footer-brand img { display: block; height: 44px; width: auto; max-width: 220px; object-fit: contain; flex-shrink: 0; margin-bottom: 0.35rem; }
+    #footer .footer-tag { margin: 0; font-size: 0.9375rem; font-weight: 600; color: #ffffff; }
+    #footer .footer-line { margin: 0; max-width: 32ch; font-size: 0.9375rem; line-height: 1.6; color: rgba(255, 255, 255, 0.72); }
+    #footer .footer-h {
+      margin: 0 0 1.25rem;
+      font: 700 0.75rem/1.3 var(--font-display, 'Manrope', system-ui, sans-serif);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7CCBC6;
+    }
+    #footer .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+    #footer a { color: rgba(255, 255, 255, 0.72); text-decoration: none; border-radius: 4px; transition: color 0.2s ease; }
+    #footer .footer-links a { position: relative; display: inline-block; font-size: 0.9375rem; font-weight: 500; padding: 2px 0; }
+    #footer .footer-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #9BD117, #0083D7);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 0.25s ease;
+    }
+    #footer .footer-links a:hover { color: #ffffff; }
+    #footer .footer-links a:hover::after { transform: scaleX(1); }
+    #footer a:focus-visible, #footer button:focus-visible { outline: 3px solid #9BD117; outline-offset: 3px; color: #ffffff; }
+
+    /* Bottom bar */
+    #footer .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 24px 0 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8125rem;
+    }
+    #footer .footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.66); }
+    #footer .footer-bottom-links { display: flex; align-items: center; gap: 1.5rem; }
+    #footer .footer-bottom a:hover { color: #ffffff; }
+    #footer .footer-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0;
+      background: none;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      font: inherit;
+      color: rgba(255, 255, 255, 0.72);
+      transition: color 0.2s ease;
+    }
+    #footer .footer-top-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; transition: transform 0.2s ease; }
+    #footer .footer-top-btn:hover { color: #ffffff; }
+    #footer .footer-top-btn:hover svg { transform: translateY(-2px); }
+
+    /* Tablet: brand on its own row, then the three link columns */
+    @media (max-width: 1023px) {
+      #footer .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 2rem; }
+      #footer .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 767px) {
+      #footer .footer-inner { padding: 0 20px; }
+      #footer .footer-cta { flex-direction: column; align-items: flex-start; padding: 48px 0 40px; }
+      #footer .footer-cta-btn { width: 100%; justify-content: center; box-sizing: border-box; }
+      #footer .footer-top { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 48px 0 40px; }
+      #footer .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { #footer *, #footer *::after { transition: none !important; } }
+  </style>
+
+  <div class="footer-bg" aria-hidden="true"></div>
+
+  <div class="footer-inner">
+    <div class="footer-cta">
+      <p class="footer-cta-title">Battery Intelligence in the Cloud.</p>
+      <a class="footer-cta-btn" href="../index.html#contact">Explore your business opportunity<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
+        <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
+        <p class="footer-line">Know the battery. Understand the risk. Unlock its economic value.</p>
+      </div>
+
+      <nav aria-labelledby="footer-explore">
+        <p class="footer-h" id="footer-explore">Explore</p>
+        <ul class="footer-links" role="list">
+          <li><a href="../index.html#value-engine">Value Engine</a></li>
+          <li><a href="../index.html#science">Science</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#insights">Insights</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-models">
+        <p class="footer-h" id="footer-models">Business models</p>
+        <ul class="footer-links" role="list">
+          <li><a href="../index.html?tab=ve-t1#value-engine" data-ve-tab="ve-t1">Battery Passport</a></li>
+          <li><a href="../index.html?tab=ve-t2#value-engine" data-ve-tab="ve-t2">Battery Aadhaar</a></li>
+          <li><a href="../index.html?tab=ve-t3#value-engine" data-ve-tab="ve-t3">Insurance</a></li>
+          <li><a href="../index.html?tab=ve-t4#value-engine" data-ve-tab="ve-t4">Warranty</a></li>
+          <li><a href="../index.html?tab=ve-t5#value-engine" data-ve-tab="ve-t5">Resale</a></li>
+          <li><a href="../index.html?tab=ve-t6#value-engine" data-ve-tab="ve-t6">Engineering</a></li>
+          <li><a href="../index.html?tab=ve-t7#value-engine" data-ve-tab="ve-t7">Second life</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-resources">
+        <p class="footer-h" id="footer-resources">Resources</p>
+        <ul class="footer-links" role="list">
+          <li><a href="../index.html#contact">Request a conversation</a></li>
+          <li><a href="../privacy-policy">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Tata Elxsi. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="../privacy-policy">Privacy Policy</a>
+        <button type="button" class="footer-top-btn" data-back-to-top>Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Pages without a linked section (e.g. /demo/, /blog/) send that link to the homepage section;
+      // business-model links also carry their tab, so the homepage opens it
+      var home = '../index.html';
+      document.querySelectorAll('#footer a[href^="#"]').forEach(function (a) {
+        var id = a.getAttribute('href').slice(1), tab = a.getAttribute('data-ve-tab');
+        if (id && !document.getElementById(id)) a.setAttribute('href', home + (tab ? '?tab=' + tab : '') + '#' + id);
+      });
+      // Business-model links open the matching Value Engine tab, then the browser jumps to the section
+      document.querySelectorAll('#footer [data-ve-tab]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var tab = document.getElementById(a.getAttribute('data-ve-tab'));
+          if (tab && tab.getAttribute('role') === 'tab') tab.click();
+        });
+      });
+      // Back to top: smooth unless the visitor prefers reduced motion; keyboard focus returns to the top of the page
+      var btn = document.querySelector('#footer [data-back-to-top]');
+      if (btn) btn.addEventListener('click', function () {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        var target = document.getElementById('main') || document.body;
+        if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); target.style.outline = 'none'; }
+        target.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>
