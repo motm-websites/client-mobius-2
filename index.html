@@ -231,7 +231,7 @@
     }
 
     /* =====================================================================
-       THE BATTERY VALUE ENGINE — full diagram + detail panel
+       THE BATTERY VALUE ENGINE — full diagram + detail panel, one screen on desktop
        ===================================================================== */
     .ve-section { background: #FFFFFF; }
 
@@ -239,75 +239,103 @@
     .ve-tabs[role="tablist"] { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
     [role="tab"] {
       font: 600 0.875rem/1.2 var(--font-body); color: var(--navy); background: #fff; border: 1px solid #CBD5E1; border-radius: 8px;
-      padding: 0.65rem 1rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      padding: 0.6rem 1rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
     [role="tab"]:hover { border-color: var(--teal); color: var(--teal); }
-    [role="tab"][aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+    [role="tab"][aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; box-shadow: 0 6px 16px rgba(14, 124, 123, 0.25); }
     [role="tab"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
     .no-js [role="tablist"] { display: none; }
 
     /* Diagram card */
-    .ve-diagram { background: #F3F8F8; border: 1px solid #E2EEF0; border-radius: var(--radius-card); padding: 40px; }
-    .ve-cols { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1.25fr) 84px minmax(0, 1fr); align-items: stretch; min-height: 300px; }
+    .ve-diagram {
+      position: relative; overflow: hidden; border-radius: var(--radius-card); padding: 32px 40px 24px;
+      background: radial-gradient(600px 260px at 50% 40%, rgba(0, 181, 223, 0.08), transparent 70%), #F3F8F8; border: 1px solid #E2EEF0;
+    }
+    .ve-cols { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1.3fr) 96px minmax(0, 1fr); align-items: stretch; }
     .ve-col { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
-    .ve-col-label { margin: 0 0 1.25rem; font: 700 0.75rem/1.3 var(--font-display); letter-spacing: 0.2em; color: #475569; }
-    .ve-col > :not(.ve-col-label) { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+    .ve-col-label { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.9rem; font: 700 0.75rem/1.3 var(--font-display); letter-spacing: 0.18em; color: #475569; }
+    .ve-step { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: #0B1B33; color: #7FE3D8; font-size: 0.6875rem; letter-spacing: 0.04em; }
 
-    /* Left: battery pack */
-    .ve-pack { width: min(100%, 220px); height: auto; transform: rotate(-3deg); filter: drop-shadow(0 18px 22px rgba(11, 27, 51, 0.22)); margin-bottom: 1rem; }
-    .ve-asset-title { margin: 0; font: 700 1.25rem/1.3 var(--font-display); color: var(--navy); }
-    .ve-asset-meta { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--muted-2); }
+    /* Node cards share a soft glowing border */
+    .ve-node {
+      flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 14px; background: #fff; border: 1px solid rgba(31, 164, 160, 0.35);
+      box-shadow: 0 0 0 4px rgba(127, 227, 216, 0.10), 0 10px 30px rgba(11, 27, 51, 0.06);
+      padding: 14px 12px; transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
 
-    /* Flow lines */
-    .ve-link { width: 100%; height: 200px; align-self: center; margin-top: 2.25rem; overflow: visible; }
-    .ve-link path { fill: none; stroke: #1FA4A0; stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; animation: veDash 0.9s linear infinite; }
-    @keyframes veDash { to { stroke-dashoffset: -20; } }
+    /* 01 — battery pack */
+    .ve-pack { width: clamp(96px, 15vh, 170px); height: auto; transform: rotate(-3deg); filter: drop-shadow(0 14px 18px rgba(11, 27, 51, 0.22)); margin-bottom: 0.6rem; }
+    .ve-asset-title { margin: 0; font: 700 clamp(1rem, 2.2vh, 1.25rem)/1.3 var(--font-display); color: var(--navy); }
+    .ve-asset-meta { margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--muted-2); }
+
+    /* Connectors: faint wires with light particles flowing left to right */
+    .ve-link { width: 100%; height: 100%; min-height: 120px; align-self: stretch; overflow: visible; filter: drop-shadow(0 0 3px rgba(0, 181, 223, 0.55)); }
+    .ve-wire { fill: none; stroke: rgba(31, 164, 160, 0.35); stroke-width: 2; vector-effect: non-scaling-stroke; transition: stroke 0.3s ease; }
+    .ve-spark { fill: none; stroke: #7FE3D8; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 3 30.33; animation: veSpark 1.6s linear infinite; transition: opacity 0.3s ease, stroke 0.3s ease; }
+    .ve-link-in .ve-spark:nth-of-type(5) { animation-delay: -0.5s; stroke: #00B5DF; }
+    .ve-link-in .ve-spark:nth-of-type(6) { animation-delay: -1s; stroke: #9BD117; }
+    .ve-link-out .ve-spark { stroke: #9BD117; animation-duration: 1.3s; }
+    @keyframes veSpark { from { stroke-dashoffset: 33.33; } to { stroke-dashoffset: 0; } }
     .ve-vlink { display: none; }
+    @keyframes veDashV { to { background-position: 0 10px; } }
 
-    /* Centre: MOBIUS+ block */
-    .ve-platform { justify-content: center; gap: 0.75rem; padding: 1.25rem; border-radius: 14px; background: linear-gradient(160deg, #1E4E5C 0%, #12303A 100%); box-shadow: 0 18px 40px rgba(18, 48, 58, 0.28); }
-    .ve-platform-name { margin: 0 0 0.15rem; font: 800 1.75rem/1.1 var(--font-display); letter-spacing: -0.01em; color: #fff; }
-    .ve-card { width: 100%; border-radius: 12px; padding: 0.85rem 1rem; text-align: center; }
-    .ve-card-title { margin: 0 0 0.3rem; font: 700 1.25rem/1.25 var(--font-display); color: #fff; }
-    .ve-card-line { margin: 0; color: rgba(255, 255, 255, 0.86); line-height: 1.45; }
-    .ve-card-compliance { background: #0B1B33; border: 1.5px solid #7FE3D8; box-shadow: 0 0 0 4px rgba(127, 227, 216, 0.10), 0 0 22px rgba(127, 227, 216, 0.30); }
+    /* 02 — MOBIUS+ block */
+    .ve-platform { justify-content: center; gap: 0.6rem; padding: 0.9rem; border-radius: 14px; background: linear-gradient(160deg, #1E4E5C 0%, #12303A 100%); border: 1px solid rgba(127, 227, 216, 0.35); box-shadow: 0 0 0 4px rgba(127, 227, 216, 0.10), 0 16px 36px rgba(18, 48, 58, 0.28); flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .ve-platform-name { margin: 0; font: 800 clamp(1.375rem, 3vh, 1.75rem)/1.1 var(--font-display); letter-spacing: -0.01em; color: #fff; }
+    .ve-card { width: 100%; border-radius: 12px; padding: 0.6rem 0.9rem; text-align: center; transition: opacity 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+    .ve-card-title { display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin: 0 0 0.2rem; font: 700 clamp(1rem, 2.4vh, 1.25rem)/1.25 var(--font-display); color: #fff; }
+    .ve-card-title .ic { width: 18px; height: 18px; stroke: #7FE3D8; stroke-width: 1.75; }
+    .ve-card-line { margin: 0; color: rgba(255, 255, 255, 0.86); line-height: 1.4; }
+    .ve-card-compliance { background: #0B1B33; border: 1.5px solid rgba(127, 227, 216, 0.45); }
     .ve-card-compliance .ve-card-line { font-size: 0.8125rem; }
-    .ve-card-intel { background: #1F5F5B; border: 1px solid rgba(127, 227, 216, 0.35); }
-    .ve-card-intel .ve-card-line { font-size: 0.9375rem; }
+    .ve-card-intel { background: #1F5F5B; border: 1.5px solid rgba(127, 227, 216, 0.30); }
+    .ve-card-intel .ve-card-line { font-size: 0.875rem; }
     .ve-card.is-pulse { animation: vePulse 0.7s var(--ease) 1; }
     @keyframes vePulse { 0% { transform: scale(1); } 40% { transform: scale(1.025); } 100% { transform: scale(1); } }
 
-    /* Right: outcome circle */
-    .ve-orb { position: relative; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: #163E48; border: 3px solid #7FE3D8; box-shadow: 0 0 26px rgba(127, 227, 216, 0.35); margin-bottom: 1.1rem; }
-    .ve-orb::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 2px dotted rgba(31, 164, 160, 0.6); }
+    /* Active path: the card that matches the tab glows; the other one steps back */
+    .ve-diagram[data-path="compliance"] .ve-card-compliance,
+    .ve-diagram[data-path="intel"] .ve-card-intel { border-color: #7FE3D8; box-shadow: 0 0 0 3px rgba(127, 227, 216, 0.14), 0 0 22px rgba(127, 227, 216, 0.38); }
+    .ve-diagram[data-path="compliance"] .ve-card-intel,
+    .ve-diagram[data-path="intel"] .ve-card-compliance { opacity: 0.6; }
+    .ve-diagram[data-path="compliance"] .ve-link-in .ve-wire-c,
+    .ve-diagram[data-path="intel"] .ve-link-in .ve-wire-i { stroke: rgba(127, 227, 216, 0.9); }
+    .ve-diagram[data-path="compliance"] .ve-link-in .ve-spark.ve-wire-i,
+    .ve-diagram[data-path="intel"] .ve-link-in .ve-spark.ve-wire-c { opacity: 0.25; }
+
+    /* 03 — outcome */
+    .ve-orb { position: relative; width: clamp(72px, 12vh, 120px); height: clamp(72px, 12vh, 120px); border-radius: 50%; display: grid; place-items: center; background: #163E48; border: 3px solid #7FE3D8; box-shadow: 0 0 26px rgba(127, 227, 216, 0.35); margin: 6px 0 0.8rem; }
+    .ve-orb::before { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 2px dotted rgba(31, 164, 160, 0.6); animation: spin 30s linear infinite; }
     .ve-orb.is-pulse { animation: vePulse 0.7s var(--ease) 1; }
     .ve-orb .fade-stack { width: auto; }
-    .ve-orb .ic { width: 48px; height: 48px; stroke: #7FE3D8; stroke-width: 1.75; }
-    .ve-outcome-label p { margin: 0; font: 700 1.25rem/1.3 var(--font-display); color: var(--navy); }
+    .ve-orb .ic { width: 42%; height: auto; aspect-ratio: 1; margin: auto; stroke: #7FE3D8; stroke-width: 1.75; }
+    .ve-orb .fade-stack { width: 100%; height: 100%; place-items: center; }
+    .ve-outcome-label p { margin: 0; font: 700 clamp(1rem, 2.2vh, 1.25rem)/1.3 var(--font-display); color: var(--navy); }
     .ve-diagram .fade-stack > * { transition-duration: 0.25s; }
 
     /* Feedback loop + governance caption */
-    .ve-loop { position: relative; height: 64px; margin-top: 0.75rem; }
-    .ve-loop-line { position: absolute; top: 0; height: 30px; left: calc((100% - 168px) / 3.25 * 0.5); right: calc((100% - 168px) / 3.25 * 0.5);
+    .ve-loop { position: relative; height: 48px; margin-top: 0.6rem; }
+    .ve-loop-line { position: absolute; top: 0; height: 24px; left: calc((100% - 192px) / 3.3 * 0.5); right: calc((100% - 192px) / 3.3 * 0.5);
       border: 2px dashed rgba(31, 164, 160, 0.6); border-top: 0; border-radius: 0 0 18px 18px; }
     .ve-loop-line::before { content: ''; position: absolute; left: -7px; top: -4px; border: 6px solid transparent; border-bottom: 9px solid #1FA4A0; border-top: 0; }
-    .ve-loop-pill { position: absolute; left: 50%; top: 30px; transform: translate(-50%, -50%); margin: 0; padding: 0.5rem 1.1rem; border-radius: 999px; background: #0B1B33; color: #fff; font-size: 0.875rem; font-weight: 500; line-height: 1.3; white-space: nowrap; }
-    .ve-governance { margin: 0.5rem 0 0; text-align: center; font: 600 0.75rem/1.4 var(--font-display); letter-spacing: 0.15em; color: var(--muted-2); }
+    .ve-loop-pill { position: absolute; left: 50%; top: 24px; transform: translate(-50%, -50%); margin: 0; padding: 0.4rem 1rem; border-radius: 999px; background: #0B1B33; color: #fff; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; white-space: nowrap; box-shadow: 0 0 0 4px #F3F8F8; }
+    .ve-governance { margin: 0.25rem 0 0; text-align: center; font: 600 0.6875rem/1.4 var(--font-display); letter-spacing: 0.15em; color: var(--muted-2); }
 
     /* Detail panel */
-    .ve-detail { margin-top: 48px; }
+    .ve-detail { margin-top: 24px; }
     .ve-panel { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 3rem; align-items: start; }
-    .ve-panel:focus-visible { outline: 3px solid var(--blue); outline-offset: 8px; border-radius: 8px; }
-    .ve-eyebrow { margin: 0 0 0.75rem; font: 700 0.75rem/1.4 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
-    .ve-copy h3 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 1rem; }
+    .ve-panel:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; border-radius: 8px; }
+    .ve-eyebrow { margin: 0 0 0.5rem; font: 700 0.75rem/1.4 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+    .ve-copy h3 { font-size: clamp(1.375rem, 3.2vh, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 0.6rem; }
     .ve-copy p:not(.ve-eyebrow) { font-size: 1rem; line-height: 1.7; color: var(--text-body); margin: 0; }
     .ve-features { list-style: none; margin: 0; padding: 0; }
-    .ve-features li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0.9rem; padding: 1.1rem 0; border-top: 1px solid #E2E8F0; }
-    .ve-features li:first-child { border-top: 0; padding-top: 0.25rem; }
-    .ve-features .ic { width: 24px; height: 24px; stroke: var(--teal); stroke-width: 1.75; margin-top: 1px; }
-    .ve-features h4 { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 700; color: var(--navy); }
-    .ve-features p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--muted-2); }
+    .ve-features li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0.8rem; padding: 0.85rem 0; border-top: 1px solid #E2E8F0; }
+    .ve-features li:first-child { border-top: 0; padding-top: 0.15rem; }
+    .ve-features .ic { width: 22px; height: 22px; stroke: var(--teal); stroke-width: 1.75; margin-top: 1px; }
+    .ve-features h4 { margin: 0 0 0.15rem; font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .ve-features p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); }
 
     /* Crossfade stack: variants share one grid cell, so the tallest sets the height and nothing jumps */
     .fade-stack { display: grid; width: 100%; }
@@ -315,35 +343,66 @@
     .fade-stack > .is-off { opacity: 0; visibility: hidden; }
     .fade-stack > .is-on { opacity: 1; visibility: visible; transition: opacity 0.25s ease, visibility 0s; }
 
-    @media (max-width: 1100px) {
-      .ve-diagram { padding: 32px 24px; }
-      .ve-cols { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.3fr) 56px minmax(0, 1fr); }
-      .ve-loop-line { left: calc((100% - 112px) / 3.3 * 0.5); right: calc((100% - 112px) / 3.3 * 0.5); }
-      .ve-col-label { letter-spacing: 0.14em; }
+    /* Desktop: the whole section fits one screen below the sticky header */
+    @media (min-width: 1024px) {
+      .ve-section { min-height: calc(100vh - var(--nav-h) - 1px); display: flex; align-items: center; padding: clamp(14px, 2.2vh, 56px) 0; }
+      .ve-section > .container { width: 100%; }
+      .ve-section .section-head { max-width: none; margin-bottom: clamp(12px, 2vh, 28px); }
+      .ve-section .section-head .eyebrow { margin-bottom: clamp(8px, 1.2vh, 16px); }
+      .ve-section .section-head h2 { font-size: clamp(1.75rem, min(2.6vw, 4.6vh), 2.75rem); }
+      .ve-tabs[role="tablist"] { margin-bottom: clamp(10px, 1.8vh, 20px); }
+      [role="tab"] { padding: clamp(0.45rem, 1vh, 0.65rem) 1rem; }
+      .ve-diagram { padding: clamp(12px, 1.9vh, 32px) 36px clamp(8px, 1.4vh, 24px); }
+      .ve-col-label { margin-bottom: clamp(6px, 1vh, 14px); }
+      .ve-platform-name { font-size: clamp(1.25rem, 2.7vh, 1.75rem); }
+      .ve-card-title { font-size: clamp(0.9375rem, 2.2vh, 1.25rem); margin-bottom: 0.1rem; }
+      .ve-pack { width: clamp(88px, 13vh, 170px); margin-bottom: 0.4rem; }
+      .ve-node { padding: clamp(8px, 1.4vh, 16px) 12px; }
+      .ve-platform { padding: clamp(8px, 1.3vh, 14px) 14px; gap: clamp(6px, 1vh, 10px); }
+      .ve-card { padding: clamp(5px, 0.9vh, 10px) 0.9rem; }
+      .ve-loop { height: clamp(30px, 4.2vh, 52px); margin-top: clamp(4px, 0.8vh, 10px); }
+      .ve-loop-line { height: clamp(14px, 2vh, 26px); }
+      .ve-loop-pill { top: clamp(14px, 2vh, 26px); padding: 0.3rem 0.9rem; }
+      .ve-governance { margin-top: 0; }
+      .ve-detail { margin-top: clamp(12px, 2vh, 32px); }
+      .ve-panel { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 2.5rem; }
+      .ve-copy h3 { margin-bottom: 0.4rem; }
+      .ve-eyebrow { margin-bottom: 0.3rem; }
+      .ve-copy p:not(.ve-eyebrow) { font-size: clamp(0.875rem, 2vh, 1rem); line-height: 1.6; }
+      .ve-features li { padding: clamp(4px, 0.8vh, 12px) 0; }
+      .ve-features h4 { font-size: clamp(0.875rem, 2vh, 1rem); }
+      .ve-features p { font-size: clamp(0.8125rem, 1.85vh, 0.9375rem); line-height: 1.45; }
     }
-    @media (max-width: 900px) {
-      .ve-tabs[role="tablist"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -32px 1.5rem; padding: 2px 32px 4px; scroll-padding-inline: 32px; }
-      .ve-tabs[role="tablist"]::-webkit-scrollbar { display: none; }
-      .ve-cols { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-      .ve-col > :not(.ve-col-label) { flex: none; }
-      .ve-col-label { margin-bottom: 0.9rem; }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .ve-cols { grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.35fr) 64px minmax(0, 1fr); }
+      .ve-loop-line { left: calc((100% - 128px) / 3.35 * 0.5); right: calc((100% - 128px) / 3.35 * 0.5); }
+      .ve-col-label { letter-spacing: 0.12em; font-size: 0.6875rem; }
+      .ve-panel { gap: 2rem; }
+    }
+    @media (max-width: 1023px) {
+      .ve-diagram { padding: 28px 24px; }
+      .ve-cols { grid-template-columns: minmax(0, 1fr); }
+      .ve-col { max-width: 440px; width: 100%; justify-self: center; }
+      .ve-col-label { margin-bottom: 0.75rem; }
       .ve-link { display: none; }
-      .ve-vlink { display: block; justify-self: center; width: 3px; height: 48px; margin: 1rem 0; background: repeating-linear-gradient(180deg, #1FA4A0 0 3px, transparent 3px 10px); background-size: 3px 10px; animation: veDashV 0.9s linear infinite; }
-      .ve-platform { max-width: 420px; }
+      .ve-vlink { display: block; justify-self: center; width: 3px; height: 44px; margin: 0.75rem 0; background: repeating-linear-gradient(180deg, #1FA4A0 0 3px, transparent 3px 10px); background-size: 3px 10px; animation: veDashV 0.9s linear infinite; }
       .ve-loop { height: auto; margin-top: 1.5rem; text-align: center; }
       .ve-loop-line { display: none; }
-      .ve-loop-pill { position: static; transform: none; display: inline-block; white-space: normal; }
-      .ve-panel { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+      .ve-loop-pill { position: static; transform: none; display: inline-block; white-space: normal; box-shadow: none; }
+      .ve-governance { margin-top: 0.75rem; }
+      .ve-panel { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      .ve-tabs[role="tablist"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -32px 1.5rem; padding: 2px 32px 6px; scroll-padding-inline: 32px; }
+      .ve-tabs[role="tablist"]::-webkit-scrollbar { display: none; }
     }
-    @keyframes veDashV { to { background-position: 0 10px; } }
     @media (max-width: 767px) {
-      .ve-tabs[role="tablist"] { margin: 0 -20px 1.25rem; padding: 2px 20px 4px; scroll-padding-inline: 20px; }
-      .ve-diagram { padding: 28px 18px; }
-      .ve-copy h3 { font-size: 1.625rem; }
+      .ve-tabs[role="tablist"] { margin: 0 -20px 1.25rem; padding: 2px 20px 6px; scroll-padding-inline: 20px; }
+      .ve-diagram { padding: 24px 16px; }
+      .ve-copy h3 { font-size: 1.5rem; }
       .ve-governance { letter-spacing: 0.1em; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .ve-link path, .ve-vlink { animation: none; }
+      .ve-spark, .ve-vlink, .ve-orb::before { animation: none; }
+      .ve-spark { opacity: 0; }
       .ve-card.is-pulse, .ve-orb.is-pulse { animation: none; }
     }
 
@@ -1010,12 +1069,12 @@
         </div>
 
         <!-- Diagram: everything visible; the Compliance lines, Intelligence lines, outcome icon and outcome label follow the active tab -->
-        <div class="ve-diagram reveal">
+        <div class="ve-diagram reveal" data-path="compliance">
           <div class="ve-cols">
             <!-- Physical asset -->
             <div class="ve-col ve-col-asset">
-              <p class="ve-col-label">PHYSICAL ASSET</p>
-              <div class="ve-asset">
+              <p class="ve-col-label"><span class="ve-step" aria-hidden="true">01</span>PHYSICAL ASSET</p>
+              <div class="ve-asset ve-node">
                 <svg class="ve-pack" viewBox="0 0 240 170" aria-hidden="true" focusable="false">
                   <defs>
                     <linearGradient id="pk-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5866"/><stop offset="1" stop-color="#1B3A45"/></linearGradient>
@@ -1031,19 +1090,22 @@
 
             <!-- Three flowing lines into the platform -->
             <svg class="ve-link ve-link-in" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M0 70 C40 70 60 60 100 60"/>
-              <path d="M0 100 C40 100 60 100 100 100"/>
-              <path d="M0 130 C40 130 60 140 100 140"/>
+              <path class="ve-wire ve-wire-c" d="M0 100 C45 100 55 62 100 62"/>
+              <path class="ve-wire" d="M0 100 C45 100 55 100 100 100"/>
+              <path class="ve-wire ve-wire-i" d="M0 100 C45 100 55 138 100 138"/>
+              <path class="ve-spark ve-wire-c" pathLength="100" d="M0 100 C45 100 55 62 100 62"/>
+              <path class="ve-spark" pathLength="100" d="M0 100 C45 100 55 100 100 100"/>
+              <path class="ve-spark ve-wire-i" pathLength="100" d="M0 100 C45 100 55 138 100 138"/>
             </svg>
             <span class="ve-vlink" aria-hidden="true"></span>
 
             <!-- Intelligence platform -->
             <div class="ve-col ve-col-platform">
-              <p class="ve-col-label">INTELLIGENCE PLATFORM</p>
+              <p class="ve-col-label"><span class="ve-step" aria-hidden="true">02</span>INTELLIGENCE PLATFORM</p>
               <div class="ve-platform">
                 <p class="ve-platform-name">MOBIUS+</p>
                 <div class="ve-card ve-card-compliance">
-                  <p class="ve-card-title">Compliance</p>
+                  <p class="ve-card-title"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Compliance</p>
                   <div class="fade-stack">
                     <div data-for="ve-t1" data-fade><p class="ve-card-line">Battery Passport · Battery Aadhaar</p><p class="ve-card-line">Regulatory data · Lifecycle records</p></div>
                     <div data-for="ve-t2" data-fade><p class="ve-card-line">Battery Passport · Battery Aadhaar</p><p class="ve-card-line">Identity linkage · Lifecycle traceability</p></div>
@@ -1051,7 +1113,7 @@
                   </div>
                 </div>
                 <div class="ve-card ve-card-intel">
-                  <p class="ve-card-title">Intelligence</p>
+                  <p class="ve-card-title"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg>Intelligence</p>
                   <div class="fade-stack">
                     <div data-for="ve-t1 ve-t2" data-fade><p class="ve-card-line">Complementary capability</p><p class="ve-card-line">Health · Risk · Value</p></div>
                     <div data-for="ve-t3" data-fade><p class="ve-card-line">Health and usage profiling</p><p class="ve-card-line">Risk assessment</p></div>
@@ -1066,14 +1128,15 @@
 
             <!-- One flowing line to the outcome -->
             <svg class="ve-link ve-link-out" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M0 100 H100"/>
+              <path class="ve-wire" d="M0 100 H100"/>
+              <path class="ve-spark" pathLength="100" d="M0 100 H100"/>
             </svg>
             <span class="ve-vlink" aria-hidden="true"></span>
 
             <!-- Business outcome -->
             <div class="ve-col ve-col-outcome">
-              <p class="ve-col-label">BUSINESS OUTCOME</p>
-              <div class="ve-outcome">
+              <p class="ve-col-label"><span class="ve-step" aria-hidden="true">03</span>BUSINESS OUTCOME</p>
+              <div class="ve-outcome ve-node">
                 <div class="ve-orb">
                   <div class="fade-stack" aria-hidden="true">
                     <svg class="ic" data-for="ve-t1" data-fade><use href="#i-doc"/></svg>
@@ -1502,6 +1565,9 @@
         root.querySelectorAll('[data-for]').forEach(function (el) {
           show(el, el.getAttribute('data-for').split(' ').indexOf(tab.id) !== -1);
         });
+        // Active path: Battery Passport and Battery Aadhaar run through the Compliance card, the other tabs through Intelligence
+        var diagram = root.querySelector('.ve-diagram');
+        if (diagram) diagram.setAttribute('data-path', (tab.id === 've-t1' || tab.id === 've-t2') ? 'compliance' : 'intel');
         // The diagram cards pulse softly once when the tab changes
         if (!first && !reduceMotion) {
           pulseEls.forEach(function (c) { c.classList.remove('is-pulse'); void c.offsetWidth; c.classList.add('is-pulse'); });
