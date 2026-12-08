@@ -12,8 +12,8 @@
 // ==========================================================================
 // CLIENT: set these before going live
 // ==========================================================================
-$to_email   = 'enquiries@YOUR-DOMAIN.com';   // where enquiries are delivered
-$from_email = 'no-reply@YOUR-DOMAIN.com';    // must be an address on the site's own domain
+$to_email   = 'products@tataelxsi.co.in';   // where enquiries are delivered
+$from_email = 'no-reply@mobius-plus.com';    // must be an address on the site's own domain
 $subject    = 'New MOBIUS+ enquiry';
 $site_name  = 'MOBIUS+';
 // ==========================================================================
