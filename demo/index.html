@@ -2192,16 +2192,15 @@
       statusEl.className = 'form-status';
       statusEl.textContent = '';
 
-      fetch('https://studio.forgegrowth.agency/api/leads', {
+      fetch('../send-mail.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          projectId: PROJECT_ID,
-          name: val('cf-name'),
-          email: val('cf-email'),
-          company: val('cf-org'),
-          message: message
-        })
+        headers: { 'Accept': 'application/json' },
+        body: (function () {
+          var fd = new FormData(form);   // the 9 form fields
+          fd.append('website', '');      // honeypot (empty from real visitors)
+          fd.append('form_ts', String(Math.round(Date.now() - performance.now())));   // page-load time
+          return fd;
+        })()
       })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });

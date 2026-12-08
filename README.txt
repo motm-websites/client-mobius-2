@@ -1,13 +1,15 @@
-MOBIUS+ landing page - self-contained static site
-==================================================
+MOBIUS+ landing page - self-contained site
+==========================================
 
-Upload the site files to any static web server, or open index.html
-directly from disk. The live pages (index.html and blog/) have no external
-dependencies: no CDNs, web font services, analytics, build steps or
-third-party APIs. All their paths are relative, so they also work from a
-sub-folder.
+Upload the site files to any web host with PHP (see section 1), or open
+index.html directly from disk to view it. The live pages (index.html and
+blog/) have no external dependencies: no CDNs, web font services,
+analytics, build steps or third-party APIs. The enquiry form is handled by
+send-mail.php in this folder. All paths are relative, so the site also
+works from a sub-folder.
 
   index.html                 the home page (its CSS and JavaScript are inline)
+  send-mail.php              enquiry form handler (PHP, built-in mail())
   blog/                      Insights: listing page (index.html) and 3 articles
   assets/                    hero image (Battery-Intelligence-in-the-Cloud.webp)
   assets/images/             logo (logo-trimmed.png); compliance.webp is used by demo/
@@ -26,51 +28,60 @@ Commission, MoRTH, IEA and others). Those are ordinary links for readers;
 nothing is loaded from them.
 
 Note on demo/: unlike the live pages, demo/index.html still loads Google
-Fonts, uses root-absolute paths (/assets/..., /privacy-policy) and sends
-its form to the previous agency lead endpoint. Leave it unpublished, or
-remove it, if that is not wanted.
+Fonts and uses root-absolute paths (/assets/..., /privacy-policy). Its
+form also posts to send-mail.php. Leave it unpublished, or remove it, if
+that is not wanted.
 
-Search the .html files for "CLIENT:" to find the items to complete.
+Search the files for "CLIENT:" to find the items to complete.
 
 
-1. CONTACT FORM (index.html) - ACTION REQUIRED
------------------------------------------------
-IMPORTANT: the homepage form does NOT send enquiries anywhere. It only
-checks the fields and shows the thank-you message. No enquiry is delivered
-until you connect it to your own server-side handler or email service.
+1. ENQUIRY FORM (send-mail.php) - SET UP BEFORE GOING LIVE
+-----------------------------------------------------------
+The homepage form sends enquiries by email through send-mail.php, using
+PHP's built-in mail() function. No outside service is involved.
 
-The form is <form id="consultation-form" action="" method="post">. Either
-set its action to your handler's URL, or send the data from the submit
-script (see the "CLIENT:" comment in that script).
+a) Hosting: PHP 7.4 or later with mail() enabled. Any standard shared
+   hosting with PHP is suitable.
 
-Field names (9):
-  name          text      required
-  email         email     required, must be a valid email address
-  organization  text      required
-  role          text      required
-  country       text      required
-  interest      select    required (Insurance / OEM / Financing /
-                          Compliance / Technology)
-  portfolio     select    optional (portfolio size band)
-  challenge     textarea  optional
-  consent       checkbox  required (privacy consent)
+b) Email addresses: open send-mail.php and set, at the top:
+     $to_email    where enquiries are delivered
+     $from_email  the sender address; it MUST be an address on the
+                  site's own domain (e.g. no-reply@your-domain.com)
+   The visitor's email is set as Reply-To, so you can reply directly.
 
-CORS: if your handler is on a different domain from the website and you
-send the data with JavaScript (fetch), the handler must allow the
-website's domain (Access-Control-Allow-Origin) and the Content-Type header
-you send. A plain HTML form post (action + method) does not need CORS.
+c) Delivery (keeping enquiries out of spam): ask your hosting provider to
+   set up SPF and DKIM for the domain. If the host blocks mail(), the
+   handler can be switched to the host's SMTP server.
 
-Success and error handling:
-  - Invalid or missing fields already show an error message and move focus
-    to the first problem; nothing is sent.
-  - Show the existing success (thank-you) message only after your handler
-    confirms the enquiry was received.
-  - If the handler fails or cannot be reached, show an error message and
-    keep the visitor's entries so they can try again.
-  - Validate the data again on the server; browser checks can be bypassed.
+d) Testing: the form does not send when index.html is opened directly from
+   disk; it needs the site to run on a PHP server. Send a test enquiry
+   after uploading and check it arrives.
 
-Spam protection: there is none at the moment. We recommend adding a
-honeypot field or a captcha service before going live.
+e) Spam protection included:
+     - honeypot: a hidden "website" field; if it is filled in, the
+       handler reports success but sends nothing;
+     - minimum time: submissions sent less than 3 seconds after the page
+       loaded are rejected;
+     - rate limit: at most 5 submissions per IP address per 10 minutes
+       (stored in a small file in the server's temp folder; no database);
+     - server-side validation of all fields, the same rules as the page.
+
+   Rate limit: send-mail.php allows 5 submissions per visitor IP address
+   per 10 minutes. If the site runs behind a proxy or CDN (for example
+   Cloudflare), all visitors may appear to come from the same IP address.
+   In that case, raise $rate_limit_max at the top of send-mail.php or ask
+   your developer to read the real visitor IP from the proxy's header.
+
+What the visitor sees: "Sending..." on the button while the form is sent,
+the thank-you message when the email has been handed to the mail server,
+or "Your enquiry could not be sent. Please try again." (with their entries
+kept) if it fails. Without JavaScript the form posts normally and the page
+shows the same messages after returning.
+
+Form fields (9): name, email, organization, role, country, interest,
+portfolio, challenge, consent. Required: name, email (valid address),
+organization, role, country, interest (Insurance / OEM / Financing /
+Compliance / Technology) and consent. Optional: portfolio, challenge.
 
 
 2. CANONICAL URLS (every page)

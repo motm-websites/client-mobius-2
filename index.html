@@ -706,6 +706,11 @@
     .form-status:empty { display: none; }
     .form-status.error { padding: 0.85rem 1rem; border-radius: 12px; background: #FFF5F4; color: #8E2A1F; border: 1px solid rgba(192, 57, 43, 0.25); }
     .form-status.success { padding: 1rem 1.1rem; border-radius: 12px; background: rgba(155, 209, 23, 0.14); color: var(--navy); }
+    /* Honeypot field: off-screen, never seen or filled by people */
+    .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    /* Result messages after a post without JavaScript (send-mail.php redirects to #form-sent / #form-error) */
+    .form-result { display: none; margin: 0 0 1rem; }
+    .no-js .form-result:target { display: block; }
 
     /* Thank-you state: the form gives way to a centred success panel */
     .form-box.is-sent { display: flex; align-items: center; justify-content: center; }
@@ -1531,8 +1536,16 @@
 
         <div class="form-box">
           <h3 class="form-title">Request a business value consultation</h3>
-          <!-- CLIENT: connect this form to your own server-side handler or email service -->
-          <form id="consultation-form" action="" method="post" novalidate>
+          <!-- Form is handled by send-mail.php. CLIENT: set the email addresses at the top of send-mail.php. -->
+          <p id="form-sent" class="form-status success form-result">Our team will review your requirements and contact you to discuss the appropriate next step.</p>
+          <p id="form-error" class="form-status error form-result">Your enquiry could not be sent. Please try again.</p>
+          <form id="consultation-form" action="send-mail.php" method="post" novalidate>
+            <!-- Spam protection: honeypot (left empty by people) and page-load time, both checked by send-mail.php -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" id="cf-ts" name="form_ts" value="">
             <div class="form-grid">
               <div class="fg">
                 <label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -1921,7 +1934,7 @@
   })();
 </script>
 
-<!-- Contact form: front-end validation and thank-you state only (no data is sent anywhere) -->
+<!-- Contact form: front-end validation, then sent to send-mail.php (same folder) -->
 <script>
   (function () {
     'use strict';
@@ -1930,10 +1943,30 @@
     var statusEl = document.getElementById('form-status');
     if (!form || !statusEl) return;
 
+    var SUCCESS_TEXT = 'Our team will review your requirements and contact you to discuss the appropriate next step.';
+    var ERROR_TEXT = 'Your enquiry could not be sent. Please try again.';
+    var submitBtn = form.querySelector('.form-submit');
+    var submitText = submitBtn ? submitBtn.textContent : '';
+
+    // Page-load time for the server's minimum-time spam check
+    var tsEl = document.getElementById('cf-ts');
+    if (tsEl) tsEl.value = String(Date.now());
+
+    function showStatus(kind, text) {
+      statusEl.className = 'form-status ' + kind;
+      statusEl.textContent = text;
+    }
+
+    // Returning from send-mail.php after a normal (non-fetch) post: ?sent=1 or ?error=1
+    var query = window.location.search;
+    if (/[?&](sent|error)=1(&|$)/.test(query)) {
+      var wasSent = /[?&]sent=1(&|$)/.test(query);
+      if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + '#contact');
+      showStatus(wasSent ? 'success' : 'error', wasSent ? SUCCESS_TEXT : ERROR_TEXT);
+      (form.closest('.form-box') || form).scrollIntoView({ block: 'center' });
+    }
+
     form.addEventListener('submit', function (e) {
-      // CLIENT: this handler only validates and shows the thank-you message.
-      // To deliver enquiries, connect the form to your own server-side handler or email service
-      // (set the form's action/method, or send the data from here), then show the thank-you state on success.
       e.preventDefault();
 
       var required = ['cf-name', 'cf-email', 'cf-org', 'cf-role', 'cf-country', 'cf-interest'];
@@ -1954,9 +1987,38 @@
         return;
       }
 
-      statusEl.className = 'form-status success';
-      statusEl.textContent = 'Our team will review your requirements and contact you to discuss the appropriate next step.';
-      form.reset();
+      // Browsers without fetch/FormData: post the form normally (send-mail.php redirects back)
+      if (!window.fetch || !window.FormData) { form.submit(); return; }
+
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      statusEl.className = 'form-status';
+      statusEl.textContent = '';
+
+      fetch('send-mail.php', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return res.ok && data && data.ok === true;
+        });
+      })
+      .then(function (ok) {
+        if (ok) {
+          showStatus('success', SUCCESS_TEXT);   // shows the thank-you panel
+          form.reset();
+          if (tsEl) tsEl.value = String(Date.now());
+        } else {
+          showStatus('error', ERROR_TEXT);       // entered data is kept
+        }
+      })
+      .catch(function () {
+        showStatus('error', ERROR_TEXT);
+      })
+      .then(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitText; }
+      });
     });
   })();
 </script>
