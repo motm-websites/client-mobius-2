@@ -14,7 +14,7 @@ works from a sub-folder.
   assets/                    hero image (Battery-Intelligence-in-the-Cloud.webp)
   assets/images/             logo (logo-trimmed.png); compliance.webp is used by demo/
   assets/new-images/         section photos (used by index.html and demo/)
-  assets/blog/               abstract article illustrations (SVG)
+  assets/blog-images/        article images (WebP; -800 versions for cards)
   assets/css/blog.css        shared styles for the blog pages
   assets/fonts/              Manrope and Inter (WOFF2, latin + latin-ext)
   assets/fonts/LICENSES/     SIL Open Font License 1.1 for both fonts
