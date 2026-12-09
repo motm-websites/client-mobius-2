@@ -20,7 +20,7 @@ works from a sub-folder.
   assets/css/blog.css        shared styles for every blog page (colours, spacing
                              and widths are set at the top of the file)
   assets/js/blog.js          shared behaviour for every blog page (reading progress,
-                             "On this page", share box, category filters)
+                             "On this page", category filters)
   assets/fonts/              Manrope and Inter (WOFF2, latin + latin-ext)
   assets/fonts/LICENSES/     SIL Open Font License 1.1 for both fonts
   assets/legal/              Tata Elxsi Privacy Policy and Cookie Policy (PDF);
@@ -30,8 +30,7 @@ works from a sub-folder.
 
 The articles link to their published sources (EUR-Lex, European
 Commission, MoRTH, IEA and others). Those are ordinary links for readers;
-nothing is loaded from them. The share buttons on the article pages
-(LinkedIn, X) are ordinary links too.
+nothing is loaded from them.
 
 Note on demo/: unlike the live pages, demo/index.html still loads Google
 Fonts and uses root-absolute paths (/assets/..., /privacy-policy). Its

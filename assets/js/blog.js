@@ -12,8 +12,7 @@
      3. Article: reading progress bar               (needs [data-article])
      4. Article: "On this page" table of contents    (needs [data-toc])
      5. Article: bold-label paragraphs as cards      (needs [data-article-body])
-     6. Article: share box (copy link, LinkedIn, X)  (needs [data-share])
-     7. Listing: category filters + featured card    (needs [data-blog-filters])
+     6. Listing: category filters + featured card    (needs [data-blog-filters])
    ===================================================================== */
 (function () {
   'use strict';
@@ -182,66 +181,7 @@
   }
 
 
-  /* ---------- 6. Share box ---------- */
-  function initShare() {
-    var box = doc.querySelector('[data-share]');
-    if (!box) return;
-    var canonical = doc.querySelector('link[rel="canonical"]');
-    var url = canonical ? canonical.href : location.href.split('#')[0];
-    var h1 = doc.querySelector('h1');
-    var title = (h1 ? h1.textContent : doc.title).replace(/\s+/g, ' ').trim();
-
-    var linkedin = box.querySelector('[data-share-linkedin]');
-    var x = box.querySelector('[data-share-x]');
-    if (linkedin) linkedin.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
-    if (x) x.href = 'https://x.com/intent/post?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title);
-
-    var copy = box.querySelector('[data-copy-link]');
-    var status = box.querySelector('[data-share-status]');
-    if (copy) {
-      var label = copy.querySelector('[data-copy-label]');
-      var original = label ? label.textContent : '';
-      var timer;
-      copy.addEventListener('click', function () {
-        copyText(url).then(function (ok) {
-          var msg = ok ? 'Link copied' : 'Copy failed';
-          if (label) label.textContent = msg;
-          if (status) status.textContent = msg;
-          copy.classList.toggle('is-copied', ok);
-          clearTimeout(timer);
-          timer = setTimeout(function () {
-            if (label) label.textContent = original;
-            if (status) status.textContent = '';
-            copy.classList.remove('is-copied');
-          }, 2200);
-        });
-      });
-    }
-    box.hidden = false;
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
-    }
-    return Promise.resolve(fallbackCopy(text));
-  }
-  function fallbackCopy(text) {
-    var ta = doc.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    doc.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
-    doc.body.removeChild(ta);
-    return ok;
-  }
-
-
-  /* ---------- 7. Listing: category filters and featured card ---------- */
+  /* ---------- 6. Listing: category filters and featured card ---------- */
   function initFilters() {
     var grid = doc.querySelector('[data-blog-grid]');
     if (!grid) return;
@@ -300,7 +240,6 @@
   initFooter();
   initLabelledParagraphs();
   initToc();
-  initShare();
   initProgress();
   initFilters();
   runScrollHandlers();

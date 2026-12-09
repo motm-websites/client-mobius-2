@@ -564,7 +564,7 @@ strong { font-weight: 700; color: var(--navy); }
 
 /* "On this page" (built by blog.js from the article's H2/H3 headings) */
 .toc { background: #fff; border: 1px solid var(--line-card); border-radius: var(--radius); padding: 20px 20px 16px; box-shadow: var(--shadow-sm); }
-.toc-heading, .share-h {
+.toc-heading {
   margin: 0 0 12px; font: 700 0.75rem/1.4 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal);
 }
 .toc-toggle { display: none; }
@@ -576,21 +576,6 @@ strong { font-weight: 700; color: var(--navy); }
 .toc-list .toc-h3 a { padding-left: 26px; font-size: 0.8125rem; }
 .toc-list a:hover { color: var(--navy); background: var(--bg-soft); }
 .toc-list a[aria-current] { color: var(--teal); font-weight: 600; border-left-color: var(--teal); background: linear-gradient(90deg, var(--teal-soft), transparent); }
-
-/* Share box */
-.share { padding: 18px 20px 20px; background: var(--bg-tint); border: 1px solid #E1EEEE; border-radius: var(--radius); }
-.share-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.share-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; height: 40px; padding: 0 14px; border-radius: var(--radius-pill);
-  border: 1px solid var(--line-card-hover); background: #fff; color: var(--navy); cursor: pointer; text-decoration: none;
-  font: 600 0.8125rem/1 var(--font-body); transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
-}
-.share-btn:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
-.share-btn svg { flex-shrink: 0; width: 16px; height: 16px; }
-.share-btn .i-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.share-btn .i-fill { fill: currentColor; }
-.share-icon { width: 40px; padding: 0; }
-.share-btn.is-copied { border-color: var(--teal); color: var(--teal); }
 
 /* Small CTA card */
 .post-cta-card { position: relative; overflow: hidden; isolation: isolate; padding: 24px 22px 22px; border-radius: var(--radius); background: var(--navy); }
@@ -616,8 +601,6 @@ strong { font-weight: 700; color: var(--navy); }
   .toc.is-open .toc-toggle svg { transform: rotate(180deg); }
   .toc-list { display: none; margin: 0 20px 18px; }
   .toc.is-open .toc-list { display: block; }
-  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; padding: 12px 16px; }
-  .share-h { margin: 0; }
 }
 
 /* ============ 11. Article body ============ */
