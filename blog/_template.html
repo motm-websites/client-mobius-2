@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!--
+  NEW ARTICLE TEMPLATE
+  1. Copy this file and rename it, e.g. blog/my-new-article.html (lowercase, hyphens).
+  2. Replace every placeholder marked "EDIT:" below (search the file for EDIT).
+  3. Delete the <meta name="robots" content="noindex, nofollow"> line.
+  4. Add a card for the article to blog/index.html (see README.txt, "HOW TO ADD A NEW BLOG").
+  Styles and behaviour come from ../assets/css/blog.css and ../assets/js/blog.js:
+  no CSS or JavaScript changes are needed. "On this page" is built automatically
+  from the H2/H3 headings in the article body.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TEMPLATE ONLY: delete the next line in your copy, so the article can be indexed -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- EDIT: page title (about 50-60 characters) -->
+  <title>Article title | MOBIUS+</title>
+  <!-- EDIT: meta description (about 140-160 characters) -->
+  <meta name="description" content="One or two sentences that summarise the article.">
+  <!-- CLIENT: add <link rel="canonical" href="https://YOUR-DOMAIN/blog/my-new-article.html"> with the page's absolute live URL -->
+  <meta name="theme-color" content="#0B1B33">
+
+  <!-- EDIT: Open Graph (how the link looks when shared) - same title and description as above -->
+  <meta property="og:title" content="Article title | MOBIUS+">
+  <meta property="og:description" content="One or two sentences that summarise the article.">
+  <meta property="og:type" content="article">
+  <!-- EDIT: image path. CLIENT: make og:image absolute (https://YOUR-DOMAIN/assets/blog-images/my-new-article.webp) once the domain is live -->
+  <meta property="og:image" content="../assets/blog-images/my-new-article.webp">
+  <!-- EDIT: the large image's real width and height in pixels -->
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <!-- EDIT: image description -->
+  <meta property="og:image:alt" content="Short description of the image">
+  <!-- EDIT: publication date (YYYY-MM-DD) -->
+  <meta property="article:published_time" content="2027-01-31">
+
+  <!-- EDIT: structured data - headline (the H1), description and date -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Article title",
+    "description": "One or two sentences that summarise the article.",
+    "datePublished": "2027-01-31",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "Tata Elxsi" },
+    "publisher": { "@type": "Organization", "name": "MOBIUS+ by Tata Elxsi" }
+  }
+  </script>
+
+  <!-- Shared fonts, styles and behaviour: do not change -->
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/manrope-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/blog.css">
+  <script src="../assets/js/blog.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<nav id="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="MOBIUS+ Home">
+      <img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#value-engine">Value Engine</a></li>
+      <li><a href="../index.html#science">Science</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#insights">Insights</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="../index.html#contact">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+
+    <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel">
+    <a href="../index.html#value-engine">Value Engine</a>
+    <a href="../index.html#science">Science</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#insights">Insights</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="../index.html#contact" class="nav-mobile-cta">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="post" aria-labelledby="h-article" data-article>
+    <header class="post-hero">
+      <div class="container">
+        <div class="post-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="index.html">Insights</a></li>
+              <!-- EDIT: article title -->
+              <li><span aria-current="page">Article title</span></li>
+            </ol>
+          </nav>
+          <!-- EDIT: category (use the same word as data-category on the card in blog/index.html) -->
+          <p class="article-tag">Compliance</p>
+          <!-- EDIT: article title -->
+          <h1 id="h-article">Article title</h1>
+          <!-- EDIT: standfirst (one or two sentences under the title) -->
+          <p class="standfirst">A short introduction that tells the reader what the article covers.</p>
+          <p class="article-meta">
+            <!-- EDIT: date (datetime="YYYY-MM-DD" and the visible date) -->
+            <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><time datetime="2027-01-31">31 January 2027</time></span>
+            <!-- EDIT: read time -->
+            <span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>5 min</span>
+            <span class="article-brand">MOBIUS+ by Tata Elxsi</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- EDIT: image path (both files), alt text, and the large image's width and height -->
+      <figure class="post-figure"><img src="../assets/blog-images/my-new-article-800.webp" srcset="../assets/blog-images/my-new-article-800.webp 800w, ../assets/blog-images/my-new-article.webp 1920w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 1064px" alt="Short description of the image" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async"></figure>
+
+      <div class="post-layout">
+        <aside class="post-aside">
+          <nav class="toc" aria-labelledby="toc-heading" data-toc hidden>
+            <p class="toc-heading" id="toc-heading">On this page</p>
+            <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">On this page<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ol class="toc-list" id="toc-list" role="list"></ol>
+          </nav>
+          <div class="share" data-share hidden>
+            <p class="share-h">Share</p>
+            <div class="share-row">
+              <button class="share-btn" type="button" data-copy-link><svg aria-hidden="true" viewBox="0 0 24 24"><path class="i-line" d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path class="i-line" d="M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span data-copy-label>Copy link</span></button>
+              <a class="share-btn share-icon" href="#" data-share-linkedin target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="i-fill" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+              <a class="share-btn share-icon" href="#" data-share-x target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="i-fill" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg></a>
+            </div>
+            <p class="sr-only" role="status" data-share-status></p>
+          </div>
+          <div class="post-cta-card">
+            <p>Know the battery. Understand the risk. Unlock its economic value.</p>
+            <a class="btn btn-primary" href="../index.html#contact">Explore your business opportunity<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </aside>
+
+        <div class="post-body" data-article-body>
+          <!-- EDIT: article body - replace everything from here to "END OF ARTICLE BODY".
+               Each <h2> (and <h3>) appears automatically in "On this page".
+               The blocks below show every style available; delete the ones you do not need. -->
+
+          <h2>First section heading</h2>
+          <p>Paragraph text. Add a source marker after a sentence like this.<sup class="ref"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
+
+          <h3>Optional sub-heading</h3>
+          <p>Paragraph text.</p>
+
+          <!-- Bullet list (teal markers) -->
+          <ul>
+            <li>First point</li>
+            <li><strong>Optional bold lead-in:</strong> second point</li>
+          </ul>
+
+          <!-- Numbered list (shown as step cards with circled numbers) -->
+          <h2>Second section heading</h2>
+          <ol>
+            <li><strong>First step.</strong> Description of the step.</li>
+            <li><strong>Second step.</strong> Description of the step.</li>
+          </ol>
+
+          <!-- A paragraph that STARTS with a bold label is shown as a card -->
+          <p><strong>Label.</strong> Paragraph text that belongs to this label.</p>
+          <p><strong>Another label.</strong> Paragraph text that belongs to this label.</p>
+
+          <!-- Closing "How MOBIUS+ supports..." section: shown as a highlighted panel -->
+          <section class="post-highlight">
+            <h2>How MOBIUS+ supports ...</h2>
+            <p>Closing paragraph.</p>
+          </section>
+
+          <!-- Sources: numbered panel. Each id="source-N" matches a [N] marker in the text -->
+          <section class="sources" aria-labelledby="h-sources">
+            <h2 id="h-sources">Sources</h2>
+            <!-- EDIT: date the links were checked -->
+            <p class="note">All links checked on 31 January 2027.</p>
+            <ol>
+              <li id="source-1"><a href="https://example.com/">Publisher, title of the source</a></li>
+            </ol>
+          </section>
+          <!-- END OF ARTICLE BODY -->
+        </div>
+
+        <div class="post-cta-card post-cta-end">
+          <p>Know the battery. Understand the risk. Unlock its economic value.</p>
+          <a class="btn btn-primary" href="../index.html#contact">Explore your business opportunity<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="cta-band" aria-labelledby="h-cta">
+    <div class="container">
+      <div class="cta-band-inner">
+        <!-- EDIT: closing call to action (the button text and link stay the same) -->
+        <h2 id="h-cta">Call to action sentence.</h2>
+        <a class="btn btn-primary" href="../index.html#contact">Explore your business opportunity<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" aria-labelledby="h-more">
+    <div class="container">
+      <h2 id="h-more">More insights</h2>
+      <ul class="ins-grid" role="list">
+        <!-- EDIT: "More insights" - keep, replace or remove these cards. To add one, copy a card from blog/index.html,
+             change <h2 class="ins-title"> to <h3 class="ins-title">, and give each title a unique id (ins-1, ins-2, ...)
+             that matches aria-describedby on its "Read article" link. -->
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="../assets/blog-images/battery-aadhaar-india-800.webp" srcset="../assets/blog-images/battery-aadhaar-india-800.webp 800w, ../assets/blog-images/battery-aadhaar-india.webp 1672w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 520px" alt="Battery pack with a Battery Aadhaar identity card beside a dotted map of India" width="1672" height="941" loading="lazy" decoding="async"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Compliance</p>
+                <h3 class="ins-title" id="ins-2">Battery Aadhaar: India's proposed digital identity for battery packs</h3>
+                <p class="ins-excerpt">What the draft Battery Pack Aadhaar guidelines propose, what remains to be confirmed, and why a persistent battery identity matters beyond compliance.</p>
+                <div class="ins-meta">
+                  <span class="ins-info"><span class="ins-date"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><time datetime="2026-12-08">8 December 2026</time></span><span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>6 min</span></span>
+                  <a class="ins-link" href="battery-aadhaar-india.html" aria-describedby="ins-2">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="ins-card">
+              <div class="ins-media"><img src="../assets/blog-images/ev-battery-insurance-intelligence-800.webp" srcset="../assets/blog-images/ev-battery-insurance-intelligence-800.webp 800w, ../assets/blog-images/ev-battery-insurance-intelligence.webp 1672w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 520px" alt="Electric SUV and battery pack under a protective shield and umbrella" width="1672" height="941" loading="lazy" decoding="async"></div>
+              <div class="ins-body">
+                <p class="ins-tag">Insurance</p>
+                <h3 class="ins-title" id="ins-3">Insuring the battery, not just the vehicle</h3>
+                <p class="ins-excerpt">Why age and mileage do not describe battery-specific exposure, and how authorized battery evidence can support underwriting, claims and renewal.</p>
+                <div class="ins-meta">
+                  <span class="ins-info"><span class="ins-date"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><time datetime="2026-12-08">8 December 2026</time></span><span class="ins-time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Read time: </span>7 min</span></span>
+                  <a class="ins-link" href="ev-battery-insurance-intelligence.html" aria-describedby="ins-3">Read article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="footer-bg" aria-hidden="true"></div>
+
+  <div class="footer-inner">
+    <div class="footer-cta">
+      <p class="footer-cta-title">Battery Intelligence in the Cloud.</p>
+      <a class="footer-cta-btn" href="../index.html#contact">Explore your business opportunity<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
+        <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
+        <p class="footer-line">Know the battery. Understand the risk. Unlock its economic value.</p>
+      </div>
+
+      <nav aria-labelledby="footer-explore">
+        <p class="footer-h" id="footer-explore">Explore</p>
+        <ul class="footer-links" role="list">
+          <li><a href="../index.html#value-engine">Value Engine</a></li>
+          <li><a href="../index.html#science">Science</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#insights">Insights</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-models">
+        <p class="footer-h" id="footer-models">Business models</p>
+        <ul class="footer-links" role="list">
+          <li><a href="../index.html?tab=ve-t1#value-engine" data-ve-tab="ve-t1">Battery Passport</a></li>
+          <li><a href="../index.html?tab=ve-t2#value-engine" data-ve-tab="ve-t2">Battery Aadhaar</a></li>
+          <li><a href="../index.html?tab=ve-t3#value-engine" data-ve-tab="ve-t3">Insurance</a></li>
+          <li><a href="../index.html?tab=ve-t4#value-engine" data-ve-tab="ve-t4">Warranty</a></li>
+          <li><a href="../index.html?tab=ve-t5#value-engine" data-ve-tab="ve-t5">Resale</a></li>
+          <li><a href="../index.html?tab=ve-t6#value-engine" data-ve-tab="ve-t6">Engineering</a></li>
+          <li><a href="../index.html?tab=ve-t7#value-engine" data-ve-tab="ve-t7">Second life</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-resources">
+        <p class="footer-h" id="footer-resources">Resources</p>
+        <ul class="footer-links" role="list">
+          <li><a href="../index.html#contact">Request a conversation</a></li>
+          <li><a href="../assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <p>© 2026 Tata Elxsi. All rights reserved.</p>
+        <p class="footer-policies"><a href="../assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="../assets/legal/Tata-Elxsi-Cookie-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" target="_blank" rel="noopener" aria-label="Cookie Policy (PDF, opens in a new tab)">Cookie Policy</a></p>
+      </div>
+      <div class="footer-bottom-links">
+        <button type="button" class="footer-top-btn" data-back-to-top>Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
