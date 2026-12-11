@@ -34,8 +34,8 @@ nothing is loaded from them.
 
 Note on demo/: unlike the live pages, demo/index.html still loads Google
 Fonts and uses root-absolute paths (/assets/..., /privacy-policy). Its
-form also posts to send-mail.php. Leave it unpublished, or remove it, if
-that is not wanted.
+form sends the old fields, which send-mail.php no longer accepts. Leave it
+unpublished, or remove it.
 
 Search the files for "CLIENT:" to find the items to complete.
 
@@ -53,6 +53,8 @@ b) Email addresses: open send-mail.php and set, at the top:
      $from_email  the sender address; it MUST be an address on the
                   site's own domain (e.g. no-reply@your-domain.com)
    The visitor's email is set as Reply-To, so you can reply directly.
+   The subject is "New MOBIUS+ enquiry: <enquiry type>", e.g.
+   "New MOBIUS+ enquiry: Request a demo" (the first part is $subject).
 
 c) Delivery (keeping enquiries out of spam): ask your hosting provider to
    set up SPF and DKIM for the domain. If the host blocks mail(), the
@@ -83,10 +85,18 @@ or "Your enquiry could not be sent. Please try again." (with their entries
 kept) if it fails. Without JavaScript the form posts normally and the page
 shows the same messages after returning.
 
-Form fields (9): name, email, organization, role, country, interest,
-portfolio, challenge, consent. Required: name, email (valid address),
-organization, role, country, interest (Insurance / OEM / Financing /
-Compliance / Technology) and consent. Optional: portfolio, challenge.
+Form fields (8): enquiry_type, name, email, organization, role, country,
+challenge, consent. Required: enquiry_type ("How can we help?": Request a
+demo / Request a conversation / Request a business value consultation /
+Connect with our experts), name, email (valid address), organization,
+role, country and consent. Optional: challenge. The email lists the
+enquiry type first.
+
+One form for every call to action: buttons and links go to index.html#contact.
+To pre-select "How can we help?", add data-enquiry="demo" (or conversation,
+consultation, experts) to a button on the homepage, or link from another
+page to index.html?enquiry=demo#contact (blog pages: ../index.html?...).
+Any other value is ignored.
 
 
 2. CANONICAL URLS (every page)

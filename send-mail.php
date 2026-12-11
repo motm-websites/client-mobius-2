@@ -5,7 +5,7 @@
  * Plain PHP (7.4+) using the built-in mail() function only:
  * no Composer, no libraries, no external services or APIs.
  *
- * Receives the contact form from index.html (and demo/index.html),
+ * Receives the contact form from index.html,
  * validates it, applies basic spam protection and emails the enquiry.
  */
 
@@ -14,7 +14,7 @@
 // ==========================================================================
 $to_email   = 'products@tataelxsi.co.in';   // where enquiries are delivered
 $from_email = 'no-reply@mobius-plus.com';    // must be an address on the site's own domain
-$subject    = 'New MOBIUS+ enquiry';
+$subject    = 'New MOBIUS+ enquiry';      // the enquiry type is added: "New MOBIUS+ enquiry: Request a demo"
 $site_name  = 'MOBIUS+';
 // ==========================================================================
 
@@ -30,19 +30,17 @@ $msg_failed  = 'Your enquiry could not be sent. Please try again.';
 // Page the visitor returns to when JavaScript is not used
 $return_page = 'index.html';
 
-// Allowed values for the select fields
-$interests  = array('Insurance', 'OEM', 'Financing', 'Compliance', 'Technology');
-$portfolios = array('Single cohort or pilot population', 'Regional portfolio', 'National portfolio', 'Multi-country portfolio', 'Prefer not to say');
+// Allowed values for "How can we help?" (the same options as the form)
+$enquiry_types = array('Request a demo', 'Request a conversation', 'Request a business value consultation', 'Connect with our experts');
 
 // Maximum length of each field (characters)
 $max_len = array(
+    'enquiry_type' => 60,
     'name'         => 100,
     'email'        => 254,
     'organization' => 150,
     'role'         => 100,
     'country'      => 100,
-    'interest'     => 20,
-    'portfolio'    => 60,
     'challenge'    => 5000,
     'consent'      => 10,
 );
@@ -201,22 +199,20 @@ if ($ts !== '') {
 }
 
 // --------------------------------------------------------------------------
-// 5. Read and validate the 9 fields (the same rules as the page)
+// 5. Read and validate the 8 fields (the same rules as the page)
 // --------------------------------------------------------------------------
+$enquiry_type = one_line(field('enquiry_type'));
 $name         = one_line(field('name'));
 $email        = one_line(field('email'));
 $organization = one_line(field('organization'));
 $role         = one_line(field('role'));
 $country      = one_line(field('country'));
-$interest     = one_line(field('interest'));
-$portfolio    = one_line(field('portfolio'));
 $challenge    = multi_line(field('challenge'));
 $consent      = field('consent');
 
-$valid = $name !== '' && $organization !== '' && $role !== '' && $country !== ''
+$valid = in_array($enquiry_type, $enquiry_types, true)
+    && $name !== '' && $organization !== '' && $role !== '' && $country !== ''
     && filter_var($email, FILTER_VALIDATE_EMAIL) !== false
-    && in_array($interest, $interests, true)
-    && ($portfolio === '' || in_array($portfolio, $portfolios, true))
     && $consent !== '';
 
 if (!$valid) {
@@ -229,6 +225,8 @@ if (!$valid) {
 $page = isset($_SERVER['HTTP_REFERER']) ? limit_length(one_line($_SERVER['HTTP_REFERER']), 500) : 'Not available';
 
 $body = implode("\r\n", array(
+    'Enquiry type:               ' . $enquiry_type,
+    '',
     'New enquiry from the ' . one_line($site_name) . ' website',
     '',
     'Name:                       ' . $name,
@@ -236,8 +234,6 @@ $body = implode("\r\n", array(
     'Organization:               ' . $organization,
     'Role:                       ' . $role,
     'Country:                    ' . $country,
-    'Primary business interest:  ' . $interest,
-    'Portfolio size band:        ' . ($portfolio !== '' ? $portfolio : 'Not provided'),
     'Privacy consent:            Yes',
     '',
     'Business challenge:',
@@ -261,7 +257,7 @@ $headers = implode("\r\n", array(
 // Envelope sender (-f) helps SPF checks on Linux hosts; Windows ignores it.
 $params = (DIRECTORY_SEPARATOR === '/' && filter_var($from, FILTER_VALIDATE_EMAIL)) ? '-f' . $from : '';
 
-$sent = @mail(one_line($to_email), encode_header($subject), $body, $headers, $params);
+$sent = @mail(one_line($to_email), encode_header($subject . ': ' . $enquiry_type), $body, $headers, $params);
 
 if (!$sent) {
     respond(false, 500, $msg_failed);

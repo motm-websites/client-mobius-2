@@ -191,6 +191,7 @@
       .hl-hero { background: linear-gradient(90deg, #9BD117 0%, #0083D7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     }
     .hero-sub { margin: 1.25rem 0 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.35; color: #0B1B33; }
+    .hero-audience { margin: 1rem 0 0; padding-left: 0.9rem; border-left: 3px solid #0E7C7B; font-size: 1.0625rem; font-weight: 600; line-height: 1.55; color: #0E7C7B; }
     .hero-text { margin: 1rem 0 0; font-size: 1.0625rem; line-height: 1.7; color: #475569; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 2rem; }
     .hero-scroll { position: absolute; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.85); border: 1px solid var(--line-strong); color: #0B1B33; animation: nudge 2.2s ease-in-out infinite; }
@@ -204,6 +205,7 @@
     .hero-copy > :nth-child(3) { animation-delay: 0.16s; }
     .hero-copy > :nth-child(4) { animation-delay: 0.24s; }
     .hero-copy > :nth-child(5) { animation-delay: 0.32s; }
+    .hero-copy > :nth-child(6) { animation-delay: 0.4s; }
 
     /* Tablet: the text column covers more of the viewport, so the solid area extends further */
     @media (max-width: 1199px) {
@@ -229,6 +231,7 @@
       .hero h1 { font-size: 2.25rem; }
       .hero-sub { font-size: 1.125rem; }
       .hero-text { font-size: 1rem; }
+      .hero-audience { font-size: 1rem; }
       .hero-ctas { flex-direction: column; }
       .hero-ctas .btn { width: 100%; white-space: normal; height: auto; min-height: 52px; }
       .hero-scroll { display: none; }
@@ -450,7 +453,6 @@
     .about-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
     .about-intro .section-head { margin-bottom: 20px; }
     .about-intro p { color: var(--text-body); font-size: 1rem; line-height: 1.7; max-width: 620px; }
-    .about-intro p.lead-strong { color: var(--ink-2); font-size: 1.125rem; line-height: 1.6; }
     .te-badge { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 0.75rem; padding: 0.5rem 1rem 0.5rem 0.55rem; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); font: 700 0.875rem/1.2 var(--font-display); color: var(--navy); }
     .te-badge .te-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); }
     .te-badge .te-dot .ic { width: 14px; height: 14px; stroke: var(--navy); stroke-width: 2.4; }
@@ -497,8 +499,7 @@
     .orbit-hub { grid-column: 2; grid-row: 1 / 4; justify-self: center; position: relative; z-index: 1; width: 200px; height: 200px; border-radius: 50%; display: grid; place-items: center; text-align: center; }
     .orbit-hub::before { content: ''; position: absolute; inset: -18px; border-radius: 50%; border: 1px dashed rgba(124, 203, 198, 0.4); animation: spin 40s linear infinite; }
     .orbit-hub::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #12335E, #0B1B33 70%); border: 2px solid transparent; background-clip: padding-box; box-shadow: 0 0 0 2px rgba(0, 181, 223, 0.55), 0 0 50px rgba(0, 181, 223, 0.45), 0 0 110px rgba(155, 209, 23, 0.25); animation: hubPulse 3.2s ease-in-out infinite; }
-    .orbit-hub span { position: relative; z-index: 1; font: 800 1.75rem/1 var(--font-display); letter-spacing: -0.01em; color: #9BD117; }
-    @supports (-webkit-background-clip: text) { .orbit-hub span { background: var(--grad-text-dark); -webkit-background-clip: text; background-clip: text; color: transparent; } }
+    .orbit-logo { position: relative; z-index: 1; display: block; width: auto; height: auto; max-width: 150px; max-height: 72px; }   /* official logo: assets/images/mobius-logo-platform.svg */
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes hubPulse { 0%, 100% { box-shadow: 0 0 0 2px rgba(0, 181, 223, 0.55), 0 0 40px rgba(0, 181, 223, 0.4), 0 0 90px rgba(155, 209, 23, 0.2); } 50% { box-shadow: 0 0 0 2px rgba(0, 181, 223, 0.8), 0 0 60px rgba(0, 181, 223, 0.55), 0 0 130px rgba(155, 209, 23, 0.3); } }
     .orbit-card {
@@ -543,7 +544,7 @@
       .glass-tag-1 { left: 12px; } .glass-tag-2 { right: 12px; }
       .orbit { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 1rem; }
       .orbit-hub { grid-column: 1 / -1; grid-row: auto; width: 150px; height: 150px; margin-bottom: 1.25rem; }
-      .orbit-hub span { font-size: 1.375rem; }
+      .orbit-logo { max-width: 112px; max-height: 56px; }
       .orbit-card[class*="oc-"] { grid-column: auto; grid-row: auto; margin: 0; }
       .orbit-lines { display: none; }
     }
@@ -959,7 +960,7 @@
     </ul>
 
     <div class="nav-cta">
-      <a href="#contact">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="#contact" data-enquiry="demo">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
 
     <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -975,7 +976,7 @@
     <a href="#about">About</a>
     <a href="#insights">Insights</a>
     <a href="#contact">Contact</a>
-    <a href="#contact" class="nav-mobile-cta">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a href="#contact" class="nav-mobile-cta" data-enquiry="demo">Request a demo<svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
 
   <script>
@@ -1049,6 +1050,7 @@
         <p class="eyebrow">Battery Intelligence Platform</p>
         <h1 id="h-hero">Battery Intelligence <span class="hl-hero">in the Cloud.</span></h1>
         <p class="hero-sub">Know the battery. Understand the risk. Unlock its economic value.</p>
+        <p class="hero-audience">Battery intelligence for EV manufacturers, insurers and financiers, with insights for resale, engineering and second life.</p>
         <p class="hero-text">Every electric vehicle carries a battery whose condition changes throughout its operating life. Yet the businesses that insure, manufacture and finance these vehicles often make consequential decisions without a connected view of that battery's identity, operating history and health.</p>
         <div class="hero-ctas">
           <a href="#contact" class="btn btn-hero">Explore your business opportunity<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -1217,7 +1219,7 @@
             <div class="ve-panel" role="tabpanel" id="ve-p3" aria-labelledby="ve-t3" tabindex="0" data-fade>
               <div class="ve-copy">
                 <p class="ve-eyebrow">FOR INSURERS</p>
-                <h3>Insure the battery you understand.</h3>
+                <h3>See the battery behind every EV policy.</h3>
                 <p>Enable differentiated insurance products through consent-based battery condition, usage and risk intelligence. Battery condition and usage can reveal differences in risk that conventional vehicle-level information may not capture. With the owner's consent, insurers can explore more relevant coverage and pricing approaches while retaining control of underwriting decisions.</p>
               </div>
               <ul class="ve-features" role="list">
@@ -1231,7 +1233,7 @@
             <div class="ve-panel" role="tabpanel" id="ve-p4" aria-labelledby="ve-t4" tabindex="0" data-fade>
               <div class="ve-copy">
                 <p class="ve-eyebrow">FOR VEHICLE MANUFACTURERS</p>
-                <h3>Change the economics of warranty.</h3>
+                <h3>Make better-informed warranty decisions.</h3>
                 <p>Connect battery condition with proactive intervention, warranty exposure assessment and financial planning. Continuous condition monitoring can help OEMs identify emerging issues and prioritize investigation before they become expensive claims. Portfolio-level insights can also support reserve planning and evaluation of repair versus replacement options.</p>
               </div>
               <ul class="ve-features" role="list">
@@ -1245,7 +1247,7 @@
             <div class="ve-panel" role="tabpanel" id="ve-p5" aria-labelledby="ve-t5" tabindex="0" data-fade>
               <div class="ve-copy">
                 <p class="ve-eyebrow">FOR THE USED EV ECONOMY</p>
-                <h3>Give battery condition an economic value.</h3>
+                <h3>Support used EV pricing with battery condition data.</h3>
                 <p>Bring greater transparency to used EV transactions through condition assessments, certificates and residual value intelligence. A used EV's battery condition is a major factor in its economic value. Consistent condition assessments can help buyers, sellers and finance partners make more informed decisions rather than relying only on age and mileage.</p>
               </div>
               <ul class="ve-features" role="list">
@@ -1399,8 +1401,7 @@
             <p class="eyebrow">About MOBIUS+</p>
             <h2 id="h-about">About <span class="hl">MOBIUS+</span></h2>
           </div>
-          <p class="lead-strong">MOBIUS+ is Tata Elxsi's battery lifecycle and intelligence platform, connecting battery identity, traceability, and available condition evidence to support insurance risk assessment, OEM warranty management, and EV asset financing decisions. The platform's commercial workflows depend on authorized data, integration and validated capabilities.</p>
-          <p>MOBIUS+ by Tata Elxsi connects battery science, trusted digital records and lifecycle intelligence to help enterprises turn battery information into better-informed commercial decisions.</p>
+          <p>MOBIUS+ is Tata Elxsi's battery lifecycle and intelligence platform. It gives each battery a trusted digital identity, supporting the Digital Battery Passport and India's proposed Battery Aadhaar. By connecting condition, usage and history data, it provides risk assessment, anomaly detection, degradation analytics and remaining-life assessment. These insights support insurance, warranty decisions, asset valuation, product improvement and second-life use, turning battery information into better business decisions.</p>
           <span class="te-badge"><span class="te-dot" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span>A Tata Elxsi Product</span>
         </div>
         <div class="about-media reveal">
@@ -1419,7 +1420,11 @@
         </div>
         <div class="orbit" data-orbit>
           <svg class="orbit-lines" aria-hidden="true" focusable="false"></svg>
-          <div class="orbit-hub" aria-hidden="true"><span>MOBIUS+</span></div>
+          <div class="orbit-hub" aria-hidden="true">
+            <!-- CLIENT: stand-in logo. When the MOBIUS+ team sends assets/images/mobius-logo-platform.svg (or .png),
+                 change src to that file and width/height to its size. -->
+            <img class="orbit-logo" src="assets/images/logo-trimmed.png" alt="MOBIUS+" width="676" height="185" loading="lazy" decoding="async">
+          </div>
           <div class="orbit-card oc-l1 reveal"><span class="oc-icon" aria-hidden="true"><svg class="ic"><use href="#i-code"/></svg></span><h4>API-first</h4><p>Seamless integration through reusable APIs.</p></div>
           <div class="orbit-card oc-l2 reveal"><span class="oc-icon" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span><h4>Secure by design</h4><p>Designed for encryption and controlled access.</p></div>
           <div class="orbit-card oc-l3 reveal"><span class="oc-icon" aria-hidden="true"><svg class="ic"><use href="#i-user-check"/></svg></span><h4>Consent-driven</h4><p>Respecting privacy, consent and data ownership.</p></div>
@@ -1529,13 +1534,13 @@
           <div class="contact-panel-body">
             <p class="eyebrow">Build with MOBIUS+</p>
             <h2 id="h-contact"><span>Understand the battery.</span> <span>Understand the risk.</span> <span class="hl-dark">Unlock the value.</span></h2>
-            <a href="#consultation-form" class="btn btn-contact" data-focus-form>Connect with our experts<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a href="#contact" class="btn btn-contact" data-enquiry="experts">Connect with our experts<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
           <p class="contact-product">A Tata Elxsi Product</p>
         </div>
 
         <div class="form-box">
-          <h3 class="form-title">Request a business value consultation</h3>
+          <h3 class="form-title">Contact us</h3>
           <!-- Form is handled by send-mail.php. CLIENT: set the email addresses at the top of send-mail.php. -->
           <p id="form-sent" class="form-status success form-result">Our team will review your requirements and contact you to discuss the appropriate next step.</p>
           <p id="form-error" class="form-status error form-result">Your enquiry could not be sent. Please try again.</p>
@@ -1547,6 +1552,16 @@
             </div>
             <input type="hidden" id="cf-ts" name="form_ts" value="">
             <div class="form-grid">
+              <div class="fg">
+                <label for="cf-enquiry">How can we help? <span class="req" aria-hidden="true">*</span></label>
+                <select id="cf-enquiry" name="enquiry_type" required>
+                  <option value="" selected disabled>Select an option</option>
+                  <option>Request a demo</option>
+                  <option>Request a conversation</option>
+                  <option>Request a business value consultation</option>
+                  <option>Connect with our experts</option>
+                </select>
+              </div>
               <div class="fg">
                 <label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>
                 <input type="text" id="cf-name" name="name" required autocomplete="name">
@@ -1566,28 +1581,6 @@
               <div class="fg">
                 <label for="cf-country">Country <span class="req" aria-hidden="true">*</span></label>
                 <input type="text" id="cf-country" name="country" required autocomplete="country-name">
-              </div>
-              <div class="fg">
-                <label for="cf-interest">Primary business interest <span class="req" aria-hidden="true">*</span></label>
-                <select id="cf-interest" name="interest" required>
-                  <option value="" selected disabled>Select</option>
-                  <option>Insurance</option>
-                  <option>OEM</option>
-                  <option>Financing</option>
-                  <option>Compliance</option>
-                  <option>Technology</option>
-                </select>
-              </div>
-              <div class="fg fg-full">
-                <label for="cf-portfolio">Portfolio size band (optional)</label>
-                <select id="cf-portfolio" name="portfolio">
-                  <option value="" selected>Select</option>
-                  <option>Single cohort or pilot population</option>
-                  <option>Regional portfolio</option>
-                  <option>National portfolio</option>
-                  <option>Multi-country portfolio</option>
-                  <option>Prefer not to say</option>
-                </select>
               </div>
               <div class="fg fg-full">
                 <label for="cf-challenge">Business challenge</label>
@@ -1886,25 +1879,50 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     })();
 
-    // ---- "Connect with our experts": scroll to the form and focus its first field ----
-    document.querySelectorAll('[data-focus-form]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        var form = document.getElementById('consultation-form');
-        var first = document.getElementById('cf-name');
-        if (!form || !first) return;
-        e.preventDefault();
-        form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        first.focus({ preventScroll: true });
-        // Gentle highlight on the form card
-        var box = form.closest('.form-box');
-        if (box && !reduceMotion) {
-          box.classList.remove('is-pulse');
-          void box.offsetWidth;
-          box.classList.add('is-pulse');
-          setTimeout(function () { box.classList.remove('is-pulse'); }, 1300);
-        }
-      });
+    // ---- Calls to action: one contact form for all of them ----
+    // A button with data-enquiry="demo" (homepage) or a link to index.html?enquiry=demo#contact (other pages)
+    // pre-selects "How can we help?". Only these four keys are accepted; anything else is ignored.
+    var ENQUIRY = {
+      demo: 'Request a demo',
+      conversation: 'Request a conversation',
+      consultation: 'Request a business value consultation',
+      experts: 'Connect with our experts'
+    };
+    function openForm(key, smooth) {
+      var form = document.getElementById('consultation-form');
+      var select = document.getElementById('cf-enquiry');
+      if (!form || !select) return false;
+      if (key && Object.prototype.hasOwnProperty.call(ENQUIRY, key)) {
+        select.value = ENQUIRY[key];
+        select.setAttribute('aria-invalid', 'false');
+      }
+      form.scrollIntoView({ behavior: smooth && !reduceMotion ? 'smooth' : 'auto', block: 'start' });
+      select.focus({ preventScroll: true });
+      // Gentle highlight on the form card
+      var box = form.closest('.form-box');
+      if (box && !reduceMotion) {
+        box.classList.remove('is-pulse');
+        void box.offsetWidth;
+        box.classList.add('is-pulse');
+        setTimeout(function () { box.classList.remove('is-pulse'); }, 1300);
+      }
+      return true;
+    }
+    // One listener for the whole page, so buttons in the footer (after this script) work too
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('[data-enquiry]');
+      if (link && openForm(link.getAttribute('data-enquiry'), true)) e.preventDefault();
     });
+    // Arriving from another page, e.g. blog/...: index.html?enquiry=demo#contact
+    var enquiryMatch = /[?&]enquiry=([a-z]+)(?:&|$)/.exec(window.location.search);
+    if (enquiryMatch) {
+      var enquiryKey = Object.prototype.hasOwnProperty.call(ENQUIRY, enquiryMatch[1]) ? enquiryMatch[1] : '';
+      var enquirySelect = document.getElementById('cf-enquiry');
+      if (enquiryKey && enquirySelect) enquirySelect.value = ENQUIRY[enquiryKey];
+      // Remove the parameter, so a reload or a shared link does not repeat it
+      if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + '#contact');
+      window.addEventListener('load', function () { openForm(enquiryKey, false); });
+    }
 
     // ---- Thank-you state: when the form script reports success, show the centred success panel ----
     (function () {
@@ -1969,7 +1987,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      var required = ['cf-name', 'cf-email', 'cf-org', 'cf-role', 'cf-country', 'cf-interest'];
+      var required = ['cf-enquiry', 'cf-name', 'cf-email', 'cf-org', 'cf-role', 'cf-country'];
       var firstInvalid = null;
       required.forEach(function (id) {
         var el = document.getElementById(id);
@@ -2229,7 +2247,7 @@
       <nav aria-labelledby="footer-resources">
         <p class="footer-h" id="footer-resources">Resources</p>
         <ul class="footer-links" role="list">
-          <li><a href="#contact">Request a conversation</a></li>
+          <li><a href="#contact" data-enquiry="conversation">Request a conversation</a></li>
           <li><a href="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a></li>
         </ul>
       </nav>
