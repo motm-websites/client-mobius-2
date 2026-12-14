@@ -686,7 +686,8 @@
 
     /* Submit: deep brand gradient so the white text stays readable */
     .form-submit {
-      width: 100%; height: 54px; gap: 0.6rem; color: #fff; font-weight: 700;
+      width: 100%; min-height: 54px; padding-top: 0.5rem; padding-bottom: 0.5rem; gap: 0.6rem; color: #fff; font-weight: 700;
+      text-wrap: balance;   /* the label follows the "How can we help?" choice; long labels wrap instead of overflowing */
       background: linear-gradient(90deg, #3F7F0C 0%, #006BB0 100%); box-shadow: 0 10px 26px rgba(0, 107, 176, 0.25);
     }
     .form-submit::after {
@@ -746,6 +747,7 @@
       .btn-contact { margin-top: 1.75rem; }
       .form-box { padding: 28px 20px 32px; }
       .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .form-submit { min-height: 66px; }   /* room for a two-line label, so changing it does not move the layout */
     }
     @media (prefers-reduced-motion: reduce) {
       .cc-pulse { display: none; }
@@ -1593,7 +1595,7 @@
               <label for="cf-consent">I agree to my information being processed to respond to this enquiry, as described in the Privacy Policy. <span class="req" aria-hidden="true">*</span></label>
             </div>
             <p class="sr-only">Fields marked with an asterisk are required.</p>
-            <button type="submit" class="btn btn-primary form-submit">Request a business value consultation</button>
+            <button type="submit" class="btn btn-primary form-submit">Get in touch with the MOBIUS+ team</button>
             <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
           </form>
         </div>
@@ -1895,6 +1897,7 @@
       if (key && Object.prototype.hasOwnProperty.call(ENQUIRY, key)) {
         select.value = ENQUIRY[key];
         select.setAttribute('aria-invalid', 'false');
+        select.dispatchEvent(new Event('change', { bubbles: true }));   // updates the submit button text
       }
       form.scrollIntoView({ behavior: smooth && !reduceMotion ? 'smooth' : 'auto', block: 'start' });
       select.focus({ preventScroll: true });
@@ -1918,7 +1921,10 @@
     if (enquiryMatch) {
       var enquiryKey = Object.prototype.hasOwnProperty.call(ENQUIRY, enquiryMatch[1]) ? enquiryMatch[1] : '';
       var enquirySelect = document.getElementById('cf-enquiry');
-      if (enquiryKey && enquirySelect) enquirySelect.value = ENQUIRY[enquiryKey];
+      if (enquiryKey && enquirySelect) {
+        enquirySelect.value = ENQUIRY[enquiryKey];
+        enquirySelect.dispatchEvent(new Event('change', { bubbles: true }));   // updates the submit button text
+      }
       // Remove the parameter, so a reload or a shared link does not repeat it
       if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + '#contact');
       window.addEventListener('load', function () { openForm(enquiryKey, false); });
@@ -1964,7 +1970,20 @@
     var SUCCESS_TEXT = 'Our team will review your requirements and contact you to discuss the appropriate next step.';
     var ERROR_TEXT = 'Your enquiry could not be sent. Please try again.';
     var submitBtn = form.querySelector('.form-submit');
-    var submitText = submitBtn ? submitBtn.textContent : '';
+
+    // Submit button text follows the "How can we help?" choice (the default is also in the HTML, for no-JS)
+    var DEFAULT_SUBMIT_TEXT = 'Get in touch with the MOBIUS+ team';
+    var enquiryEl = document.getElementById('cf-enquiry');
+    function updateSubmitText() {
+      if (!submitBtn || submitBtn.disabled) return;
+      submitBtn.textContent = (enquiryEl && enquiryEl.value) || DEFAULT_SUBMIT_TEXT;
+    }
+    if (enquiryEl) {
+      enquiryEl.addEventListener('change', updateSubmitText);
+      enquiryEl.addEventListener('input', updateSubmitText);
+    }
+    updateSubmitText();                                   // value may already be set by ?enquiry=
+    window.addEventListener('pageshow', updateSubmitText); // value restored by the browser on Back
 
     // Page-load time for the server's minimum-time spam check
     var tsEl = document.getElementById('cf-ts');
@@ -2035,7 +2054,7 @@
         showStatus('error', ERROR_TEXT);
       })
       .then(function () {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitText; }
+        if (submitBtn) { submitBtn.disabled = false; updateSubmitText(); }   // after success the form is reset, so this shows the default
       });
     });
   })();
