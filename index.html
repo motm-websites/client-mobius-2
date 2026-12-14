@@ -1557,7 +1557,7 @@
               <div class="fg">
                 <label for="cf-enquiry">How can we help? <span class="req" aria-hidden="true">*</span></label>
                 <select id="cf-enquiry" name="enquiry_type" required autocomplete="off">
-                  <option value="" selected disabled>Select an option</option>
+                  <option selected>Get in touch with the MOBIUS+ team</option>
                   <option>Request a demo</option>
                   <option>Request a conversation</option>
                   <option>Request a business value consultation</option>
@@ -1896,7 +1896,6 @@
       if (!form || !select) return false;
       if (key && Object.prototype.hasOwnProperty.call(ENQUIRY, key)) {
         select.value = ENQUIRY[key];
-        select.setAttribute('aria-invalid', 'false');
         select.dispatchEvent(new Event('change', { bubbles: true }));   // updates the submit button text
       }
       form.scrollIntoView({ behavior: smooth && !reduceMotion ? 'smooth' : 'auto', block: 'start' });
@@ -1916,10 +1915,11 @@
       var link = e.target.closest && e.target.closest('[data-enquiry]');
       if (link && openForm(link.getAttribute('data-enquiry'), true)) e.preventDefault();
     });
-    // Always start from "Select an option": browsers can restore the last choice on reload or Back.
-    // A ?enquiry= link (below) or a data-enquiry click then sets the choice on purpose.
+    // Always start from the default option ("Get in touch with the MOBIUS+ team"): browsers can
+    // restore the last choice on reload or Back. A ?enquiry= link (below) or a data-enquiry click
+    // then sets the choice on purpose.
     var enquiryStartEl = document.getElementById('cf-enquiry');
-    if (enquiryStartEl) enquiryStartEl.value = '';
+    if (enquiryStartEl) enquiryStartEl.selectedIndex = 0;
     // Arriving from another page, e.g. blog/...: index.html?enquiry=demo#contact
     var enquiryMatch = /[?&]enquiry=([a-z]+)(?:&|$)/.exec(window.location.search);
     if (enquiryMatch) {
@@ -1988,7 +1988,7 @@
     }
     updateSubmitText();                                   // value may already be set by ?enquiry=
     window.addEventListener('pageshow', function (e) {
-      if (e.persisted && enquiryEl) enquiryEl.value = '';  // Back/Forward from the page cache: start from the placeholder again
+      if (e.persisted && enquiryEl) enquiryEl.selectedIndex = 0;  // Back/Forward from the page cache: back to the default option
       updateSubmitText();
     });
 
@@ -2013,7 +2013,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      var required = ['cf-enquiry', 'cf-name', 'cf-email', 'cf-org', 'cf-role', 'cf-country'];
+      var required = ['cf-name', 'cf-email', 'cf-org', 'cf-role', 'cf-country'];
       var firstInvalid = null;
       required.forEach(function (id) {
         var el = document.getElementById(id);

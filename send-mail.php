@@ -31,7 +31,7 @@ $msg_failed  = 'Your enquiry could not be sent. Please try again.';
 $return_page = 'index.html';
 
 // Allowed values for "How can we help?" (the same options as the form)
-$enquiry_types = array('Request a demo', 'Request a conversation', 'Request a business value consultation', 'Connect with our experts');
+$enquiry_types = array('Get in touch with the MOBIUS+ team', 'Request a demo', 'Request a conversation', 'Request a business value consultation', 'Connect with our experts');
 
 // Maximum length of each field (characters)
 $max_len = array(

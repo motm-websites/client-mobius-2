@@ -86,9 +86,10 @@ kept) if it fails. Without JavaScript the form posts normally and the page
 shows the same messages after returning.
 
 Form fields (8): enquiry_type, name, email, organization, role, country,
-challenge, consent. Required: enquiry_type ("How can we help?": Request a
-demo / Request a conversation / Request a business value consultation /
-Connect with our experts), name, email (valid address), organization,
+challenge, consent. Required: enquiry_type ("How can we help?": Get in
+touch with the MOBIUS+ team (default) / Request a demo / Request a
+conversation / Request a business value consultation / Connect with our
+experts), name, email (valid address), organization,
 role, country and consent. Optional: challenge. The email lists the
 enquiry type first.
 
