@@ -1556,7 +1556,7 @@
             <div class="form-grid">
               <div class="fg">
                 <label for="cf-enquiry">How can we help? <span class="req" aria-hidden="true">*</span></label>
-                <select id="cf-enquiry" name="enquiry_type" required>
+                <select id="cf-enquiry" name="enquiry_type" required autocomplete="off">
                   <option value="" selected disabled>Select an option</option>
                   <option>Request a demo</option>
                   <option>Request a conversation</option>
@@ -1916,6 +1916,10 @@
       var link = e.target.closest && e.target.closest('[data-enquiry]');
       if (link && openForm(link.getAttribute('data-enquiry'), true)) e.preventDefault();
     });
+    // Always start from "Select an option": browsers can restore the last choice on reload or Back.
+    // A ?enquiry= link (below) or a data-enquiry click then sets the choice on purpose.
+    var enquiryStartEl = document.getElementById('cf-enquiry');
+    if (enquiryStartEl) enquiryStartEl.value = '';
     // Arriving from another page, e.g. blog/...: index.html?enquiry=demo#contact
     var enquiryMatch = /[?&]enquiry=([a-z]+)(?:&|$)/.exec(window.location.search);
     if (enquiryMatch) {
@@ -1983,7 +1987,10 @@
       enquiryEl.addEventListener('input', updateSubmitText);
     }
     updateSubmitText();                                   // value may already be set by ?enquiry=
-    window.addEventListener('pageshow', updateSubmitText); // value restored by the browser on Back
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && enquiryEl) enquiryEl.value = '';  // Back/Forward from the page cache: start from the placeholder again
+      updateSubmitText();
+    });
 
     // Page-load time for the server's minimum-time spam check
     var tsEl = document.getElementById('cf-ts');
