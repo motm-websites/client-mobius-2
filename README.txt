@@ -11,16 +11,23 @@ sub-folder.
   index.html                 the home page (its CSS and JavaScript are inline)
   favicon.ico                browser tab icon (16 and 32 px); browsers request
                              /favicon.ico automatically
+  robots.txt, sitemap.xml    for search engines (see section 3)
+  404.html                   "Page not found" page (CloudFront shows it for
+                             missing pages, see section 2)
   blog/                      Insights: listing page (index.html) and 3 articles,
                              one HTML file per article
   blog/_template.html        starting point for a new article (see section 4);
                              not uploaded to the live site
   assets/                    hero image (Battery-Intelligence-in-the-Cloud.webp)
-  assets/images/             logo (logo-trimmed.png); favicons (favicon-32.png,
-                             favicon-180.png = Apple touch icon, favicon-192.png,
-                             favicon-512.png), made from Mobius-Favicon.png;
+  assets/images/             logo (logo-trimmed.webp, with logo-trimmed.png as
+                             the fallback and for structured data); favicons
+                             (favicon-32.png, favicon-180.png = Apple touch icon,
+                             favicon-192.png, favicon-512.png);
                              compliance.webp is used by demo/
-  assets/new-images/         section photos (used by index.html and demo/)
+  assets/new-images/         section photos (used by index.html and demo/);
+                             data-network.jpg is the homepage's non-WebP fallback
+  assets/og/                 link-preview images (1200 x 675 JPG, under 200 KB),
+                             used only by og:image and twitter:image
   assets/blog-images/        article images (WebP; -800 versions for cards)
   assets/css/blog.css        shared styles for every blog page (colours, spacing
                              and widths are set at the top of the file)
@@ -102,7 +109,10 @@ Any other value is ignored.
 a) What to upload. Upload ONLY the site files to the S3 bucket:
 
      index.html
+     404.html
      favicon.ico
+     robots.txt
+     sitemap.xml
      blog/        (but NOT blog/_template.html)
      assets/
 
@@ -114,12 +124,15 @@ a) What to upload. Upload ONLY the site files to the S3 bucket:
    gets a short cache time, everything else a long one:
 
      aws s3 sync . s3://BUCKET --delete \
-       --exclude "*" --include "index.html" --include "blog/*" \
+       --exclude "*" --include "index.html" --include "404.html" --include "blog/*" \
        --exclude "blog/_template.html" \
        --cache-control "public, max-age=300" --content-type "text/html; charset=utf-8"
      aws s3 sync . s3://BUCKET \
        --exclude "*" --include "favicon.ico" --include "assets/*" \
        --cache-control "public, max-age=2592000"
+     aws s3 sync . s3://BUCKET \
+       --exclude "*" --include "robots.txt" --include "sitemap.xml" \
+       --cache-control "public, max-age=3600"
 
    (The first command also deletes files from the bucket that are no
    longer in this folder; check it with --dryrun first.)
@@ -132,6 +145,11 @@ b) CloudFront distribution:
      - Viewer protocol policy: Redirect HTTP to HTTPS.
      - Default root object: index.html.
      - Allowed HTTP methods: GET, HEAD.
+     - Error pages: add two custom error responses, for HTTP error codes
+       403 and 404, each with response page path /404.html and HTTP
+       response code 404 (error caching minimum TTL: 300). A private S3
+       bucket answers 403 for a missing file, so both are needed; without
+       them visitors see a bare XML error instead of 404.html.
      - Cache policy: CachingOptimized (managed). It uses the
        Cache-Control set on each file in a): HTML 5 minutes, assets 30
        days. Assets do not change name when they change, so after
@@ -179,10 +197,38 @@ d) After the first upload, open the site in a private window and check:
    https://YOUR-DOMAIN/README.txt return an error (not the file).
 
 
-3. CANONICAL URLS (every page)
-------------------------------
-Add <link rel="canonical"> with each page's live URL where the "CLIENT:"
-comment is.
+3. SEO
+------
+The site address is https://mobius-plus.com. If the final domain is
+different, replace "https://mobius-plus.com" in all of these (search the
+folder for mobius-plus.com):
+  - every page's <head>: canonical link, og:url, og:image, twitter:image
+    and the structured data (JSON-LD), in index.html, blog/index.html,
+    each article and blog/_template.html;
+  - sitemap.xml (every <loc>);
+  - robots.txt (the Sitemap line).
+
+Every live page has: a unique title and description, a canonical link,
+meta robots "index, follow", Open Graph and Twitter tags (for link
+previews), and structured data: Organization and WebSite on the
+homepage; CollectionPage (with the list of articles) and breadcrumbs on
+blog/index.html; Article and breadcrumbs on each article.
+blog/_template.html and 404.html are "noindex, nofollow"; robots.txt
+also keeps demo/ and the template out of search engines.
+
+When you add or change an article:
+  - add its address to sitemap.xml, and set <lastmod> to the date of the
+    change (YYYY-MM-DD) for every page you changed;
+  - add its card to blog/index.html (and to the homepage Insights
+    section if wanted), and add it to the list in the structured data of
+    blog/index.html (the "ItemList": copy a ListItem, give it the next
+    position number, the article's address and its title).
+
+After launch: add the site to Google Search Console (and Bing Webmaster
+Tools), submit https://mobius-plus.com/sitemap.xml, and use URL
+inspection on the homepage to request indexing. Test link previews with
+the LinkedIn Post Inspector and the structured data with Google's Rich
+Results Test.
 
 
 4. HOW TO ADD A NEW BLOG
@@ -194,12 +240,18 @@ article; everything is shared.
 1. Copy blog/_template.html and rename it, e.g. blog/my-new-article.html
    (lowercase letters, numbers and hyphens).
 
-2. Open the copy and fill in every placeholder marked "EDIT:" (title,
-   description, Open Graph tags, structured data, date, read time,
-   category, image, article body, closing call to action). Then delete
-   the line <meta name="robots" content="noindex, nofollow">; it is only
-   there so the template itself is never indexed. Add the canonical URL
-   where the "CLIENT:" comment is.
+2. Open the copy and fill in every placeholder marked "EDIT:":
+   - in <head>: the title (50-60 characters), meta description (140-160
+     characters), canonical URL, Open Graph and Twitter tags (same title,
+     description and address; the image's full address and size), the
+     structured data (JSON-LD: headline, description, images, dates, the
+     article's address and the breadcrumb) and the image preload;
+   - in the page: date, read time, category, image, article body and
+     closing call to action.
+   The article's address is https://mobius-plus.com/blog/<file name>.
+   Change <meta name="robots" content="noindex, nofollow"> to
+   content="index, follow" (noindex is only there so the template itself
+   is never indexed).
    - Write the article body with ordinary <h2>, <h3>, <p>, <ul> and <ol>
      tags. "On this page" is built automatically from the <h2>/<h3>
      headings.
@@ -213,6 +265,9 @@ article; everything is shared.
    two WebP versions: the full size (my-new-article.webp) and an 800-pixel
    wide version (my-new-article-800.webp). Set the image's width and
    height in the page to the full-size image's real size.
+   For link previews (LinkedIn, WhatsApp and others do not all show WebP),
+   also save a 1200 x 675 JPG under 200 KB as assets/og/my-new-article.jpg;
+   og:image and twitter:image point to it.
 
 4. Add a card for it in blog/index.html: copy a whole <li> ... </li> card
    block, put it FIRST in the list (the first card is shown large as the
@@ -226,6 +281,9 @@ article; everything is shared.
    Insights section of index.html (paths there start with assets/... and
    blog/... instead of ../).
 
-5. If wanted, add it to the "More insights" cards at the end of related
+5. Add its address to sitemap.xml and to the article list in the
+   structured data of blog/index.html (see section 3).
+
+6. If wanted, add it to the "More insights" cards at the end of related
    articles (copy a card from blog/index.html and change <h2 class=
    "ins-title"> to <h3 class="ins-title">).

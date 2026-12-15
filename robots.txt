@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /demo/
+Disallow: /blog/_template.html
+Sitemap: https://mobius-plus.com/sitemap.xml

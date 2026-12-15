@@ -2,9 +2,13 @@
 <!--
   NEW ARTICLE TEMPLATE
   1. Copy this file and rename it, e.g. blog/my-new-article.html (lowercase, hyphens).
-  2. Replace every placeholder marked "EDIT:" below (search the file for EDIT).
-  3. Delete the <meta name="robots" content="noindex, nofollow"> line.
-  4. Add a card for the article to blog/index.html (see README.txt, "HOW TO ADD A NEW BLOG").
+  2. Replace every placeholder marked "EDIT:" below (search the file for EDIT): title,
+     description, canonical URL, Open Graph and Twitter tags, structured data (JSON-LD),
+     image preload, date, and the article itself. The page's address is
+     https://mobius-plus.com/blog/<file name> everywhere it appears.
+  3. Change <meta name="robots" content="noindex, nofollow"> to "index, follow".
+  4. Add the article to sitemap.xml, and a card for it to blog/index.html (and the
+     homepage Insights section if wanted). See README.txt, "HOW TO ADD A NEW BLOG".
   Styles and behaviour come from ../assets/css/blog.css and ../assets/js/blog.js:
   no CSS or JavaScript changes are needed. "On this page" is built automatically
   from the H2/H3 headings in the article body.
@@ -13,41 +17,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TEMPLATE ONLY: delete the next line in your copy, so the article can be indexed -->
-  <meta name="robots" content="noindex, nofollow">
 
   <!-- EDIT: page title (about 50-60 characters) -->
   <title>Article title | MOBIUS+</title>
   <!-- EDIT: meta description (about 140-160 characters) -->
   <meta name="description" content="One or two sentences that summarise the article.">
-  <!-- CLIENT: add <link rel="canonical" href="https://YOUR-DOMAIN/blog/my-new-article.html"> with the page's absolute live URL -->
+  <!-- TEMPLATE ONLY: in your copy, change this to content="index, follow" so the article can be indexed -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- EDIT: the article's full address -->
+  <link rel="canonical" href="https://mobius-plus.com/blog/my-new-article.html">
   <meta name="theme-color" content="#0B1B33">
 
-  <!-- EDIT: Open Graph (how the link looks when shared) - same title and description as above -->
+  <!-- EDIT: Open Graph and Twitter (how the link looks when shared): same title, description and address as above -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MOBIUS+">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://mobius-plus.com/blog/my-new-article.html">
   <meta property="og:title" content="Article title | MOBIUS+">
   <meta property="og:description" content="One or two sentences that summarise the article.">
-  <meta property="og:type" content="article">
-  <!-- EDIT: image path. CLIENT: make og:image absolute (https://YOUR-DOMAIN/assets/blog-images/my-new-article.webp) once the domain is live -->
-  <meta property="og:image" content="../assets/blog-images/my-new-article.webp">
-  <!-- EDIT: the large image's real width and height in pixels -->
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
-  <!-- EDIT: image description -->
+  <!-- EDIT: the large image's full address, its real width and height in pixels, and its description -->
+  <!-- EDIT: link-preview image: a 1200 x 675 JPG (under 200 KB) in assets/og/ -->
+  <meta property="og:image" content="https://mobius-plus.com/assets/og/my-new-article.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta property="og:image:alt" content="Short description of the image">
   <!-- EDIT: publication date (YYYY-MM-DD) -->
   <meta property="article:published_time" content="2027-01-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Article title | MOBIUS+">
+  <meta name="twitter:description" content="One or two sentences that summarise the article.">
+  <meta name="twitter:image" content="https://mobius-plus.com/assets/og/my-new-article.jpg">
+  <meta name="twitter:image:alt" content="Short description of the image">
 
-  <!-- EDIT: structured data - headline (the H1), description and date -->
+  <!-- EDIT: structured data - headline (the H1), description, images, dates, the article's address (4 places) and the H1 again in the breadcrumb -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Article title",
-    "description": "One or two sentences that summarise the article.",
-    "datePublished": "2027-01-31",
-    "inLanguage": "en",
-    "author": { "@type": "Organization", "name": "Tata Elxsi" },
-    "publisher": { "@type": "Organization", "name": "MOBIUS+ by Tata Elxsi" }
+    "@graph": [
+      {
+        "@id": "https://mobius-plus.com/blog/my-new-article.html#article",
+        "@type": "Article",
+        "author": {
+          "@type": "Organization",
+          "name": "Tata Elxsi",
+          "url": "https://www.tataelxsi.com/"
+        },
+        "dateModified": "2027-01-31",
+        "datePublished": "2027-01-31",
+        "description": "One or two sentences that summarise the article.",
+        "headline": "Article title",
+        "image": [
+          "https://mobius-plus.com/assets/blog-images/my-new-article.webp",
+          "https://mobius-plus.com/assets/blog-images/my-new-article-800.webp"
+        ],
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://mobius-plus.com/blog/my-new-article.html",
+          "@type": "WebPage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "logo": {
+            "@type": "ImageObject",
+            "height": 185,
+            "url": "https://mobius-plus.com/assets/images/logo-trimmed.png",
+            "width": 676
+          },
+          "name": "MOBIUS+ by Tata Elxsi"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "item": "https://mobius-plus.com/",
+            "name": "Home",
+            "position": 1
+          },
+          {
+            "@type": "ListItem",
+            "item": "https://mobius-plus.com/blog/index.html",
+            "name": "Insights",
+            "position": 2
+          },
+          {
+            "@type": "ListItem",
+            "item": "https://mobius-plus.com/blog/my-new-article.html",
+            "name": "Article title",
+            "position": 3
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -57,6 +119,8 @@
   <link rel="apple-touch-icon" href="../assets/images/favicon-180.png">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/manrope-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin.woff2" crossorigin>
+  <!-- EDIT: the article image file names (loads the top image early) -->
+  <link rel="preload" as="image" href="../assets/blog-images/my-new-article-800.webp" imagesrcset="../assets/blog-images/my-new-article-800.webp 800w, ../assets/blog-images/my-new-article.webp 1920w" imagesizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 1064px" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/blog.css">
   <script src="../assets/js/blog.js" defer></script>
 </head>
@@ -65,7 +129,7 @@
 <nav id="nav" aria-label="Primary">
   <div class="nav-inner">
     <a href="../index.html" class="nav-logo" aria-label="MOBIUS+ Home">
-      <img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
+      <picture class="logo-pic"><source srcset="../assets/images/logo-trimmed.webp" type="image/webp"><img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager"></picture>
     </a>
 
     <ul class="nav-links" role="list">
@@ -259,7 +323,7 @@
 
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
+        <picture class="logo-pic"><source srcset="../assets/images/logo-trimmed.webp" type="image/webp"><img src="../assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy"></picture>
         <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
         <p class="footer-line">Know the battery. Understand the risk. Unlock its economic value.</p>
       </div>

@@ -5,11 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Battery Intelligence for Insurers, OEMs &amp; Financiers | MOBIUS+</title>
   <meta name="description" content="Connect battery identity, condition and lifecycle intelligence to support insurance risk, OEM warranty economics, financing and asset value decisions.">
-  <!-- CLIENT: add <link rel="canonical" href="https://YOUR-DOMAIN/"> with the page's absolute live URL -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mobius-plus.com/">
   <meta name="theme-color" content="#0B1B33">
+  <!-- Open Graph and Twitter: how the page looks when shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MOBIUS+">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://mobius-plus.com/">
   <meta property="og:title" content="Battery Intelligence for Insurers, OEMs &amp; Financiers | MOBIUS+">
   <meta property="og:description" content="Connect battery identity, condition and lifecycle intelligence to support insurance risk, OEM warranty economics, financing and asset value decisions.">
-  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mobius-plus.com/assets/og/battery-intelligence-in-the-cloud.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Open electric vehicle battery pack with glowing cells, linked by streams of light to a cloud">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Battery Intelligence for Insurers, OEMs &amp; Financiers | MOBIUS+">
+  <meta name="twitter:description" content="Connect battery identity, condition and lifecycle intelligence to support insurance risk, OEM warranty economics, financing and asset value decisions.">
+  <meta name="twitter:image" content="https://mobius-plus.com/assets/og/battery-intelligence-in-the-cloud.jpg">
+  <meta name="twitter:image:alt" content="Open electric vehicle battery pack with glowing cells, linked by streams of light to a cloud">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@id": "https://mobius-plus.com/#organization",
+        "@type": "Organization",
+        "logo": {
+          "@type": "ImageObject",
+          "height": 185,
+          "url": "https://mobius-plus.com/assets/images/logo-trimmed.png",
+          "width": 676
+        },
+        "name": "MOBIUS+",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Tata Elxsi",
+          "url": "https://www.tataelxsi.com/"
+        },
+        "url": "https://mobius-plus.com/"
+      },
+      {
+        "@id": "https://mobius-plus.com/#website",
+        "@type": "WebSite",
+        "inLanguage": "en",
+        "name": "MOBIUS+",
+        "publisher": {
+          "@id": "https://mobius-plus.com/#organization"
+        },
+        "url": "https://mobius-plus.com/"
+      }
+    ]
+  }
+  </script>
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -714,6 +762,8 @@
     .form-fallback[hidden] { display: none; }
     .form-fallback p { margin: 0; flex: 1 1 260px; }
     .form-fallback a { color: var(--blue-ink); font-weight: 600; overflow-wrap: anywhere; }
+    #consultation-form .form-noscript { margin: 0 0 1.25rem; padding: 0.85rem 1rem; border-radius: 12px; background: #F1F6FB; font-size: 0.9375rem; line-height: 1.5; color: var(--navy); }
+    .form-noscript a { color: var(--blue-ink); font-weight: 600; overflow-wrap: anywhere; }
 
     /* Small copy buttons ("Copy email", "Copy enquiry") with a "Copied" confirmation */
     .copy-btn {
@@ -842,6 +892,8 @@
     /* Logo: fixed height, natural width, never distorted */
     #nav .nav-logo { display: flex; align-items: center; flex-shrink: 0; line-height: 0; text-decoration: none; border-radius: 6px; }
     #nav .nav-logo img { display: block; height: 44px; width: auto; max-width: none; object-fit: contain; flex-shrink: 0; }
+    /* The logo is a <picture> (WebP, PNG fallback); display: contents keeps the layout exactly as a plain <img> */
+    .logo-pic { display: contents; }
 
     #nav .nav-links {
       display: flex;
@@ -968,7 +1020,7 @@
 
   <div class="nav-inner">
     <a href="index.html" class="nav-logo" aria-label="MOBIUS+ Home">
-      <img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager">
+      <picture class="logo-pic"><source srcset="assets/images/logo-trimmed.webp" type="image/webp"><img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="eager"></picture>
     </a>
 
     <ul class="nav-links" role="list">
@@ -1425,7 +1477,7 @@
           <span class="te-badge"><span class="te-dot" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span>A Tata Elxsi Product</span>
         </div>
         <div class="about-media reveal">
-          <picture><source type="image/webp" srcset="assets/new-images/data-network-800.webp 800w, assets/new-images/data-network.webp 1600w" sizes="(max-width: 1023px) 100vw, 580px"><img src="assets/new-images/data-network.png" width="1600" height="900" alt="Illustration of a battery at the centre, linked to a factory, a charging electric car, a service garage and a finance desk" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/webp" srcset="assets/new-images/data-network-800.webp 800w, assets/new-images/data-network.webp 1600w" sizes="(max-width: 1023px) 100vw, 580px"><img src="assets/new-images/data-network.jpg" width="1600" height="900" alt="Illustration of a battery at the centre, linked to a factory, a charging electric car, a service garage and a finance desk" loading="lazy" decoding="async"></picture>
           <span class="glass-tag glass-tag-1" aria-hidden="true"><svg class="ic"><use href="#i-cpu"/></svg>Intelligence by design</span>
           <span class="glass-tag glass-tag-2" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg>Trust by design</span>
         </div>
@@ -1442,8 +1494,8 @@
           <svg class="orbit-lines" aria-hidden="true" focusable="false"></svg>
           <div class="orbit-hub" aria-hidden="true">
             <!-- CLIENT: stand-in logo. When the MOBIUS+ team sends assets/images/mobius-logo-platform.svg (or .png),
-                 change src to that file and width/height to its size. -->
-            <img class="orbit-logo" src="assets/images/logo-trimmed.png" alt="MOBIUS+" width="676" height="185" loading="lazy" decoding="async">
+                 change the img src to that file, its width/height to its size, and delete the <source> line. -->
+            <picture class="logo-pic"><source srcset="assets/images/logo-trimmed.webp" type="image/webp"><img class="orbit-logo" src="assets/images/logo-trimmed.png" alt="MOBIUS+" width="676" height="185" loading="lazy" decoding="async"></picture>
           </div>
           <div class="orbit-card oc-l1 reveal"><span class="oc-icon" aria-hidden="true"><svg class="ic"><use href="#i-code"/></svg></span><h4>API-first</h4><p>Seamless integration through reusable APIs.</p></div>
           <div class="orbit-card oc-l2 reveal"><span class="oc-icon" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span><h4>Secure by design</h4><p>Designed for encryption and controlled access.</p></div>
@@ -1576,6 +1628,7 @@
           <!-- The form opens the visitor's email app with the enquiry ready to send (mailto:); nothing is sent by the website.
                CLIENT: enquiries go to products@tataelxsi.co.in (TO_EMAIL in the contact form script, and the "Email us" panel). -->
           <form id="consultation-form" novalidate>
+            <noscript><p class="form-noscript">Please email us at <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a></p></noscript>
             <div class="form-grid">
               <div class="fg">
                 <label for="cf-enquiry">How can we help? <span class="req" aria-hidden="true">*</span></label>
@@ -2317,7 +2370,7 @@
 
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy">
+        <picture class="logo-pic"><source srcset="assets/images/logo-trimmed.webp" type="image/webp"><img src="assets/images/logo-trimmed.png" alt="MOBIUS+ – A Tata Elxsi Product" width="676" height="185" loading="lazy"></picture>
         <p class="footer-tag">MOBIUS+ — A Tata Elxsi Product.</p>
         <p class="footer-line">Know the battery. Understand the risk. Unlock its economic value.</p>
       </div>
