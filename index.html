@@ -12,6 +12,9 @@
   <meta property="og:type" content="website">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon-180.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/Battery-Intelligence-in-the-Cloud.webp" type="image/webp" fetchpriority="high">
@@ -697,37 +700,52 @@
     }
     .form-submit:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 16px 34px rgba(0, 107, 176, 0.34); }
     .form-submit:hover::after { transform: translateX(3px); }
-    .form-submit[disabled] { cursor: wait; transform: none; opacity: 0.85; box-shadow: none; }
-    .form-submit[disabled]::after {
-      -webkit-mask: none; mask: none; background: none; width: 16px; height: 16px; border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Business challenge: live character counter (the field is limited to 1,000 characters) */
+    .char-count { margin: 0; align-self: flex-end; font-size: 0.75rem; color: #64748B; font-variant-numeric: tabular-nums; }
 
     .form-status { margin-top: 1rem; font-size: 0.875rem; line-height: 1.5; outline: none; }
     .form-status:empty { display: none; }
     .form-status.error { padding: 0.85rem 1rem; border-radius: 12px; background: #FFF5F4; color: #8E2A1F; border: 1px solid rgba(192, 57, 43, 0.25); }
-    .form-status.success { padding: 1rem 1.1rem; border-radius: 12px; background: rgba(155, 209, 23, 0.14); color: var(--navy); }
-    /* Honeypot field: off-screen, never seen or filled by people */
-    .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-    /* Result messages after a post without JavaScript (send-mail.php redirects to #form-sent / #form-error) */
-    .form-result { display: none; margin: 0 0 1rem; }
-    .no-js .form-result:target { display: block; }
+    .form-status.success { padding: 1rem 1.1rem; border-radius: 12px; background: rgba(155, 209, 23, 0.14); color: var(--navy); font-weight: 600; }
 
-    /* Thank-you state: the form gives way to a centred success panel */
-    .form-box.is-sent { display: flex; align-items: center; justify-content: center; }
-    .form-box.is-sent .form-title, .form-box.is-sent form > :not(#form-status) { display: none; }
-    .form-box.is-sent form { width: 100%; max-width: 420px; }
-    .form-box.is-sent .form-status.success {
-      margin: 0; padding: 0; background: none; text-align: center; font-size: 1.0625rem; line-height: 1.6; color: var(--navy);
-      animation: sentIn 0.6s var(--ease) both;
+    /* After submit: fallback if the email app did not open (the form keeps its data) */
+    .form-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-top: 0.85rem; font-size: 0.875rem; line-height: 1.5; color: #334155; }
+    .form-fallback[hidden] { display: none; }
+    .form-fallback p { margin: 0; flex: 1 1 260px; }
+    .form-fallback a { color: var(--blue-ink); font-weight: 600; overflow-wrap: anywhere; }
+
+    /* Small copy buttons ("Copy email", "Copy enquiry") with a "Copied" confirmation */
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; height: 36px; padding: 0 0.95rem; border: 0; border-radius: 999px; cursor: pointer;
+      font: 600 0.8125rem/1 var(--font-body); color: var(--navy); background: #fff; box-shadow: inset 0 0 0 1.5px #CBD5E1;
+      transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .form-box.is-sent .form-status.success::before {
-      content: ''; display: block; width: 72px; height: 72px; margin: 0 auto 1.5rem; border-radius: 50%;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8.5'/%3E%3C/svg%3E") center / 34px no-repeat, linear-gradient(135deg, #9BD117, #0083D7);
-      box-shadow: 0 14px 34px rgba(0, 131, 215, 0.28);
+    .copy-btn:hover { box-shadow: inset 0 0 0 1.5px #0E7C7B; color: #0E7C7B; }
+    .copy-btn:focus-visible { outline: 3px solid #0083D7; outline-offset: 2px; }
+    .copy-btn svg { width: 15px; height: 15px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .copy-done { font-size: 0.8125rem; font-weight: 600; color: #0E7C7B; }
+    .copy-done:empty { display: none; }
+
+    /* "Email us" card in the navy panel, left of the form */
+    .contact-email {
+      margin-top: 2rem; padding: 1.25rem 1.35rem; border-radius: 16px; max-width: 420px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-left: 3px solid #00B5DF;
     }
-    @keyframes sentIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .contact-email-title { margin: 0 0 0.7rem; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: #7CCBC6; }
+    .contact-email-link {
+      display: inline-flex; align-items: center; gap: 0.65rem; color: #fff; font: 600 1.0625rem/1.35 var(--font-body);
+      text-decoration: none; overflow-wrap: anywhere; border-radius: 6px;
+    }
+    .contact-email-link svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: #7CCBC6; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-email-link span { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+    .contact-email-link:hover span { text-decoration-color: #7CCBC6; }
+    .contact-email-link:focus-visible { outline: 3px solid #9BD117; outline-offset: 4px; }
+    .contact-email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+    .contact-email .copy-btn { color: #fff; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+    .contact-email .copy-btn:hover { color: var(--navy); background: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+    .contact-email .copy-btn:focus-visible { outline-color: #9BD117; }
+    .contact-email .copy-done { color: #9BD117; }
 
     @media (max-width: 1023px) { .contact-section { padding: 88px 0; } }
     @media (max-width: 1100px) {
@@ -752,7 +770,7 @@
     @media (prefers-reduced-motion: reduce) {
       .cc-pulse { display: none; }
       .js .contact-panel h2 span { opacity: 1; transform: none; transition: none; }
-      .form-box.is-pulse, .form-box.is-sent .form-status.success { animation: none; }
+      .form-box.is-pulse { animation: none; }
     }
   </style>
 </head>
@@ -1537,22 +1555,27 @@
             <p class="eyebrow">Build with MOBIUS+</p>
             <h2 id="h-contact"><span>Understand the battery.</span> <span>Understand the risk.</span> <span class="hl-dark">Unlock the value.</span></h2>
             <a href="#contact" class="btn btn-contact" data-enquiry="experts">Connect with our experts<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <!-- CLIENT: enquiry address. To change it, update it here (link, text and data-copy) and TO_EMAIL in the contact form script. -->
+            <div class="contact-email">
+              <h3 class="contact-email-title">Email us</h3>
+              <a class="contact-email-link" href="mailto:products@tataelxsi.co.in?subject=MOBIUS%2B%20enquiry">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+                <span>products@tataelxsi.co.in</span>
+              </a>
+              <div class="contact-email-actions">
+                <button type="button" class="copy-btn" data-copy="products@tataelxsi.co.in"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copy email</button>
+                <span class="copy-done" role="status"></span>
+              </div>
+            </div>
           </div>
           <p class="contact-product">A Tata Elxsi Product</p>
         </div>
 
         <div class="form-box">
           <h3 class="form-title">Contact us</h3>
-          <!-- Form is handled by send-mail.php. CLIENT: set the email addresses at the top of send-mail.php. -->
-          <p id="form-sent" class="form-status success form-result">Our team will review your requirements and contact you to discuss the appropriate next step.</p>
-          <p id="form-error" class="form-status error form-result">Your enquiry could not be sent. Please try again.</p>
-          <form id="consultation-form" action="send-mail.php" method="post" novalidate>
-            <!-- Spam protection: honeypot (left empty by people) and page-load time, both checked by send-mail.php -->
-            <div class="hp-field" aria-hidden="true">
-              <label for="cf-website">Website</label>
-              <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-            <input type="hidden" id="cf-ts" name="form_ts" value="">
+          <!-- The form opens the visitor's email app with the enquiry ready to send (mailto:); nothing is sent by the website.
+               CLIENT: enquiries go to products@tataelxsi.co.in (TO_EMAIL in the contact form script, and the "Email us" panel). -->
+          <form id="consultation-form" novalidate>
             <div class="form-grid">
               <div class="fg">
                 <label for="cf-enquiry">How can we help? <span class="req" aria-hidden="true">*</span></label>
@@ -1586,7 +1609,8 @@
               </div>
               <div class="fg fg-full">
                 <label for="cf-challenge">Business challenge</label>
-                <textarea id="cf-challenge" name="challenge" rows="4"></textarea>
+                <textarea id="cf-challenge" name="challenge" rows="4" maxlength="1000" aria-describedby="cf-challenge-count"></textarea>
+                <p class="char-count" id="cf-challenge-count">0 / 1,000</p>
               </div>
             </div>
             <p class="privacy" id="cf-privacy">We use the information you submit only to respond to your enquiry. For details of how your personal data is handled, please read our <a href="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a>.</p>
@@ -1597,6 +1621,11 @@
             <p class="sr-only">Fields marked with an asterisk are required.</p>
             <button type="submit" class="btn btn-primary form-submit">Get in touch with the MOBIUS+ team</button>
             <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+            <div id="form-fallback" class="form-fallback" hidden>
+              <p>If your email app did not open, email us at <a id="form-fallback-link" href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a></p>
+              <button type="button" class="copy-btn" id="copy-enquiry"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copy enquiry</button>
+              <span class="copy-done" role="status"></span>
+            </div>
           </form>
         </div>
       </div>
@@ -1934,21 +1963,6 @@
       window.addEventListener('load', function () { openForm(enquiryKey, false); });
     }
 
-    // ---- Thank-you state: when the form script reports success, show the centred success panel ----
-    (function () {
-      var status = document.getElementById('form-status');
-      var box = status && status.closest('.form-box');
-      if (!status || !box || !('MutationObserver' in window)) return;
-      new MutationObserver(function () {
-        var sent = status.classList.contains('success') && status.textContent.trim() !== '';
-        if (sent && !box.classList.contains('is-sent')) {
-          box.style.minHeight = box.offsetHeight + 'px';   // keep the card the same size, so the page does not jump
-          box.classList.add('is-sent');
-          status.focus({ preventScroll: true });
-        }
-      }).observe(status, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
-    })();
-
     // ---- Reveal on scroll ----
     var reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && !reduceMotion) {
@@ -1962,7 +1976,7 @@
   })();
 </script>
 
-<!-- Contact form: front-end validation, then sent to send-mail.php (same folder) -->
+<!-- Contact form: front-end validation, then opens the visitor's email app (mailto:) with the enquiry ready to send. Nothing is sent by the website. -->
 <script>
   (function () {
     'use strict';
@@ -1971,16 +1985,24 @@
     var statusEl = document.getElementById('form-status');
     if (!form || !statusEl) return;
 
-    var SUCCESS_TEXT = 'Our team will review your requirements and contact you to discuss the appropriate next step.';
-    var ERROR_TEXT = 'Your enquiry could not be sent. Please try again.';
+    // CLIENT: enquiries go to this address (also change it in the "Email us" panel beside the form)
+    var TO_EMAIL = 'products@tataelxsi.co.in';
+    var SUBJECT_PREFIX = 'MOBIUS+ enquiry';
+    var MAX_LINK = 1800;   // keep the whole mailto: link short enough for every email app and browser
+    var OPENED_TEXT = 'Your email app should now open with your enquiry. Please press Send to complete it.';
+    var INVALID_TEXT = 'Please complete all required fields, use a valid work email and confirm your consent.';
+
     var submitBtn = form.querySelector('.form-submit');
+    var fallbackEl = document.getElementById('form-fallback');
+    var fallbackLink = document.getElementById('form-fallback-link');
+    var copyEnquiryBtn = document.getElementById('copy-enquiry');
+    var lastEnquiryText = '';
 
     // Submit button text follows the "How can we help?" choice (the default is also in the HTML, for no-JS)
     var DEFAULT_SUBMIT_TEXT = 'Get in touch with the MOBIUS+ team';
     var enquiryEl = document.getElementById('cf-enquiry');
     function updateSubmitText() {
-      if (!submitBtn || submitBtn.disabled) return;
-      submitBtn.textContent = (enquiryEl && enquiryEl.value) || DEFAULT_SUBMIT_TEXT;
+      if (submitBtn) submitBtn.textContent = (enquiryEl && enquiryEl.value) || DEFAULT_SUBMIT_TEXT;
     }
     if (enquiryEl) {
       enquiryEl.addEventListener('change', updateSubmitText);
@@ -1992,22 +2014,100 @@
       updateSubmitText();
     });
 
-    // Page-load time for the server's minimum-time spam check
-    var tsEl = document.getElementById('cf-ts');
-    if (tsEl) tsEl.value = String(Date.now());
+    // Business challenge: live character counter (maxlength 1,000)
+    var challengeEl = document.getElementById('cf-challenge');
+    var countEl = document.getElementById('cf-challenge-count');
+    var CHALLENGE_MAX = challengeEl && challengeEl.maxLength > 0 ? challengeEl.maxLength : 1000;
+    function updateCount() {
+      if (challengeEl && countEl) countEl.textContent = challengeEl.value.length.toLocaleString('en') + ' / ' + CHALLENGE_MAX.toLocaleString('en');
+    }
+    if (challengeEl) challengeEl.addEventListener('input', updateCount);
+    updateCount();
 
     function showStatus(kind, text) {
       statusEl.className = 'form-status ' + kind;
       statusEl.textContent = text;
     }
 
-    // Returning from send-mail.php after a normal (non-fetch) post: ?sent=1 or ?error=1
-    var query = window.location.search;
-    if (/[?&](sent|error)=1(&|$)/.test(query)) {
-      var wasSent = /[?&]sent=1(&|$)/.test(query);
-      if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + '#contact');
-      showStatus(wasSent ? 'success' : 'error', wasSent ? SUCCESS_TEXT : ERROR_TEXT);
-      (form.closest('.form-box') || form).scrollIntoView({ block: 'center' });
+    // ---- Copy to clipboard, with a short "Copied" confirmation next to the button ----
+    function copyText(text, btn) {
+      var doneEl = btn && btn.parentNode.querySelector('.copy-done');
+      function done() {
+        if (!doneEl) return;
+        doneEl.textContent = 'Copied';
+        clearTimeout(doneEl.copyTimer);
+        doneEl.copyTimer = setTimeout(function () { doneEl.textContent = ''; }, 2500);
+      }
+      function legacyCopy() {   // older browsers, and pages opened without HTTPS
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        if (btn) btn.focus({ preventScroll: true });
+        if (ok) done();
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacyCopy);
+      else legacyCopy();
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () { copyText(btn.getAttribute('data-copy'), btn); });
+    });
+    if (copyEnquiryBtn) copyEnquiryBtn.addEventListener('click', function () { if (lastEnquiryText) copyText(lastEnquiryText, copyEnquiryBtn); });
+
+    // ---- The enquiry as an email ----
+    function fieldValue(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+    function readEnquiry() {
+      return {
+        type: (enquiryEl && enquiryEl.value) || DEFAULT_SUBMIT_TEXT,
+        name: fieldValue('cf-name'),
+        email: fieldValue('cf-email'),
+        org: fieldValue('cf-org'),
+        role: fieldValue('cf-role'),
+        country: fieldValue('cf-country'),
+        challenge: fieldValue('cf-challenge').slice(0, CHALLENGE_MAX)
+      };
+    }
+    function subjectOf(f) { return SUBJECT_PREFIX + ': ' + f.type; }
+    function bodyOf(f, nl) {
+      return [
+        'Enquiry type: ' + f.type,
+        'Name: ' + f.name,
+        'Work email: ' + f.email,
+        'Organization: ' + f.org,
+        'Role: ' + f.role,
+        'Country: ' + f.country,
+        'Business challenge: ' + f.challenge.replace(/\r\n|\r|\n/g, nl),
+        'Privacy consent: Yes'
+      ].join(nl);
+    }
+    function mailtoOf(f) {
+      return 'mailto:' + TO_EMAIL + '?subject=' + encodeURIComponent(subjectOf(f)) + '&body=' + encodeURIComponent(bodyOf(f, '\r\n'));
+    }
+    // Shorten text to n characters (whole characters, so emoji and Hindi stay intact), marking the cut with "…"
+    function cut(text, n) { var chars = Array.from(text); return chars.length > n ? chars.slice(0, n).join('') + '…' : text; }
+    // Keep the link under MAX_LINK: shorten Business challenge first, then other long fields if still needed.
+    // The "Copy enquiry" button always copies the full text.
+    function fittedMailto(f) {
+      var t = Object.assign({}, f);
+      var link = mailtoOf(t);
+      ['challenge', 'org', 'role', 'country', 'name'].some(function (key) {
+        if (link.length <= MAX_LINK) return true;
+        var full = f[key], lo = 0, hi = Array.from(full).length;
+        while (lo < hi) {
+          var mid = Math.ceil((lo + hi) / 2);
+          t[key] = cut(full, mid);
+          if (mailtoOf(t).length <= MAX_LINK) lo = mid; else hi = mid - 1;
+        }
+        t[key] = cut(full, lo);
+        link = mailtoOf(t);
+        return link.length <= MAX_LINK;
+      });
+      return link;
     }
 
     form.addEventListener('submit', function (e) {
@@ -2025,44 +2125,20 @@
       if (!consentEl.checked && !firstInvalid) firstInvalid = consentEl;
 
       if (firstInvalid) {
-        statusEl.className = 'form-status error';
-        statusEl.textContent = 'Please complete all required fields, use a valid work email and confirm your consent.';
+        if (fallbackEl) fallbackEl.hidden = true;
+        showStatus('error', INVALID_TEXT);
         firstInvalid.focus();
         return;
       }
 
-      // Browsers without fetch/FormData: post the form normally (send-mail.php redirects back)
-      if (!window.fetch || !window.FormData) { form.submit(); return; }
-
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
-      statusEl.className = 'form-status';
-      statusEl.textContent = '';
-
-      fetch('send-mail.php', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          return res.ok && data && data.ok === true;
-        });
-      })
-      .then(function (ok) {
-        if (ok) {
-          showStatus('success', SUCCESS_TEXT);   // shows the thank-you panel
-          form.reset();
-          if (tsEl) tsEl.value = String(Date.now());
-        } else {
-          showStatus('error', ERROR_TEXT);       // entered data is kept
-        }
-      })
-      .catch(function () {
-        showStatus('error', ERROR_TEXT);
-      })
-      .then(function () {
-        if (submitBtn) { submitBtn.disabled = false; updateSubmitText(); }   // after success the form is reset, so this shows the default
-      });
+      var enquiry = readEnquiry();
+      var link = fittedMailto(enquiry);
+      lastEnquiryText = 'To: ' + TO_EMAIL + '\n' + 'Subject: ' + subjectOf(enquiry) + '\n\n' + bodyOf(enquiry, '\n');
+      if (fallbackLink) fallbackLink.href = link;   // the address link in the fallback line opens the same email
+      showStatus('success', OPENED_TEXT);
+      if (fallbackEl) fallbackEl.hidden = false;
+      // The form keeps its data, in case the visitor needs to try again
+      window.location.href = link;
     });
   })();
 </script>
