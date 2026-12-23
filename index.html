@@ -66,6 +66,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/Battery-Intelligence-in-the-Cloud.webp" type="image/webp" fetchpriority="high">
+  <script src="assets/js/analytics.js" defer></script>
 
   <style>
     /* ============ Fonts (self-hosted, SIL OFL 1.1 - see assets/fonts/LICENSES) ============ */
@@ -1627,7 +1628,7 @@
           <h3 class="form-title">Contact us</h3>
           <!-- The form opens the visitor's email app with the enquiry ready to send (mailto:); nothing is sent by the website.
                CLIENT: enquiries go to products@tataelxsi.co.in (TO_EMAIL in the contact form script, and the "Email us" panel). -->
-          <form id="consultation-form" novalidate>
+          <form id="consultation-form" novalidate data-clarity-mask="true">
             <noscript><p class="form-noscript">Please email us at <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a></p></noscript>
             <div class="form-grid">
               <div class="fg">
@@ -2411,7 +2412,7 @@
     <div class="footer-bottom">
       <div class="footer-legal">
         <p>© 2026 Tata Elxsi. All rights reserved.</p>
-        <p class="footer-policies"><a href="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" target="_blank" rel="noopener" aria-label="Cookie Policy (PDF, opens in a new tab)">Cookie Policy</a></p>
+        <p class="footer-policies"><a href="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener" aria-label="Privacy Policy (PDF, opens in a new tab)">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" data-asset="assets/legal/Tata-Elxsi-Cookie-Policy.pdf" target="_blank" rel="noopener" aria-label="Cookie Policy (PDF, opens in a new tab)">Cookie Policy</a><span class="footer-cookie" hidden><span class="footer-sep" aria-hidden="true">|</span><button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie settings</button></span></p>
       </div>
       <div class="footer-bottom-links">
         <button type="button" class="footer-top-btn" data-back-to-top>Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>

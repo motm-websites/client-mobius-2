@@ -3,9 +3,10 @@ MOBIUS+ landing page - self-contained static site
 
 The site is plain HTML, CSS and JavaScript with no server-side code, so it
 can be hosted on AWS S3 + CloudFront (section 2) or any static host, or
-opened directly from disk. The live pages (index.html and blog/) have no
-external dependencies: no CDNs, web font services, analytics, build steps
-or third-party APIs. All paths are relative, so the site also works from a
+opened directly from disk. The live pages (index.html and blog/) have one
+external service, Microsoft Clarity analytics (section 5), which runs only
+within the visitor's cookie choice; otherwise there are no CDNs, web font
+services, build steps or third-party APIs. All paths are relative, so the site also works from a
 sub-folder.
 
   index.html                 the home page (its CSS and JavaScript are inline)
@@ -33,6 +34,8 @@ sub-folder.
                              and widths are set at the top of the file)
   assets/js/blog.js          shared behaviour for every blog page (reading progress,
                              "On this page", category filters)
+  assets/js/analytics.js     Microsoft Clarity and the cookie consent banner, on
+                             every page (see section 5)
   assets/fonts/              Manrope and Inter (WOFF2, latin + latin-ext)
   assets/fonts/LICENSES/     SIL Open Font License 1.1 for both fonts
   assets/legal/              Tata Elxsi Privacy Policy and Cookie Policy (PDF);
@@ -173,7 +176,7 @@ c) Security headers. In CloudFront > Policies > Response headers, create a
      Frame-Options:              DENY
      Referrer-Policy:            strict-origin-when-cross-origin
      Content-Security-Policy:
-       default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+       default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.clarity.ms https://*.clarity.ms; font-src 'self'; connect-src 'self' https://www.clarity.ms https://*.clarity.ms; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
    Custom headers section:
      Permissions-Policy:
@@ -189,7 +192,8 @@ c) Security headers. In CloudFront > Policies > Response headers, create a
 
    Why 'unsafe-inline': index.html keeps its CSS and JavaScript inline
    (the blog pages use only the shared files in assets/). data: is needed
-   for the small SVG icons written into the CSS.
+   for the small SVG icons written into the CSS. The clarity.ms entries
+   let Microsoft Clarity load its script and send its data (section 5).
 
 d) After the first upload, open the site in a private window and check:
    the homepage and a blog page load, the favicon shows in the tab, the
@@ -233,12 +237,16 @@ Results Test.
 
 4. HOW TO ADD A NEW BLOG
 ------------------------
-Every blog page uses the same two files, assets/css/blog.css and
-assets/js/blog.js. No CSS or JavaScript changes are needed to add an
-article; everything is shared.
+Every blog page uses the same three files, assets/css/blog.css,
+assets/js/blog.js and assets/js/analytics.js (Clarity and the cookie
+banner). No CSS or JavaScript changes are needed to add an article;
+everything is shared.
 
 1. Copy blog/_template.html and rename it, e.g. blog/my-new-article.html
-   (lowercase letters, numbers and hyphens).
+   (lowercase letters, numbers and hyphens). The template already loads
+   ../assets/js/analytics.js in <head> and has the "Cookie settings" link
+   in the footer; keep both, so the article has analytics and the cookie
+   banner like every other page.
 
 2. Open the copy and fill in every placeholder marked "EDIT:":
    - in <head>: the title (50-60 characters), meta description (140-160
@@ -287,3 +295,43 @@ article; everything is shared.
 6. If wanted, add it to the "More insights" cards at the end of related
    articles (copy a card from blog/index.html and change <h2 class=
    "ins-title"> to <h3 class="ins-title">).
+
+
+5. MICROSOFT CLARITY (analytics and cookie consent)
+---------------------------------------------------
+Every page loads assets/js/analytics.js, which contains the Microsoft
+Clarity tracking code and the cookie consent banner.
+
+- Project ID: set in assets/js/analytics.js, on the line marked
+  "CLIENT: Microsoft Clarity Project ID" (currently zxkqbdsn2w). To use
+  another Clarity project, change it there; nothing else needs changing.
+
+- In the Clarity dashboard (clarity.microsoft.com > the project >
+  Settings):
+    - turn ON Consent Mode, so Clarity sets no cookies until the visitor
+      clicks Accept;
+    - set Masking to Strict or Balanced, so Clarity does not record what
+      visitors type or see in sensitive fields. The contact form also has
+      data-clarity-mask="true", so its fields are always masked.
+
+- The banner shows on a visitor's first visit, at the bottom of the
+  screen (it moves to the top of the screen while it would otherwise
+  cover the contact form's submit button). "Accept" and "Reject" send Clarity's consent
+  signal:
+    Accept: window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "granted" })
+    Reject: window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" })
+  The choice is saved in the browser (localStorage, key
+  "mobius-cookie-consent") and sent again on every page load, so the
+  banner does not show again. "Cookie settings" in the footer reopens it.
+  With Consent Mode on, tracking is full (with Clarity cookies) only after
+  Accept; before a choice, or after Reject, Clarity runs without cookies.
+  While Consent Mode is off, Clarity sets its cookies (_clck, _clsk) and a
+  Bing pixel (c.bing.com) on the first page view, before any choice.
+
+- Tata Elxsi's legal team may want to mention Microsoft Clarity (what it
+  collects, its cookies and the Accept/Reject choice) in the Cookie
+  Policy, assets/legal/Tata-Elxsi-Cookie-Policy.pdf.
+
+- CloudFront: the Content-Security-Policy in section 2 c) already allows
+  https://www.clarity.ms and https://*.clarity.ms. If Clarity stops
+  recording after a CSP change, check that these entries are still there.
