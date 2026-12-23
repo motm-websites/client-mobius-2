@@ -4,10 +4,10 @@ MOBIUS+ landing page - self-contained static site
 The site is plain HTML, CSS and JavaScript with no server-side code, so it
 can be hosted on AWS S3 + CloudFront (section 2) or any static host, or
 opened directly from disk. The live pages (index.html and blog/) have one
-external service, Microsoft Clarity analytics (section 5), which runs only
-within the visitor's cookie choice; otherwise there are no CDNs, web font
-services, build steps or third-party APIs. All paths are relative, so the site also works from a
-sub-folder.
+external service, Microsoft Clarity analytics (section 5), which loads only
+after the visitor accepts cookies; otherwise there are no CDNs, web font
+services, build steps or third-party APIs. All paths are relative, so the
+site also works from a sub-folder.
 
   index.html                 the home page (its CSS and JavaScript are inline)
   favicon.ico                browser tab icon (16 and 32 px); browsers request
@@ -300,7 +300,13 @@ everything is shared.
 5. MICROSOFT CLARITY (analytics and cookie consent)
 ---------------------------------------------------
 Every page loads assets/js/analytics.js, which contains the Microsoft
-Clarity tracking code and the cookie consent banner.
+Clarity tracking code and the cookie consent banner. Clarity itself is
+loaded ONLY after consent: when the visitor clicks Accept, or on later
+pages once they have accepted. With no choice yet, or after Reject, the
+Clarity script is never loaded, so visitors get no requests to clarity.ms
+or bing.com and no Clarity cookies. Clarity data (recordings, heatmaps,
+visitor counts) therefore covers only visitors who click Accept; it will
+show fewer visits than the real traffic.
 
 - Project ID: set in assets/js/analytics.js, on the line marked
   "CLIENT: Microsoft Clarity Project ID" (currently zxkqbdsn2w). To use
@@ -308,28 +314,26 @@ Clarity tracking code and the cookie consent banner.
 
 - In the Clarity dashboard (clarity.microsoft.com > the project >
   Settings):
-    - turn ON Consent Mode as well, so Clarity itself also waits for the
-      visitor's consent (the site already blocks Clarity cookies until
-      consent, see below; this is a second safeguard);
+    - turn ON Consent Mode as well, as a second safeguard (the site
+      already loads Clarity only after consent);
     - set Masking to Strict or Balanced, so Clarity does not record what
       visitors type or see in sensitive fields. The contact form also has
       data-clarity-mask="true", so its fields are always masked.
 
 - The banner shows on a visitor's first visit, at the bottom of the
   screen (it moves to the top of the screen while it would otherwise
-  cover the contact form's submit button). "Accept" and "Reject" send
-  Clarity's consent signal:
-    Accept: window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "granted" })
-    Reject: window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" })
+  cover the contact form's submit button). "Accept" and "Reject" work
+  like this:
+    Accept: loads Clarity, then sends
+      window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "granted" })
+    Reject: Clarity is not loaded. If the visitor had accepted and now
+      rejects (through "Cookie settings"), the site sends
+      window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" }),
+      removes the Clarity cookies (_clck, _clsk) and does not load Clarity
+      on later pages.
   The choice is saved in the browser (localStorage, key
-  "mobius-cookie-consent") and sent again on every page load, so the
-  banner does not show again. "Cookie settings" in the footer reopens it.
-  The site already blocks Clarity cookies until consent: while the visitor
-  has not chosen, every page load sends the "denied" signal
-    window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" })
-  so Clarity sets no cookies (_clck, _clsk) before Accept. Tracking is full
-  (with Clarity cookies) only after Accept; before a choice, or after
-  Reject, Clarity runs without cookies.
+  "mobius-cookie-consent") and applied on every page load, so the banner
+  does not show again. "Cookie settings" in the footer reopens it.
 
 - Tata Elxsi's legal team may want to mention Microsoft Clarity (what it
   collects, its cookies and the Accept/Reject choice) in the Cookie

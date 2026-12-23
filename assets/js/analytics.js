@@ -1,16 +1,12 @@
 /* MOBIUS+ analytics: Microsoft Clarity with a cookie consent banner.
-   - Clarity gets analytics storage (cookies) only after the visitor clicks Accept: until they choose, every page
-     load sends the "denied" consent signal, so this works even if Consent Mode is off in the Clarity dashboard.
+   - Clarity is loaded ONLY after consent: when the visitor clicks Accept, or on a later page load when a saved
+     "Accept" exists. With no choice yet, or after Reject, the Clarity script is never loaded, so the browser makes
+     no requests to clarity.ms (or bing.com) and gets no Clarity cookies.
+   - Changing from Accept to Reject ("Cookie settings") sends Clarity the "denied" signal, removes its cookies
+     (_clck, _clsk) and stops Clarity loading on later pages.
    - The choice is kept in localStorage ("mobius-cookie-consent") and applied on every page load.
    - "Cookie settings" in the footer (button[data-cookie-settings]) opens the banner again.
    Loaded with <script src=".../assets/js/analytics.js" defer> in the <head> of every page. */
-
-/* Official Microsoft Clarity tracking snippet */
-(function (c, l, a, r, i, t, y) {
-  c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-  t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-  y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-})(window, document, "clarity", "script", "zxkqbdsn2w"); // CLIENT: Microsoft Clarity Project ID
 
 (function () {
   'use strict';
@@ -19,6 +15,29 @@
   var script = document.currentScript;
   // The Cookie Policy sits in assets/legal/, next to this file's assets/js/ folder, so the link works at any page depth
   var policyUrl = script && script.src ? new URL('../legal/Tata-Elxsi-Cookie-Policy.pdf', script.src).href : 'assets/legal/Tata-Elxsi-Cookie-Policy.pdf';
+  var clarityLoaded = false;
+
+  function loadClarity() {
+    if (clarityLoaded) return;
+    clarityLoaded = true;
+    /* Official Microsoft Clarity tracking snippet */
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "zxkqbdsn2w"); // CLIENT: Microsoft Clarity Project ID
+  }
+
+  // Remove Clarity's first-party cookies, on this host and on each parent domain (Clarity sets them on the top domain)
+  function removeClarityCookies() {
+    var parts = window.location.hostname.split('.'), domains = [''];
+    for (var i = 0; i < parts.length - 1; i++) domains.push(parts.slice(i).join('.'));
+    ['_clck', '_clsk'].forEach(function (name) {
+      domains.forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
 
   function readChoice() {
     try { var v = window.localStorage.getItem(STORAGE_KEY); return v === 'granted' || v === 'denied' ? v : null; } catch (e) { return null; }
@@ -26,15 +45,19 @@
   function saveChoice(v) {
     try { window.localStorage.setItem(STORAGE_KEY, v); } catch (e) { /* storage blocked: the choice lasts for this page only */ }
   }
-  function sendConsent(v) {
-    if (typeof window.clarity !== 'function') return;
-    if (v === 'granted') window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "granted" });
-    else window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" });
+  function applyChoice(v) {
+    if (v === 'granted') {
+      loadClarity();
+      window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "granted" });
+    } else {
+      // Clarity only runs on this page if the visitor accepted earlier on it: tell it, and clear its cookies
+      if (typeof window.clarity === 'function') window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" });
+      removeClarityCookies();
+    }
   }
 
-  // On every page load, before Clarity starts: send the saved choice, or "denied" while the visitor has not chosen yet,
-  // so Clarity sets no cookies until they click Accept
-  sendConsent(readChoice() || 'denied');
+  // On every page load: load Clarity only if the visitor has accepted
+  if (readChoice() === 'granted') applyChoice('granted');
 
   var CSS =
     '.cc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:1050;box-sizing:border-box;max-width:760px;margin:0 auto;' +
@@ -133,7 +156,7 @@
   }
   function choose(v) {
     saveChoice(v);
-    sendConsent(v);
+    applyChoice(v);
     hide();
   }
 
