@@ -1,5 +1,6 @@
 /* MOBIUS+ analytics: Microsoft Clarity with a cookie consent banner.
-   - Clarity runs in Consent Mode: it gets analytics storage (cookies) only after the visitor clicks Accept.
+   - Clarity gets analytics storage (cookies) only after the visitor clicks Accept: until they choose, every page
+     load sends the "denied" consent signal, so this works even if Consent Mode is off in the Clarity dashboard.
    - The choice is kept in localStorage ("mobius-cookie-consent") and applied on every page load.
    - "Cookie settings" in the footer (button[data-cookie-settings]) opens the banner again.
    Loaded with <script src=".../assets/js/analytics.js" defer> in the <head> of every page. */
@@ -31,9 +32,9 @@
     else window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" });
   }
 
-  // Apply a saved choice straight away, on every page load
-  var saved = readChoice();
-  if (saved) sendConsent(saved);
+  // On every page load, before Clarity starts: send the saved choice, or "denied" while the visitor has not chosen yet,
+  // so Clarity sets no cookies until they click Accept
+  sendConsent(readChoice() || 'denied');
 
   var CSS =
     '.cc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:1050;box-sizing:border-box;max-width:760px;margin:0 auto;' +

@@ -308,25 +308,28 @@ Clarity tracking code and the cookie consent banner.
 
 - In the Clarity dashboard (clarity.microsoft.com > the project >
   Settings):
-    - turn ON Consent Mode, so Clarity sets no cookies until the visitor
-      clicks Accept;
+    - turn ON Consent Mode as well, so Clarity itself also waits for the
+      visitor's consent (the site already blocks Clarity cookies until
+      consent, see below; this is a second safeguard);
     - set Masking to Strict or Balanced, so Clarity does not record what
       visitors type or see in sensitive fields. The contact form also has
       data-clarity-mask="true", so its fields are always masked.
 
 - The banner shows on a visitor's first visit, at the bottom of the
   screen (it moves to the top of the screen while it would otherwise
-  cover the contact form's submit button). "Accept" and "Reject" send Clarity's consent
-  signal:
+  cover the contact form's submit button). "Accept" and "Reject" send
+  Clarity's consent signal:
     Accept: window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "granted" })
     Reject: window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" })
   The choice is saved in the browser (localStorage, key
   "mobius-cookie-consent") and sent again on every page load, so the
   banner does not show again. "Cookie settings" in the footer reopens it.
-  With Consent Mode on, tracking is full (with Clarity cookies) only after
-  Accept; before a choice, or after Reject, Clarity runs without cookies.
-  While Consent Mode is off, Clarity sets its cookies (_clck, _clsk) and a
-  Bing pixel (c.bing.com) on the first page view, before any choice.
+  The site already blocks Clarity cookies until consent: while the visitor
+  has not chosen, every page load sends the "denied" signal
+    window.clarity('consentv2', { ad_Storage: "denied", analytics_Storage: "denied" })
+  so Clarity sets no cookies (_clck, _clsk) before Accept. Tracking is full
+  (with Clarity cookies) only after Accept; before a choice, or after
+  Reject, Clarity runs without cookies.
 
 - Tata Elxsi's legal team may want to mention Microsoft Clarity (what it
   collects, its cookies and the Accept/Reject choice) in the Cookie
@@ -335,3 +338,5 @@ Clarity tracking code and the cookie consent banner.
 - CloudFront: the Content-Security-Policy in section 2 c) already allows
   https://www.clarity.ms and https://*.clarity.ms. If Clarity stops
   recording after a CSP change, check that these entries are still there.
+  Clarity also tries to load a Bing pixel (https://c.bing.com); it is
+  deliberately NOT in the CSP, so browsers block it. Clarity works without it.
